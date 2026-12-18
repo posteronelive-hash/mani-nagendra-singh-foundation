@@ -215,8 +215,6 @@ function AppContent() {
       <SiteFooter
         lang={lang}
         onOpenAdminModal={() => setAdminModalOpen(true)}
-        onOpenEditorModal={() => setEditorModalOpen(true)}
-        onOpenVisualBuilder={() => setVisualBuilderOpen(true)}
       />
 
       <MobileBottomNav

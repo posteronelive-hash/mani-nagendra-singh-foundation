@@ -4,8 +4,6 @@ import {
   CheckCircle2,
   Globe,
   Info,
-  Layers,
-  LayoutGrid,
   Lock,
   Mail,
   MapPin,
@@ -34,16 +32,12 @@ interface ContactSectionProps {
 interface SiteFooterProps {
   lang: 'en' | 'hi';
   onOpenAdminModal: () => void;
-  onOpenEditorModal: () => void;
-  onOpenVisualBuilder: () => void;
 }
 
 interface ContactAndFooterProps {
   lang: 'en' | 'hi';
   prefilledEventNote: string;
   onOpenAdminModal: () => void;
-  onOpenEditorModal: () => void;
-  onOpenVisualBuilder: () => void;
 }
 
 const VOLUNTEER_STORAGE_KEY = 'mnsf_volunteer_card_v1';
@@ -692,12 +686,7 @@ export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps
   );
 }
 
-export function SiteFooter({
-  lang,
-  onOpenAdminModal,
-  onOpenEditorModal,
-  onOpenVisualBuilder,
-}: SiteFooterProps) {
+export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
   const { orgInfo: ORGANIZATION_INFO } = useCms();
   const isHi = lang === 'hi';
 
@@ -860,24 +849,6 @@ export function SiteFooter({
                 <Lock className="w-3 h-3" aria-hidden="true" />
                 <span>{isHi ? 'कार्यालय एडमिन पोर्टल' : 'Office Admin Portal'}</span>
               </button>
-              <span aria-hidden="true" className="text-white/40">·</span>
-              <button
-                type="button"
-                onClick={onOpenEditorModal}
-                className="inline-flex items-center gap-1.5 text-white/85 hover:text-[#FFB300] underline decoration-white/30 transition-colors cursor-pointer"
-              >
-                <Layers className="w-3 h-3" aria-hidden="true" />
-                <span>{isHi ? 'डेटा व AI एडिटर' : 'CMS & Ramji AI'}</span>
-              </button>
-              <span aria-hidden="true" className="text-white/40">·</span>
-              <button
-                type="button"
-                onClick={onOpenVisualBuilder}
-                className="inline-flex items-center gap-1.5 text-[#FFB300] hover:text-white underline decoration-[#FFB300]/50 transition-colors cursor-pointer font-semibold"
-              >
-                <LayoutGrid className="w-3 h-3" aria-hidden="true" />
-                <span>{isHi ? 'विजुअल पेज बिल्डर' : 'Visual Page Builder'}</span>
-              </button>
             </div>
           </div>
         </div>
@@ -889,18 +860,11 @@ export function ContactAndFooter({
   lang,
   prefilledEventNote,
   onOpenAdminModal,
-  onOpenEditorModal,
-  onOpenVisualBuilder,
 }: ContactAndFooterProps) {
   return (
     <>
       <ContactSection lang={lang} prefilledEventNote={prefilledEventNote} />
-      <SiteFooter
-        lang={lang}
-        onOpenAdminModal={onOpenAdminModal}
-        onOpenEditorModal={onOpenEditorModal}
-        onOpenVisualBuilder={onOpenVisualBuilder}
-      />
+      <SiteFooter lang={lang} onOpenAdminModal={onOpenAdminModal} />
     </>
   );
 }
