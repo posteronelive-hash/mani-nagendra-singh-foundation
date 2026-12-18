@@ -76,6 +76,48 @@ const DUTY_ROLE_OPTIONS: SelectOption[] = [
   },
 ];
 
+type SocialChannelId = 'whatsapp' | 'facebook' | 'instagram' | 'x';
+
+function SocialChannelIcon({
+  id,
+  variant = 'light',
+}: {
+  id: SocialChannelId;
+  variant?: 'light' | 'dark';
+}) {
+  if (id === 'whatsapp') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 0 1-1.52-5.27c0-5.46 4.45-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+      </svg>
+    );
+  }
+  if (id === 'facebook') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#1877F2] shrink-0" fill="currentColor" aria-hidden="true">
+        <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+      </svg>
+    );
+  }
+  if (id === 'instagram') {
+    return (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#E1306C] shrink-0" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`w-4 h-4 shrink-0 ${variant === 'dark' ? 'text-white' : 'text-stone-900'}`}
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps) {
   const { orgInfo: ORGANIZATION_INFO } = useCms();
   const isHi = lang === 'hi';
@@ -602,81 +644,25 @@ export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps
                 </div>
 
                 <div className="mt-6 pt-5 border-t border-stone-200 flex flex-col gap-2.5">
-                  <a
-                    href={quickWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A237E] hover:text-[#25D366] transition-colors w-fit"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-4 h-4 text-[#25D366] shrink-0"
-                      fill="currentColor"
-                      aria-hidden="true"
+                  {[
+                    { id: 'whatsapp' as const, href: quickWhatsAppUrl, hover: 'hover:text-[#25D366]' },
+                    { id: 'facebook' as const, href: ORGANIZATION_INFO.facebookUrl, hover: 'hover:text-[#1877F2]' },
+                    { id: 'instagram' as const, href: ORGANIZATION_INFO.instagramUrl, hover: 'hover:text-[#E1306C]' },
+                    { id: 'x' as const, href: ORGANIZATION_INFO.xUrl, hover: 'hover:text-stone-900' },
+                  ].map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-2 text-xs font-semibold text-[#1A237E] ${item.hover} transition-colors w-fit`}
                     >
-                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zm-8.46 18.33h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 0 1-1.52-5.27c0-5.46 4.45-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
-                    </svg>
-                    <span className="underline decoration-stone-300">
-                      MANINAGENDRA SINGH FOUNDATION
-                    </span>
-                  </a>
-
-                  <a
-                    href={ORGANIZATION_INFO.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A237E] hover:text-[#1877F2] transition-colors w-fit"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-4 h-4 text-[#1877F2] shrink-0"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
-                    </svg>
-                    <span className="underline decoration-stone-300">
-                      MANINAGENDRA SINGH FOUNDATION
-                    </span>
-                  </a>
-
-                  <a
-                    href={ORGANIZATION_INFO.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A237E] hover:text-[#E1306C] transition-colors w-fit"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-4 h-4 text-[#E1306C] shrink-0"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                    </svg>
-                    <span className="underline decoration-stone-300">
-                      MANINAGENDRA SINGH FOUNDATION
-                    </span>
-                  </a>
-
-                  <a
-                    href={ORGANIZATION_INFO.xUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A237E] hover:text-stone-900 transition-colors w-fit"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="w-4 h-4 text-stone-900 shrink-0"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                    </svg>
-                    <span className="underline decoration-stone-300">
-                      MANINAGENDRA SINGH FOUNDATION
-                    </span>
-                  </a>
+                      <SocialChannelIcon id={item.id} variant="light" />
+                      <span className="underline decoration-stone-300">
+                        MANINAGENDRA SINGH FOUNDATION
+                      </span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -689,6 +675,42 @@ export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps
 export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
   const { orgInfo: ORGANIZATION_INFO } = useCms();
   const isHi = lang === 'hi';
+  const footerWhatsAppUrl = `https://wa.me/${ORGANIZATION_INFO.whatsappNumber}?text=${encodeURIComponent(
+    isHi
+      ? 'नमस्ते, मैं मणिनागेंद्र सिंह फाउंडेशन से जुड़ना/जानकारी प्राप्त करना चाहता हूँ।'
+      : 'Namaste, I would like to connect with Mani Nagendra Singh Foundation.'
+  )}`;
+  const footerSocialButtons: {
+    id: SocialChannelId;
+    label: string;
+    href: string;
+    borderHover: string;
+  }[] = [
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      href: ORGANIZATION_INFO.facebookUrl,
+      borderHover: 'hover:border-[#1877F2]/70 hover:bg-[#1877F2]/15',
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      href: ORGANIZATION_INFO.instagramUrl,
+      borderHover: 'hover:border-[#E1306C]/70 hover:bg-[#E1306C]/15',
+    },
+    {
+      id: 'whatsapp',
+      label: 'WhatsApp',
+      href: footerWhatsAppUrl,
+      borderHover: 'hover:border-[#25D366]/70 hover:bg-[#25D366]/15',
+    },
+    {
+      id: 'x',
+      label: 'X',
+      href: ORGANIZATION_INFO.xUrl,
+      borderHover: 'hover:border-white/50 hover:bg-white/15',
+    },
+  ];
 
   return (
       /* OFFICIAL INSTITUTIONAL FOOTER */
@@ -817,6 +839,36 @@ export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
                   </a>
                 </p>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-10 -mb-4 rounded-xl bg-white/[0.06] border border-white/15 px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#FFB300]">
+                {isHi ? 'हमसे जुड़ें · आधिकारिक सोशल मीडिया' : 'Connect With Us · Official Social Media'}
+              </p>
+              <p className="mt-0.5 text-xs text-white/75">
+                {isHi
+                  ? 'मणिनागेंद्र सिंह फाउंडेशन के ताज़ा कार्यक्रमों और अपडेट्स से जुड़ें'
+                  : 'Follow Mani Nagendra Singh Foundation updates across Facebook, Instagram, WhatsApp & X'}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {footerSocialButtons.map((btn) => (
+                <a
+                  key={btn.id}
+                  href={btn.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/[0.08] border border-white/15 text-xs font-semibold text-white transition-colors ${btn.borderHover}`}
+                >
+                  <SocialChannelIcon id={btn.id} variant="dark" />
+                  <span>{btn.label}</span>
+                  <span className="hidden sm:inline text-white/55 font-normal">
+                    · MANINAGENDRA SINGH FOUNDATION
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
 
