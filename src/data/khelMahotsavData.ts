@@ -1,0 +1,954 @@
+import { FOUNDATION_IMAGES, ORGANIZATION_INFO } from './foundationData.ts';
+
+export type TournamentStatus = 'completed' | 'upcoming';
+
+export type ModalDetailType =
+  | 'winners'
+  | 'gallery'
+  | 'results'
+  | 'certificate'
+  | 'schedule'
+  | 'scoreboard'
+  | 'fixture'
+  | 'players'
+  | 'rules'
+  | 'rounds'
+  | 'details'
+  | 'timetable';
+
+export interface TournamentAction {
+  labelHi: string;
+  labelEn: string;
+  modalType: ModalDetailType;
+  variant: 'primary' | 'secondary';
+}
+
+export interface KhelTournament {
+  id: string;
+  serialNo: number;
+  titleHi: string;
+  titleEn: string;
+  dateHi: string;
+  dateEn: string;
+  levelHi: string;
+  levelEn: string;
+  participationHi: string;
+  participationEn: string;
+  venueHi: string;
+  venueEn: string;
+  status: TournamentStatus;
+  actions: TournamentAction[];
+  modalHeadingHi: string;
+  modalHeadingEn: string;
+  modalIntroHi: string;
+  modalIntroEn: string;
+  highlightsHi: string[];
+  highlightsEn: string[];
+  tableHeadersHi?: string[];
+  tableHeadersEn?: string[];
+  tableRowsHi?: string[][];
+  tableRowsEn?: string[][];
+}
+
+export interface FanPollOption {
+  id: string;
+  labelHi: string;
+  labelEn: string;
+  subtitleHi: string;
+  subtitleEn: string;
+  initialVotes: number;
+}
+
+export interface KhelGalleryPhoto {
+  id: string;
+  src: string;
+  category?: 'dangal' | 'hockey' | 'khel';
+  isPortrait?: boolean;
+  titleHi: string;
+  titleEn: string;
+  eventHi: string;
+  eventEn: string;
+  dateHi: string;
+  dateEn: string;
+}
+
+export const DANGAL_OFFICIAL_POST = {
+  taglineHi: 'पारंपरिक कुश्ती संस्कृति · 87 जोड़े पहलवानों का महादंगल',
+  taglineEn: 'Traditional Wrestling Heritage · 87 Wrestler Bouts',
+  headlineHi: 'विशाल ईनामी दंगल — शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर',
+  headlineEn: 'Vishal Inami Dangal — Shivaji Ground (Church Ground), Narsinghpur',
+  dateHi: '7 दिसंबर 2026',
+  dateEn: '7 December 2026',
+  openerHi: '“अरे, भेड़ की हाहाकार के बदले शेर की एक दहाड़ है, प्यारे दंगल-दंगल...”',
+  openerEn: '“Instead of a timid clamor, one lion’s roar echoes across the arena — Dangal!”',
+  elderQuoteHi:
+    '“बुजुर्ग आज भी कहते हैं कि पहलवान केवल शरीर से बलवान नहीं होता, वह संस्कार और मर्यादा का भी धनी होता है।”',
+  elderQuoteEn:
+    '“Our elders rightly say that a true wrestler is not strong in body alone, but rich in values, discipline, and dignity.”',
+  paragraphsHi: [
+    'एक समय था, जब गाँव की चौपालों और मेलों की शान दंगल हुआ करते थे। शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर में मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में नरसिंह खेल महोत्सव 2026 के अंतर्गत आयोजित विशाल ईनामी दंगल में देश के विभिन्न शहरों से पधारे पहलवानों का उत्साहवर्धन किया गया।',
+    'इस भव्य दंगल में मथुरा, जबलपुर, कटनी, बालाघाट, सिवनी, दिल्ली, सीहोर सहित देश के अनेक शहरों से आए पहलवानों ने अपनी कुश्ती कला एवं दमखम का शानदार प्रदर्शन किया। प्रतियोगिता में कुल 87 जोड़े पहलवानों के बीच रोमांचक मुकाबले संपन्न हुए।',
+    'समापन अवसर पर विजेता एवं उपविजेता पहलवानों को शील्ड, मेडल एवं ट्रॉफी प्रदान कर हार्दिक बधाई व शुभकामनाएं दी गईं। साथ ही इस वर्ष की भाँति अब प्रतिवर्ष मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में विशाल ईनामी दंगल आयोजित करने का संकल्प लिया गया, ताकि हमारी पारंपरिक कुश्ती संस्कृति और अखाड़ों की गौरवशाली परंपरा निरंतर आगे बढ़ती रहे।',
+  ],
+  paragraphsEn: [
+    'There was a time when traditional Dangals were the pride of village chaupals and regional fairs. Under Narasingh Khel Mahotsav 2026 organized by Mani Nagendra Singh Foundation at Shivaji Ground (Church Ground), Narsinghpur, wrestlers from cities across India received enthusiastic applause and encouragement.',
+    'Grapplers arriving from Mathura, Jabalpur, Katni, Balaghat, Seoni, Delhi, Sehore, and beyond showcased extraordinary traditional mat technique and strength across 87 thrilling wrestler bouts (pairs).',
+    'Winning and runner-up wrestlers were honored with official shields, medals, ceremonial mace (Gada), and championship trophies. Mani Nagendra Singh Foundation also resolved to organize this Grand Prize Dangal every year going forward so India’s glorious akhada and wrestling heritage continues to thrive.',
+  ],
+  hashtags: '#नरसिंहखेलमहोत्सव2026 #मणिनागेंद्रसिंहफाउंडेशन #विशालईनामीदंगल',
+} as const;
+
+export interface LiveBroadcastSlot {
+  id: string;
+  matchHi: string;
+  matchEn: string;
+  scheduleHi: string;
+  scheduleEn: string;
+  channelStatusHi: string;
+  channelStatusEn: string;
+  youtubeUrl: string;
+}
+
+export const KHEL_VENUE_INFO = {
+  titleHi: 'नरसिंह खेल महोत्सव 2026-27',
+  titleEn: 'Narsingh Khel Mahotsav 2026-27',
+  themeHi: 'युवाओं की शक्ति – नशामुक्ति',
+  themeEn: 'Youth Power – Addiction-Free Society (Nasha Mukti)',
+  subtitleHi:
+    'मणिनागेंद्र सिंह फाउंडेशन (मुख्य कार्यालय: गोटेगांव, जिला नरसिंहपुर, म.प्र.) द्वारा “युवाओं की शक्ति – नशामुक्ति” अभियान के अंतर्गत जिला मुख्यालय नरसिंहपुर में आयोजित भव्य खेल महाकुंभ।',
+  subtitleEn:
+    'A grand district & state sports festival in Narsinghpur (M.P.) organized by Mani Nagendra Singh Foundation (Head Office: Gotegaon) under the “Youth Power – Addiction-Free Society” campaign.',
+  venueStripHi: 'मुख्य थीम: युवाओं की शक्ति – नशामुक्ति · आयोजन स्थल: नरसिंहपुर (म.प्र.) | गोटेगांव',
+  venueStripEn: 'Theme: Youth Power – Nasha Mukti · Venues: Narsinghpur (M.P.) | Gotegaon',
+  stadiumNameHi: 'स्टेडियम ग्राउंड एवं मुख्य खेल परिसर, जिला मुख्यालय, नरसिंहपुर (म.प्र.)',
+  stadiumNameEn: 'Stadium Ground & Main Sports Complex, District HQ, Narsinghpur (M.P.)',
+  headOfficeHi: ORGANIZATION_INFO.addressHi,
+  headOfficeEn: ORGANIZATION_INFO.address,
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadium+Ground+Narsinghpur+Madhya+Pradesh',
+  helplines: [
+    {
+      labelHi: 'मुख्य नियंत्रण कक्ष (गोटेगांव / नरसिंहपुर)',
+      labelEn: 'Central Control Desk (Gotegaon / Narsinghpur)',
+      phone: '+91 9425467999',
+    },
+    {
+      labelHi: 'टीम पंजीकरण एवं आवास सहायता',
+      labelEn: 'Team Registration & Accommodation Desk',
+      phone: '+91 7723888999',
+    },
+    {
+      labelHi: 'मीडिया, स्कोरबोर्ड व ई-सर्टिफिकेट हेल्पलाइन',
+      labelEn: 'Media, Scoreboard & E-Certificate Helpline',
+      phone: '+91 8359807175',
+    },
+  ],
+  youtubeChannelUrl: ORGANIZATION_INFO.facebookUrl,
+} as const;
+
+export const KHEL_TOURNAMENTS: KhelTournament[] = [
+  // COMPLETED EVENTS (संपन्न हो चुके मुकाबले)
+  {
+    id: 'state-dangal',
+    serialNo: 1,
+    titleHi: 'विशाल ईनामी दंगल (नरसिंह खेल महोत्सव 2026)',
+    titleEn: 'Grand Prize Wrestling — Vishal Inami Dangal 2026',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 December 2026',
+    levelHi: 'राष्ट्रीय / अंतर-शहरी स्तर',
+    levelEn: 'Inter-City / National Showcase',
+    participationHi: 'कुल 87 जोड़े पहलवान (मथुरा, दिल्ली, जबलपुर, कटनी, बालाघाट, सिवनी, सीहोर)',
+    participationEn: '87 Wrestler Bouts (Mathura, Delhi, Jabalpur, Katni, Balaghat, Seoni, Sehore)',
+    venueHi: 'शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर (म.प्र.)',
+    venueEn: 'Shivaji Ground (Church Ground), Narsinghpur (M.P.)',
+    status: 'completed',
+    actions: [
+      { labelHi: 'संपूर्ण विवरण व पोस्ट', labelEn: 'Full Post & Details', modalType: 'winners', variant: 'primary' },
+      { labelHi: 'फोटो गैलरी (14)', labelEn: 'Photo Gallery (14)', modalType: 'gallery', variant: 'secondary' },
+    ],
+    modalHeadingHi: 'विशाल ईनामी दंगल — शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर',
+    modalHeadingEn: 'Vishal Inami Dangal — Shivaji Ground (Church Ground), Narsinghpur',
+    modalIntroHi:
+      '“अरे, भेड़ की हाहाकार के बदले शेर की एक दहाड़ है, प्यारे दंगल-दंगल...” — 7 दिसंबर 2026 को शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर में मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में नरसिंह खेल महोत्सव 2026 के अंतर्गत विशाल ईनामी दंगल सफलतापूर्वक संपन्न हुआ, जिसमें मथुरा, जबलपुर, कटनी, बालाघाट, सिवनी, दिल्ली और सीहोर सहित देश के विभिन्न शहरों से आए पहलवानों के बीच कुल 87 जोड़े रोमांचक मुकाबले हुए।',
+    modalIntroEn:
+      'Concluded on 7 December 2026 at Shivaji Ground (Church Ground), Narsinghpur under Narsingh Khel Mahotsav 2026. Wrestlers from Mathura, Jabalpur, Katni, Balaghat, Seoni, Delhi, and Sehore competed across 87 thrilling bouts before thousands of spectators.',
+    highlightsHi: [
+      'शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर में कुल 87 जोड़े पहलवानों के बीच रोमांचक कुश्ती मुकाबले संपन्न',
+      'मथुरा, दिल्ली, जबलपुर, कटनी, बालाघाट, सिवनी एवं सीहोर सहित अनेक शहरों के पहलवानों की सहभागिता',
+      'विजेता एवं उपविजेता पहलवानों को शील्ड, मेडल, गदा एवं भव्य ट्रॉफी प्रदान कर सम्मानित किया गया',
+      'अब प्रतिवर्ष मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में विशाल ईनामी दंगल आयोजित करने का संकल्प (#नरसिंहखेलमहोत्सव2026)',
+    ],
+    highlightsEn: [
+      '87 total wrestler pairs competed in traditional clay akhada bouts at Shivaji Ground (Church Ground)',
+      'Representing akhadas from Mathura, Delhi, Jabalpur, Katni, Balaghat, Seoni, Sehore, and regional centers',
+      'Champion and runner-up wrestlers honored with official shields, medals, ceremonial mace (Gada), and trophies',
+      'Foundation announced annual continuation of the Grand Prize Dangal to preserve akhada wrestling culture',
+    ],
+    tableHeadersHi: ['आयोजन विवरण', 'मुख्य आँकड़े / तथ्य', 'प्रमुख शहर / सहभागिता', 'सम्मान एवं संकल्प'],
+    tableHeadersEn: ['Event Detail', 'Verified Scale / Facts', 'Participating Cities', 'Awards & Pledge'],
+    tableRowsHi: [
+      ['मुख्य दंगल आयोजन', 'कुल 87 जोड़े पहलवान', 'मथुरा, दिल्ली, सीहोर', 'विशाल ईनामी दंगल 2026 ट्रॉफी'],
+      ['आयोजन स्थल व तिथि', 'शिवाजी मैदान (चर्च ग्राउंड), 7 दिसम्बर 2026', 'जबलपुर, कटनी, बालाघाट, सिवनी', 'विजेता व उपविजेता शील्ड व मेडल'],
+      ['वार्षिक परंपरा संकल्प', 'प्रतिवर्ष निरंतर आयोजन', 'नरसिंहपुर एवं देशभर के अखाड़े', 'पारंपरिक कुश्ती संस्कृति संवर्धन'],
+    ],
+    tableRowsEn: [
+      ['Main Dangal Bouts', '87 Wrestler Pairs Total', 'Mathura, Delhi, Sehore', 'Vishal Inami Dangal 2026 Trophy'],
+      ['Venue & Date', 'Shivaji Ground (Church Ground), 7 Dec 2026', 'Jabalpur, Katni, Balaghat, Seoni', 'Official Shields, Medals & Gada'],
+      ['Annual Commitment', 'Confirmed Annual Tradition', 'Narsinghpur & National Akhadas', 'Preserving Traditional Akhada Heritage'],
+    ],
+  },
+  {
+    id: 'state-hockey',
+    serialNo: 2,
+    titleHi: 'राज्य स्तरीय हॉकी टूर्नामेंट',
+    titleEn: 'State Level Hockey Tournament',
+    dateHi: '9 से 13 दिसंबर 2026',
+    dateEn: '9 – 13 December 2026',
+    levelHi: 'राज्य स्तरीय',
+    levelEn: 'State Level',
+    participationHi: '8 महिला एवं 12 पुरुष टीमें',
+    participationEn: '8 Women & 12 Men Teams',
+    venueHi: 'स्टेडियम ग्राउंड, जिला मुख्यालय नरसिंहपुर',
+    venueEn: 'Stadium Ground, District HQ Narsinghpur',
+    status: 'completed',
+    actions: [
+      { labelHi: 'परिणाम एवं स्कोर', labelEn: 'Results & Scores', modalType: 'results', variant: 'primary' },
+      { labelHi: 'ई-सर्टिफिकेट डाउनलोड', labelEn: 'Download E-Certificate', modalType: 'certificate', variant: 'secondary' },
+    ],
+    modalHeadingHi: 'राज्य स्तरीय हॉकी टूर्नामेंट — अंतिम परिणाम एवं स्कोरकार्ड',
+    modalHeadingEn: 'State Level Hockey Tournament — Final Results & Scorecard',
+    modalIntroHi:
+      '9 से 13 दिसंबर 2026 तक आयोजित पांच दिवसीय राज्य स्तरीय हॉकी प्रतियोगिता में 8 महिला एवं 12 पुरुष टीमों ने शानदार खेल भावना का परिचय दिया।',
+    modalIntroEn:
+      'Held from 9 to 13 December 2026 at Narsinghpur Stadium Ground featuring 8 Women and 12 Men teams from across Madhya Pradesh.',
+    highlightsHi: [
+      'कुल 20 टीमों (8 महिला + 12 पुरुष) के बीच लीग एवं नॉकआउट मुकाबले संपन्न',
+      'पुरुष एवं महिला दोनों वर्गों में सर्वश्रेष्ठ खिलाड़ी, सर्वश्रेष्ठ गोलकीपर व टॉप स्कोरर सम्मान',
+      'सभी प्रतिभागी खिलाड़ी नीचे ई-सर्टिफिकेट पोर्टल से अपना डिजिटल प्रमाण-पत्र प्राप्त कर सकते हैं',
+    ],
+    highlightsEn: [
+      '20 total teams (8 Women + 12 Men) competed across 5 action-packed days',
+      'Best Player, Best Goalkeeper, and Top Scorer awards presented in both divisions',
+      'Participating athletes can download their digital E-Certificate directly below',
+    ],
+    tableHeadersHi: ['प्रतियोगिता वर्ग', 'टीम संख्या एवं स्वरूप', 'आयोजन स्थल व अवधि', 'प्रमुख सम्मान एवं परिणाम'],
+    tableHeadersEn: ['Division', 'Teams & Format', 'Venue & Dates', 'Awards & Summary'],
+    tableRowsHi: [
+      ['पुरुष वर्ग (सीनियर)', '12 पुरुष टीमें (लीग एवं नॉकआउट)', 'स्टेडियम ग्राउंड, नरसिंहपुर · 9–13 दिसंबर', 'विजेता व उपविजेता ट्रॉफी + सर्वश्रेष्ठ खिलाड़ी व गोलकीपर'],
+      ['महिला वर्ग (सीनियर)', '8 महिला टीमें (लीग एवं नॉकआउट)', 'स्टेडियम ग्राउंड, नरसिंहपुर · 9–13 दिसंबर', 'विजेता व उपविजेता ट्रॉफी + टॉप स्कोरर सम्मान'],
+      ['खिलाड़ी प्रमाण-पत्र', 'सभी 20 प्रतिभागी टीमें एवं निर्णायक मंडल', 'गोटेगांव / नरसिंहपुर डिजिटल पोर्टल', 'डिजिटल सहभागिता ई-सर्टिफिकेट उपलब्ध'],
+    ],
+    tableRowsEn: [
+      ['Men Division (Senior)', '12 Men Teams (League & Knockout)', 'Stadium Ground, Narsinghpur · 9–13 Dec', 'Champion & Runner-Up Trophies + Best Player & Goalkeeper'],
+      ['Women Division (Senior)', '8 Women Teams (League & Knockout)', 'Stadium Ground, Narsinghpur · 9–13 Dec', 'Champion & Runner-Up Trophies + Top Scorer Honor'],
+      ['Participant Records', 'All 20 Competing Squads & Match Officials', 'Digital Athlete Portal', 'Digital Participation E-Certificate Live'],
+    ],
+  },
+
+  // UPCOMING EVENTS (आगामी महामुकाबले - Dec 2026 & Jan 2027)
+  {
+    id: 'district-khokho',
+    serialNo: 3,
+    titleHi: 'जिला स्तरीय बालक एवं बालिका खो-खो प्रतियोगिता (विधायक कप)',
+    titleEn: 'District Level Boys & Girls Kho-Kho Tournament (Vidhayak Cup)',
+    dateHi: '20 दिसंबर 2026 (रविवार · रिपोर्टिंग: प्रातः 8:00 बजे)',
+    dateEn: '20 December 2026 (Sunday · Reporting: 8:00 AM)',
+    levelHi: 'जिला स्तरीय (विधायक कप)',
+    levelEn: 'District Level (Vidhayak Cup)',
+    participationHi: 'बालक एवं बालिका वर्ग · एंट्री अंतिम तिथि: 18 दिसंबर 2026',
+    participationEn: 'Boys & Girls Divisions · Entry Deadline: 18 Dec 2026',
+    venueHi: 'असेंबली हॉल, यूनिटी क्लब (U-CLUB), नरसिंहपुर (म.प्र.)',
+    venueEn: 'Assembly Hall, Unity Club (U-CLUB), Narsinghpur (M.P.)',
+    status: 'upcoming',
+    actions: [
+      {
+        labelHi: 'पुरस्कार, निर्देश व पंजीयन संपर्क',
+        labelEn: 'Prizes, Rules & Contacts',
+        modalType: 'timetable',
+        variant: 'primary',
+      },
+    ],
+    modalHeadingHi: 'जिला स्तरीय बालक एवं बालिका खो-खो प्रतियोगिता — विधायक कप',
+    modalHeadingEn: 'District Level Boys & Girls Kho-Kho Tournament — Vidhayak Cup',
+    modalIntroHi:
+      '“युवाओं की शक्ति – नशामुक्ति” संदेश के साथ 20 दिसंबर 2026 (रविवार) को असेंबली हॉल, यूनिटी क्लब, नरसिंहपुर में मणिनागेंद्र सिंह फाउंडेशन द्वारा यूनिटी क्लब नरसिंहपुर (सहयोगी संस्था) एवं सहयोग क्रीड़ा मंडल गोटेगांव के सहयोग से जिला स्तरीय बालक व बालिका खो-खो प्रतियोगिता आयोजित की जा रही है। टीम एंट्री की अंतिम तिथि 18 दिसंबर 2026 है।',
+    modalIntroEn:
+      'Under the “Youth Power – Addiction-Free Youth” campaign, Mani Nagendra Singh Foundation in association with Unity Club (U-CLUB), Narsinghpur and Sahyog Kreeda Mandal, Gotegaon hosts the District Level Boys & Girls Kho-Kho Tournament on Sunday, 20 December 2026 at Assembly Hall, Unity Club, Narsinghpur. Team entries close 18 December 2026.',
+    highlightsHi: [
+      'रिपोर्टिंग समय: प्रातः 8:00 बजे (रविवार, 20 दिसंबर 2026) — असेंबली हॉल, यूनिटी क्लब, नरसिंहपुर',
+      'भाग लेने वाली प्रत्येक टीम का संपूर्ण टीम के साथ निर्धारित खेल किट (प्रॉपर यूनिफॉर्म) में उपस्थित होना अनिवार्य है',
+      'टीम की एंट्री 18 दिसंबर 2026 तक अनिवार्य रूप से करा लें; निर्धारित तिथि के बाद कोई भी एंट्री स्वीकार नहीं की जाएगी',
+      'टीम पंजीयन संपर्क: विवेक कहार (7000375573), अभिराज नामदेव (6263212716), यशवर्धा यादव (70242 82342), जिगर यादव (78793 18973)',
+    ],
+    highlightsEn: [
+      'Reporting Time: 8:00 AM (Sunday, 20 Dec 2026) at Assembly Hall, Unity Club, Narsinghpur',
+      'Every team must arrive with the full squad in proper designated sports kit / uniform',
+      'Mandatory team registration deadline is 18 December 2026; no entries accepted thereafter',
+      'Registration Contacts: Vivek Kahar (7000375573), Abhiraj Namdev (6263212716), Yashvardha Yadav (70242 82342), Jigar Yadav (78793 18973)',
+    ],
+    tableHeadersHi: ['विवरण / वर्ग', 'प्रमुख पुरस्कार / जानकारी', 'अतिरिक्त सम्मान / संपर्क'],
+    tableHeadersEn: ['Category / Detail', 'Primary Prize / Info', 'Additional Honors / Contact'],
+    tableRowsHi: [
+      ['बालक वर्ग', 'विजेता टीम: ₹11,000 + ट्रॉफी', 'उपविजेता टीम: ₹9,000 + ट्रॉफी'],
+      ['बालिका वर्ग', 'विजेता टीम: ₹11,000 + ट्रॉफी', 'उपविजेता टीम: ₹9,000 + ट्रॉफी'],
+      ['विशेष व्यक्तिगत पुरस्कार', 'बेस्ट डिफेंडर व बेस्ट अटैकर ट्रॉफी', 'मैन ऑफ द सीरीज ट्रॉफी'],
+      ['टीम पंजीयन (18 दि. तक)', 'विवेक कहार: 7000375573 · अभिराज: 6263212716', 'यशवर्धा: 70242 82342 · जिगर: 78793 18973'],
+    ],
+    tableRowsEn: [
+      ['Boys Division', 'Winner: ₹11,000 + Trophy', 'Runner-Up: ₹9,000 + Trophy'],
+      ['Girls Division', 'Winner: ₹11,000 + Trophy', 'Runner-Up: ₹9,000 + Trophy'],
+      ['Special Trophies', 'Best Defender & Best Attacker', 'Man of the Series Trophy'],
+      ['Team Registration (Till 18 Dec)', 'Vivek: 7000375573 · Abhiraj: 6263212716', 'Yashvardha: 70242 82342 · Jigar: 78793 18973'],
+    ],
+  },
+  {
+    id: 'state-table-tennis',
+    serialNo: 4,
+    titleHi: 'राज्य स्तरीय टेबल टेनिस प्रतियोगिता (सीजन 02 — विधायक कप)',
+    titleEn: 'State Open Table Tennis Tournament (Season 02 — Vidhayak Cup)',
+    dateHi: '20 दिसंबर 2026 (सुबह 09:30 बजे से)',
+    dateEn: '20 December 2026 (Matches Start 09:30 AM)',
+    levelHi: 'राज्य स्तरीय (सीजन 02 — विधायक कप)',
+    levelEn: 'State Level (State Open — Season 02)',
+    participationHi: 'Men’s Team (3), Single, 45+, Women’s Singles · पंजीयन: 18 दि. शाम 6 बजे तक',
+    participationEn: 'Men’s Team (3), Single, 45+, Women’s Singles · Reg. till 18 Dec, 6 PM',
+    venueHi: 'नरसिंहपुर, मध्य प्रदेश (संपर्क: 7089514340 / 9098188140)',
+    venueEn: 'Narsinghpur, M.P. (Contacts: 7089514340 / 9098188140)',
+    status: 'upcoming',
+    actions: [
+      {
+        labelHi: 'श्रेणियाँ, पंजीयन व संपर्क',
+        labelEn: 'Categories & Registration',
+        modalType: 'details',
+        variant: 'primary',
+      },
+    ],
+    modalHeadingHi: 'राज्य स्तरीय टेबल टेनिस प्रतियोगिता — State Open Season 02 (विधायक कप)',
+    modalHeadingEn: 'State Open Table Tennis Tournament — Season 02 (Vidhayak Cup)',
+    modalIntroHi:
+      'नरसिंहपुर खेल महोत्सव 2026 (“युवाओं की शक्ति – नशामुक्ति”) के अंतर्गत मणिनागेंद्र सिंह फाउंडेशन द्वारा 20 दिसंबर 2026 को सुबह 09:30 बजे से राज्य स्तरीय टेबल टेनिस प्रतियोगिता (State Open Tournament — सीजन 02) का आयोजन किया जा रहा है। पंजीयन की अंतिम तिथि 18/12/2026 शाम 06:00 बजे तक है।',
+    modalIntroEn:
+      'Under Narsinghpur Khel Mahotsav 2026 (“Youth Power – Addiction-Free Youth”), Mani Nagendra Singh Foundation presents the State Open Table Tennis Tournament (Season 02 — Vidhayak Cup) on 20 December 2026 starting 09:30 AM. Registration deadline is 18 December 2026 at 06:00 PM.',
+    highlightsHi: [
+      'मैच तिथि व समय: 20 दिसंबर 2026, सुबह 09:30 बजे से प्रारंभ · पंजीयन अंतिम समय-सीमा: 18/12/2026 शाम 06:00 बजे तक',
+      'पंजीयन प्रक्रिया: आधिकारिक पोस्टर पर दिए गए QR कोड के माध्यम से रजिस्ट्रेशन पूर्ण कर उसका स्क्रीनशॉट 7089514340 पर भेजें',
+      'आधिकारिक संपर्क सूत्र: प्रकाश (7089514340) एवं कृष्णा (9098188140)',
+      'आयोजन थीम: युवाओं की शक्ति – नशामुक्ति · आयोजक: मणिनागेंद्र सिंह फाउंडेशन',
+    ],
+    highlightsEn: [
+      'Match Day: 20 Dec 2026 starting 09:30 AM · Registration closes 18 Dec 2026 at 06:00 PM',
+      'Registration Process: Scan the QR code on the official tournament poster and send the completion screenshot to 7089514340',
+      'Tournament Contacts: Prakash (7089514340) & Krishna (9098188140)',
+      'Campaign Theme: Youth Power – Addiction-Free Society · Organizer: Mani Nagendra Singh Foundation',
+    ],
+    tableHeadersHi: ['क्रमांक', 'प्रतियोगिता श्रेणी', 'विवरण / नियम'],
+    tableHeadersEn: ['S.No.', 'Tournament Category', 'Details / Eligibility'],
+    tableRowsHi: [
+      ['01', "Men's Team", 'न्यूनतम एवं अधिकतम 3 खिलाड़ी'],
+      ['02', "Men's Single", 'पुरुष एकल वर्ग'],
+      ['03', "Men's 45+", 'पुरुष 45 वर्ष से अधिक श्रेणी'],
+      ['04', "Women's Singles", 'महिला एकल वर्ग'],
+    ],
+    tableRowsEn: [
+      ['01', "Men's Team", 'Minimum & Maximum 3 Players'],
+      ['02', "Men's Single", 'Men Open Singles'],
+      ['03', "Men's 45+", 'Men 45+ Veteran Category'],
+      ['04', "Women's Singles", 'Women Open Singles'],
+    ],
+  },
+  {
+    id: 'division-badminton',
+    serialNo: 5,
+    titleHi: 'संभाग स्तरीय बैडमिंटन प्रतियोगिता (विधायक कप)',
+    titleEn: 'Division Level Badminton Championship (Vidhayak Cup)',
+    dateHi: '25 से 27 दिसंबर 2026',
+    dateEn: '25 – 27 December 2026',
+    levelHi: 'संभाग स्तरीय (विधायक कप)',
+    levelEn: 'Division Level (Vidhayak Cup)',
+    participationHi: 'अंडर-15, 17, 19, ओपन व वेटरन्स (40+ से 55+) · निःशुल्क प्रवेश',
+    participationEn: 'U-15, U-17, U-19, Open & Veterans (40+–55+) · Free Entry',
+    venueHi: 'खेल एवं युवा कल्याण क्रीडांगन हॉल (चर्च ग्राउंड), नरसिंहपुर',
+    venueEn: 'Sports & Youth Welfare Kreedangan Hall (Church Ground), Narsinghpur',
+    status: 'upcoming',
+    actions: [
+      {
+        labelHi: 'श्रेणियाँ, नियम व संपर्क',
+        labelEn: 'Categories, Rules & Contacts',
+        modalType: 'players',
+        variant: 'primary',
+      },
+    ],
+    modalHeadingHi: 'संभाग स्तरीय बैडमिंटन प्रतियोगिता — विधायक कप (25–27 दिसंबर 2026)',
+    modalHeadingEn: 'Division Level Badminton Championship — Vidhayak Cup (25–27 Dec 2026)',
+    modalIntroHi:
+      'मणिनागेंद्र सिंह फाउंडेशन एवं सहयोगी संस्था नरसिंहपुर जिला बैडमिंटन वेलफेयर एसोसिएशन के संयुक्त तत्वावधान में 25 से 27 दिसंबर 2026 तक खेल एवं युवा कल्याण क्रीडांगन हॉल (चर्च ग्राउंड), नरसिंहपुर में संभाग स्तरीय बैडमिंटन प्रतियोगिता (महिला एवं पुरुष) आयोजित होगी। प्रवेश पूर्णतः निःशुल्क है।',
+    modalIntroEn:
+      'Organized by Mani Nagendra Singh Foundation in association with Narsinghpur District Badminton Welfare Association from 25 to 27 December 2026 at Sports & Youth Welfare Kreedangan Hall (Church Ground), Narsinghpur. Entry is completely free for Men & Women divisions.',
+    highlightsHi: [
+      'प्रवेश शुल्क: पूर्णतः निःशुल्क · प्रतिभागियों के लिए आधार कार्ड लाना अनिवार्य है',
+      'पुरस्कार: प्रत्येक प्रतियोगिता विजेता को ट्रॉफी एवं प्रमाण-पत्र तथा महिला एवं पुरुष वर्ग में समान नगद राशि',
+      'पहली तीन आयु श्रेणियों (अंडर-15, अंडर-17, अंडर-19) एवं ओपन वर्ग में एकल व युगल दोनों मुकाबले होंगे; वेटरन्स केवल युगल होगा',
+      'संपर्क सूत्र: हरभजन सिंह खनूजा (9425168523), अम्बरीश शर्मा (8770673736), विनोद वर्मा (9926409229)',
+    ],
+    highlightsEn: [
+      'Entry Fee: Free Entry · Valid Aadhaar Card is mandatory for participation',
+      'Prizes: Official Trophy & Certificate for every category winner plus equal cash prizes in Women & Men divisions',
+      'U-15, U-17, U-19, and Open categories include both Singles & Doubles; Veterans (40+, 45+, 50+, 55+) is Doubles only',
+      'Official Contacts: Harbhajan Singh Khanuja (9425168523), Ambrish Sharma (8770673736), Vinod Verma (9926409229)',
+    ],
+    tableHeadersHi: ['क्रमांक', 'प्रतियोगिता श्रेणी', 'प्रतिभागी एवं प्रारूप'],
+    tableHeadersEn: ['S.No.', 'Category', 'Participants & Format'],
+    tableRowsHi: [
+      ['01', 'अंडर-15', 'बालक / बालिका (एकल एवं युगल)'],
+      ['02', 'अंडर-17', 'बालक / बालिका (एकल एवं युगल)'],
+      ['03', 'अंडर-19', 'बालक / बालिका (एकल एवं युगल)'],
+      ['04', 'ओपन वर्ग', 'पुरुष / महिला (एकल एवं युगल)'],
+      ['05', 'वेटरन्स (40+, 45+, 50+, 55+)', 'केवल युगल मुकाबला'],
+    ],
+    tableRowsEn: [
+      ['01', 'Under-15', 'Boys / Girls (Singles & Doubles)'],
+      ['02', 'Under-17', 'Boys / Girls (Singles & Doubles)'],
+      ['03', 'Under-19', 'Boys / Girls (Singles & Doubles)'],
+      ['04', 'Open Category', 'Men / Women (Singles & Doubles)'],
+      ['05', 'Veterans (40+, 45+, 50+, 55+)', 'Doubles Only'],
+    ],
+  },
+  {
+    id: 'state-volleyball',
+    serialNo: 6,
+    titleHi: 'राज्य स्तरीय सीनियर वॉलीबॉल',
+    titleEn: 'State Level Senior Volleyball',
+    dateHi: '26 से 28 दिसंबर 2026',
+    dateEn: '26 – 28 December 2026',
+    levelHi: 'राज्य स्तरीय',
+    levelEn: 'State Level',
+    participationHi: '13 महिला एवं 13 पुरुष टीमें',
+    participationEn: '13 Women & 13 Men Teams',
+    venueHi: 'वॉलीबॉल कोर्ट, स्टेडियम ग्राउंड नरसिंहपुर',
+    venueEn: 'Volleyball Courts, Stadium Ground Narsinghpur',
+    status: 'upcoming',
+    actions: [
+      { labelHi: 'मैच शेड्यूल / लाइव स्कोर', labelEn: 'Match Schedule / Live Score', modalType: 'schedule', variant: 'primary' },
+    ],
+    modalHeadingHi: 'राज्य स्तरीय सीनियर वॉलीबॉल — मैच शेड्यूल एवं लाइव स्कोर सेंटर',
+    modalHeadingEn: 'State Level Senior Volleyball — Match Schedule & Live Score Center',
+    modalIntroHi:
+      '26 से 28 दिसंबर 2026 तक नरसिंहपुर में 13 महिला एवं 13 पुरुष टीमों के बीच डे-नाइट फ्लडलाइट वॉलीबॉल महामुकाबले आयोजित होंगे।',
+    modalIntroEn:
+      'Scheduled from 26 to 28 December 2026 featuring 13 Women and 13 Men senior teams competing across floodlit courts in Narsinghpur.',
+    highlightsHi: [
+      '26 दिसंबर: प्रातः 9:00 बजे टीम रिपोर्टिंग, उद्घाटन समारोह एवं पूल-अ/ब लीग मैच',
+      '27 दिसंबर: क्वार्टर फाइनल एवं महिला/पुरुष प्री-सेमीफाइनल मुकाबले (फ्लडलाइट)',
+      '28 दिसंबर: सेमीफाइनल, भव्य फाइनल एवं पुरस्कार वितरण समारोह',
+    ],
+    highlightsEn: [
+      '26 Dec: 9:00 AM team check-in, inauguration, and Pool A/B league matches',
+      '27 Dec: Quarter-finals and evening floodlit knockout fixtures',
+      '28 Dec: Semi-finals, Grand Finals, and Championship Prize Distribution',
+    ],
+    tableHeadersHi: ['दिनांक', 'सत्र / कोर्ट', 'मुकाबला चरण', 'स्थिति'],
+    tableHeadersEn: ['Date', 'Session / Court', 'Stage', 'Status'],
+    tableRowsHi: [
+      ['26 दिसंबर 2026', 'प्रातः 10:00 · कोर्ट 1 व 2', 'उद्घाटन एवं पूल लीग मैच (महिला/पुरुष)', 'आगामी'],
+      ['27 दिसंबर 2026', 'अपराह्न 02:00 · कोर्ट 1 व 2', 'पूल निर्णायक व क्वार्टर फाइनल', 'आगामी'],
+      ['28 दिसंबर 2026', 'प्रातः 10:00 · मुख्य कोर्ट', 'सेमीफाइनल मुकाबले', 'आगामी'],
+      ['28 दिसंबर 2026', 'सायं 05:30 · मुख्य कोर्ट', 'महिला व पुरुष ग्रैंड फाइनल', 'आगामी'],
+    ],
+    tableRowsEn: [
+      ['26 Dec 2026', '10:00 AM · Courts 1 & 2', 'Inauguration & Pool League Matches', 'Upcoming'],
+      ['27 Dec 2026', '02:00 PM · Courts 1 & 2', 'Pool Deciders & Quarter-Finals', 'Upcoming'],
+      ['28 Dec 2026', '10:00 AM · Center Court', 'Men & Women Semi-Finals', 'Upcoming'],
+      ['28 Dec 2026', '05:30 PM · Center Court', 'Grand Finals & Award Ceremony', 'Upcoming'],
+    ],
+  },
+  {
+    id: 'all-india-cricket',
+    serialNo: 7,
+    titleHi: 'अखिल भारतीय लेदर बॉल क्रिकेट टूर्नामेंट',
+    titleEn: 'All India Leather Ball Cricket Tournament',
+    dateHi: '6 से 16 जनवरी 2027',
+    dateEn: '6 – 16 January 2027',
+    levelHi: 'अखिल भारतीय',
+    levelEn: 'All India Level',
+    participationHi: '4 महिला एवं 12 पुरुष टीमें',
+    participationEn: '4 Women & 12 Men Teams',
+    venueHi: 'मुख्य क्रिकेट ग्राउंड, जिला मुख्यालय नरसिंहपुर',
+    venueEn: 'Main Cricket Ground, District HQ Narsinghpur',
+    status: 'upcoming',
+    actions: [
+      { labelHi: 'लाइव स्कोरबोर्ड', labelEn: 'Live Scoreboard', modalType: 'scoreboard', variant: 'primary' },
+    ],
+    modalHeadingHi: 'अखिल भारतीय लेदर बॉल क्रिकेट — लाइव स्कोरबोर्ड एवं टूर्नामेंट कार्यक्रम',
+    modalHeadingEn: 'All India Leather Ball Cricket — Live Scoreboard & Match Program',
+    modalIntroHi:
+      '6 से 16 जनवरी 2027 तक नरसिंहपुर में देशभर की 12 प्रमुख पुरुष एवं 4 महिला टीमों के बीच अखिल भारतीय लेदर बॉल क्रिकेट महाकुंभ का आयोजन होगा। टॉस से अंतिम गेंद तक लाइव स्कोर यहाँ अपडेट होगा।',
+    modalIntroEn:
+      'From 6 to 16 January 2027, 12 premier Men teams and 4 Women teams from across India compete in official white-ball leather cricket matches with live ball-by-ball updates.',
+    highlightsHi: [
+      'पुरुष वर्ग: 12 अखिल भारतीय टीमें (4 पूल × 3 टीमें, 20-20 / 30-30 ओवर प्रारूप)',
+      'महिला वर्ग: 4 शीर्ष क्षेत्रीय व राज्य टीमें — विशेष प्रदर्शनी एवं फाइनल मुकाबला',
+      'मैन ऑफ द मैच, मैन ऑफ द सीरीज़, सर्वश्रेष्ठ बल्लेबाज व सर्वश्रेष्ठ गेंदबाज पुरस्कार',
+    ],
+    highlightsEn: [
+      'Men Division: 12 All-India teams across 4 competitive pools',
+      'Women Division: 4 premier teams competing for the Women Championship Trophy',
+      'Player of the Match, Best Batter, Best Bowler, and Player of the Series honors',
+    ],
+    tableHeadersHi: ['तिथि', 'मुकाबला / चरण', 'वर्ग', 'लाइव अपडेट स्थिति'],
+    tableHeadersEn: ['Date', 'Fixture / Stage', 'Division', 'Live Status'],
+    tableRowsHi: [
+      ['6 जनवरी 2027', 'भव्य उद्घाटन व पूल-अ ओपनिंग मैच', 'पुरुष (12 टीमें)', 'टॉस प्रातः 09:00 बजे'],
+      ['7–12 जनवरी 2027', 'पूल-अ, ब, स, द लीग मुकाबले', 'पुरुष एवं महिला', 'शेड्यूल अनुसार'],
+      ['13–14 जनवरी 2027', 'क्वार्टर फाइनल एवं महिला सेमीफाइनल', 'पुरुष एवं महिला', 'आगामी'],
+      ['15–16 जनवरी 2027', 'सेमीफाइनल व महा-फाइनल मुकाबला', 'ग्रैंड फिनाले', 'आधिकारिक फेसबुक लाइव'],
+    ],
+    tableRowsEn: [
+      ['6 Jan 2027', 'Opening Ceremony & Pool A Opener', 'Men (12 Teams)', 'Toss at 09:00 AM'],
+      ['7–12 Jan 2027', 'Pool A, B, C, D League Matches', 'Men & Women', 'As Scheduled'],
+      ['13–14 Jan 2027', 'Quarter-Finals & Women Semi-Finals', 'Men & Women', 'Upcoming'],
+      ['15–16 Jan 2027', 'Semi-Finals & Grand Championship Final', 'Grand Finale', 'Official Facebook Live'],
+    ],
+  },
+  {
+    id: 'state-women-football',
+    serialNo: 8,
+    titleHi: 'राज्य स्तरीय महिला फुटबॉल',
+    titleEn: 'State Level Women Football',
+    dateHi: 'जनवरी 2027',
+    dateEn: 'January 2027',
+    levelHi: 'राज्य स्तरीय',
+    levelEn: 'State Level',
+    participationHi: '8 महिला टीमें',
+    participationEn: '8 Women Teams',
+    venueHi: 'फुटबॉल मैदान, जिला मुख्यालय नरसिंहपुर',
+    venueEn: 'Football Ground, District HQ Narsinghpur',
+    status: 'upcoming',
+    actions: [
+      { labelHi: 'फिक्सचर देखें', labelEn: 'View Fixtures', modalType: 'fixture', variant: 'primary' },
+    ],
+    modalHeadingHi: 'राज्य स्तरीय महिला फुटबॉल — नॉकआउट / पूल फिक्सचर',
+    modalHeadingEn: 'State Level Women Football — Official Fixtures',
+    modalIntroHi:
+      'महिला खेल सशक्तिकरण को समर्पित राज्य स्तरीय महिला फुटबॉल प्रतियोगिता में मध्य प्रदेश की 8 सशक्त महिला टीमें भाग लेंगी।',
+    modalIntroEn:
+      'Dedicated to women’s sports empowerment, featuring 8 top women’s football squads from across Madhya Pradesh.',
+    highlightsHi: [
+      'दो पूल (पूल-अ: 4 टीमें एवं पूल-ब: 4 टीमें) — शीर्ष 2 टीमें सेमीफाइनल में प्रवेश करेंगी',
+      'महिला खिलाड़ियों हेतु सुरक्षित आवासीय व्यवस्था, पौष्टिक आहार एवं चिकित्सा सुविधा',
+      'अखिल भारतीय फुटबॉल महासंघ के मानकों के अनुरूप प्रमाणित रेफरी पैनल द्वारा संचालन',
+    ],
+    highlightsEn: [
+      'Two pools of 4 teams each — top 2 teams qualify for Semi-Finals',
+      'Dedicated safe residential lodging, nutrition, and medical support for women athletes',
+      'Officiated by certified referees under standard state football regulations',
+    ],
+    tableHeadersHi: ['चरण', 'मैच विवरण', 'पूल', 'निर्धारित समय'],
+    tableHeadersEn: ['Round', 'Match Details', 'Pool', 'Timing'],
+    tableRowsHi: [
+      ['मैच 1 व 2', 'टीम अ-1 बनाम अ-2 · टीम अ-3 बनाम अ-4', 'पूल अ (4 टीमें)', 'प्रातः 09:30 से'],
+      ['मैच 3 व 4', 'टीम ब-1 बनाम ब-2 · टीम ब-3 बनाम ब-4', 'पूल ब (4 टीमें)', 'अपराह्न 02:00 से'],
+      ['सेमीफाइनल 1 व 2', 'विजेता पूल-अ बनाम उपविजेता पूल-ब', 'नॉकआउट', 'जनवरी 2027'],
+      ['ग्रैंड फाइनल', 'सेमीफाइनल-1 विजेता बनाम सेमीफाइनल-2 विजेता', 'फाइनल', 'जनवरी 2027'],
+    ],
+    tableRowsEn: [
+      ['Matches 1 & 2', 'Team A1 vs A2 · Team A3 vs A4', 'Pool A (4 Teams)', 'From 09:30 AM'],
+      ['Matches 3 & 4', 'Team B1 vs B2 · Team B3 vs B4', 'Pool B (4 Teams)', 'From 02:00 PM'],
+      ['Semi-Finals 1 & 2', 'Pool A Top vs Pool B Runner-up', 'Knockout', 'January 2027'],
+      ['Grand Final', 'SF-1 Winner vs SF-2 Winner', 'Final', 'January 2027'],
+    ],
+  },
+  {
+    id: 'district-judo',
+    serialNo: 9,
+    titleHi: 'जिला स्तरीय जूडो प्रतियोगिता',
+    titleEn: 'District Level Judo Competition',
+    dateHi: 'जनवरी 2027',
+    dateEn: 'January 2027',
+    levelHi: 'जिला स्तरीय',
+    levelEn: 'District Level',
+    participationHi: 'लगभग 30 बालक एवं 50 बालिका खिलाड़ी',
+    participationEn: 'Approx. 30 Boys & 50 Girls Players',
+    venueHi: 'इनडोर मैट एरीना, नरसिंहपुर',
+    venueEn: 'Indoor Mat Arena, Narsinghpur',
+    status: 'upcoming',
+    actions: [
+      { labelHi: 'नियम व विवरण', labelEn: 'Rules & Details', modalType: 'rules', variant: 'primary' },
+    ],
+    modalHeadingHi: 'जिला स्तरीय जूडो प्रतियोगिता — आधिकारिक नियम एवं भार वर्ग',
+    modalHeadingEn: 'District Level Judo Competition — Official Rules & Weight Classes',
+    modalIntroHi:
+      'आत्मरक्षा और अनुशासन को बढ़ावा देने हेतु नरसिंहपुर जिले के लगभग 30 बालक एवं 50 बालिका जूडो खिलाड़ी मानक मैट पर प्रतिस्पर्धा करेंगे।',
+    modalIntroEn:
+      'Promoting self-defense and discipline among district youth with ~30 Boys and ~50 Girls competing on regulation Judo mats.',
+    highlightsHi: [
+      'प्रतियोगिता प्रातः वजन परीक्षण के उपरांत भार वर्ग के अनुसार प्रारंभ होगी',
+      'मानक सफेद/नीला जूडो पोशाक एवं आयु प्रमाण-पत्र (आधार / विद्यालय परिचय-पत्र) अनिवार्य',
+      'इप्पॉन एवं वज़ा-अरी अंक प्रणाली प्रमाणित निर्णायकों द्वारा लागू',
+    ],
+    highlightsEn: [
+      'Mandatory morning weigh-in before official bracket bouts begin',
+      'Regulation Judo Gi uniform and valid Age Proof (Aadhaar / School ID) required',
+      'Scored strictly under official Ippon & Waza-ari rules by certified referees',
+    ],
+    tableHeadersHi: ['वर्ग', 'अनुमानित खिलाड़ी', 'प्रमुख भार वर्ग', 'अवधि'],
+    tableHeadersEn: ['Division', 'Expected Athletes', 'Weight Classes', 'Bout Duration'],
+    tableRowsHi: [
+      ['बालिका वर्ग', 'लगभग 50 बालिकाएं', '36, 40, 44, 48, 52, +57 किग्रा', '3 मिनट'],
+      ['बालक वर्ग', 'लगभग 30 बालक', '40, 45, 50, 55, 60, +66 किग्रा', '3 मिनट'],
+    ],
+    tableRowsEn: [
+      ['Girls Division', 'Approx. 50 Girls', '36, 40, 44, 48, 52, +57 kg', '3 Minutes'],
+      ['Boys Division', 'Approx. 30 Boys', '40, 45, 50, 55, 60, +66 kg', '3 Minutes'],
+    ],
+  },
+  {
+    id: 'district-chess',
+    serialNo: 10,
+    titleHi: 'जिला स्तरीय शतरंज प्रतियोगिता',
+    titleEn: 'District Level Chess Championship',
+    dateHi: 'जनवरी 2027',
+    dateEn: 'January 2027',
+    levelHi: 'जिला स्तरीय',
+    levelEn: 'District Level',
+    participationHi: 'लगभग 50 बालक एवं 50 बालिका खिलाड़ी',
+    participationEn: 'Approx. 50 Boys & 50 Girls Players',
+    venueHi: 'सभागार कक्ष, जिला मुख्यालय नरसिंहपुर',
+    venueEn: 'Main Auditorium Hall, District HQ Narsinghpur',
+    status: 'upcoming',
+    actions: [
+      { labelHi: 'राउंड लिस्ट', labelEn: 'Round List', modalType: 'rounds', variant: 'primary' },
+    ],
+    modalHeadingHi: 'जिला स्तरीय शतरंज प्रतियोगिता — स्विस लीग राउंड लिस्ट',
+    modalHeadingEn: 'District Level Chess — Swiss League Round List',
+    modalIntroHi:
+      'बौद्धिक विकास हेतु लगभग 50 बालक एवं 50 बालिका खिलाड़ियों के बीच 5-राउंड स्विस प्रणाली (रैपिड शतरंज) प्रतियोगिता आयोजित की जाएगी।',
+    modalIntroEn:
+      '5-round Swiss System Rapid Chess tournament bringing together approx. 50 Boys and 50 Girls across District Narsinghpur.',
+    highlightsHi: [
+      'प्रारूप: फिडे रैपिड नियम — 15 मिनट + 5 सेकंड प्रति चाल',
+      'कुल 5 स्विस राउंड (बालक एवं बालिका वर्ग की पृथक मेरिट सूची)',
+      'टाई-ब्रेक नियम: बुकोल्ज़ एवं सोन्नेबोर्न-बर्गर प्रणाली लागू',
+    ],
+    highlightsEn: [
+      'Format: FIDE Rapid rules — 15 mins + 5 sec increment per move',
+      '5 Swiss rounds with separate Boys and Girls merit standings',
+      'Tie-breaks resolved via Buchholz and Sonneborn-Berger systems',
+    ],
+    tableHeadersHi: ['राउंड', 'समय (अनुमानित)', 'श्रेणी', 'स्थिति'],
+    tableHeadersEn: ['Round', 'Estimated Time', 'Category', 'Status'],
+    tableRowsHi: [
+      ['राउंड 1 व 2', 'प्रातः 10:00 – 12:15', 'बालक (50) एवं बालिका (50)', 'पेयरिंग तैयार होगी'],
+      ['राउंड 3 व 4', 'अपराह्न 01:15 – 03:30', 'स्विस अंक आधारित पेयरिंग', 'आगामी'],
+      ['राउंड 5 (निर्णायक)', 'अपराह्न 03:45 – 04:45', 'शीर्ष बोर्ड फाइनल मुकाबले', 'आगामी'],
+    ],
+    tableRowsEn: [
+      ['Rounds 1 & 2', '10:00 AM – 12:15 PM', 'Boys (50) & Girls (50)', 'Pairings on Match Day'],
+      ['Rounds 3 & 4', '01:15 PM – 03:30 PM', 'Swiss Score Pairings', 'Upcoming'],
+      ['Round 5 (Decider)', '03:45 PM – 04:45 PM', 'Top Board Title Clashes', 'Upcoming'],
+    ],
+  },
+  {
+    id: 'district-carrom',
+    serialNo: 11,
+    titleHi: 'जिला स्तरीय कैरम प्रतियोगिता',
+    titleEn: 'District Level Carrom Competition',
+    dateHi: 'जनवरी 2027',
+    dateEn: 'January 2027',
+    levelHi: 'जिला स्तरीय',
+    levelEn: 'District Level',
+    participationHi: 'लगभग 30 महिला एवं 30 पुरुष खिलाड़ी',
+    participationEn: 'Approx. 30 Women & 30 Men Players',
+    venueHi: 'इनडोर खेल कक्ष, जिला मुख्यालय नरसिंहपुर',
+    venueEn: 'Indoor Games Hall, District HQ Narsinghpur',
+    status: 'upcoming',
+    actions: [
+      { labelHi: 'विवरण देखें', labelEn: 'View Details', modalType: 'details', variant: 'primary' },
+    ],
+    modalHeadingHi: 'जिला स्तरीय कैरम प्रतियोगिता — प्रतियोगिता विवरण एवं नियम',
+    modalHeadingEn: 'District Level Carrom — Competition Details & Format',
+    modalIntroHi:
+      'जिला मुख्यालय नरसिंहपुर में लगभग 30 महिला एवं 30 पुरुष खिलाड़ियों के लिए टूर्नामेंट-ग्रेड प्लाई बोर्ड पर आधिकारिक कैरम स्पर्धा आयोजित होगी।',
+    modalIntroEn:
+      'Featuring approx. 30 Women and 30 Men players competing on official tournament-grade Carrom boards in Narsinghpur.',
+    highlightsHi: [
+      'अखिल भारतीय कैरम महासंघ के मानकों के अनुसार 25 अंक या 8 बोर्ड का मुकाबला',
+      'महिला एवं पुरुष वर्गों के पृथक नॉकआउट ड्रॉ एवं सेमीफाइनल-फाइनल मुकाबले',
+      'प्रतियोगिता हेतु बोर्ड, कॉइन्स एवं बोरिक पाउडर आयोजन समिति द्वारा उपलब्ध कराए जाएंगे',
+    ],
+    highlightsEn: [
+      'Played under AICF rules: first to 25 points or maximum 8 boards per match',
+      'Separate knockout draws for Women (30) and Men (30) categories',
+      'Official competition boards and coins provided by the organizing committee',
+    ],
+    tableHeadersHi: ['वर्ग', 'प्रतिभागी संख्या', 'मैच प्रारूप', 'पुरस्कार'],
+    tableHeadersEn: ['Division', 'Participants', 'Match Format', 'Prizes'],
+    tableRowsHi: [
+      ['महिला एकल वर्ग', 'लगभग 30 खिलाड़ी', '25 अंक / 8 बोर्ड', 'प्रथम, द्वितीय व तृतीय ट्रॉफी'],
+      ['पुरुष एकल वर्ग', 'लगभग 30 खिलाड़ी', '25 अंक / 8 बोर्ड', 'प्रथम, द्वितीय व तृतीय ट्रॉफी'],
+    ],
+    tableRowsEn: [
+      ['Women Singles', 'Approx. 30 Players', '25 Points / 8 Boards', '1st, 2nd & 3rd Trophies'],
+      ['Men Singles', 'Approx. 30 Players', '25 Points / 8 Boards', '1st, 2nd & 3rd Trophies'],
+    ],
+  },
+];
+
+export const KHEL_FAN_POLL_OPTIONS: FanPollOption[] = [
+  {
+    id: 'cricket',
+    labelHi: 'अखिल भारतीय लेदर बॉल क्रिकेट (6–16 जनवरी)',
+    labelEn: 'All India Leather Ball Cricket (6–16 Jan)',
+    subtitleHi: '4 महिला एवं 12 पुरुष टीमें',
+    subtitleEn: '4 Women & 12 Men Teams',
+    initialVotes: 342,
+  },
+  {
+    id: 'volleyball',
+    labelHi: 'राज्य स्तरीय सीनियर वॉलीबॉल (26–28 दिसंबर)',
+    labelEn: 'State Level Senior Volleyball (26–28 Dec)',
+    subtitleHi: '13 महिला एवं 13 पुरुष टीमें',
+    subtitleEn: '13 Women & 13 Men Teams',
+    initialVotes: 248,
+  },
+  {
+    id: 'football',
+    labelHi: 'राज्य स्तरीय महिला फुटबॉल (जनवरी 2027)',
+    labelEn: 'State Level Women Football (Jan 2027)',
+    subtitleHi: '8 महिला टीमें',
+    subtitleEn: '8 Women Teams',
+    initialVotes: 164,
+  },
+  {
+    id: 'indoor-traditional',
+    labelHi: 'खो-खो, टेबल टेनिस (20 दि.) एवं बैडमिंटन (25–27 दि.)',
+    labelEn: 'Kho-Kho, Table Tennis (20 Dec) & Badminton (25–27 Dec)',
+    subtitleHi: 'विधायक कप — जूडो, शतरंज व कैरम सहित',
+    subtitleEn: 'Vidhayak Cup — Plus Judo, Chess & Carrom',
+    initialVotes: 136,
+  },
+];
+
+export const KHEL_GALLERY_PHOTOS: KhelGalleryPhoto[] = [
+  {
+    id: 'dangal-01-trophy-finale',
+    src: '/assets/aistudio/FB_IMG_1797449974810_b6b047e0.jpg',
+    category: 'dangal',
+    titleHi: 'रात्रिकालीन महामुकाबले के पश्चात विशाल ईनामी दंगल 2026 ट्रॉफी व अतिथिगण',
+    titleEn: 'Floodlit Finale Trophy Ceremony with Guests & Finalist Wrestlers',
+    eventHi: 'विशाल ईनामी दंगल · शिवाजी मैदान, नरसिंहपुर',
+    eventEn: 'Vishal Inami Dangal · Shivaji Ground, Narsinghpur',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-02-dual-trophies',
+    src: '/assets/aistudio/FB_IMG_1797449930581_a89e8a0e.jpg',
+    category: 'dangal',
+    titleHi: 'मुख्य मंच पर दोनों भव्य ट्रॉफियों एवं पहलवानों का सम्मान समारोह',
+    titleEn: 'Stage Felicitation Holding Grand Vishal Inami Dangal 2026 Trophies',
+    eventHi: 'विशाल ईनामी दंगल · शिवाजी मैदान, नरसिंहपुर',
+    eventEn: 'Vishal Inami Dangal · Shivaji Ground, Narsinghpur',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-03-floodlit-bout',
+    src: '/assets/aistudio/FB_IMG_1797449961384_4b507b02.jpg',
+    category: 'dangal',
+    titleHi: 'रात्रिकालीन दूधिया रोशनी में मिट्टी के अखाड़े पर दमदार कुश्ती मुकाबला',
+    titleEn: 'Heavyweight Clay Akhada Clash Under Evening Floodlights',
+    eventHi: 'विशाल ईनामी दंगल (87 जोड़े पहलवान)',
+    eventEn: 'Vishal Inami Dangal (87 Wrestler Bouts)',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-04-shield-winner',
+    src: '/assets/aistudio/FB_IMG_1797449944835_cacb1f30.jpg',
+    category: 'dangal',
+    titleHi: 'विजेता पहलवान को विधायक कप विशाल ईनामी दंगल शील्ड व मेडल भेंट',
+    titleEn: 'Presenting Official Vidhayak Cup Dangal Shield to Winner on Stage',
+    eventHi: 'पुरस्कार वितरण समारोह · शिवाजी मैदान',
+    eventEn: 'Award Ceremony · Shivaji Ground',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-05-gada-honor',
+    src: '/assets/aistudio/FB_IMG_1797449951882_3891cc2f.jpg',
+    category: 'dangal',
+    isPortrait: true,
+    titleHi: 'विजेता पहलवान को गौरवशाली गदा एवं पुष्पमाला से भव्य सम्मान',
+    titleEn: 'Ceremonial Golden Mace (Gada) & Garland Honor on Main Stage',
+    eventHi: 'पुरस्कार वितरण समारोह · शिवाजी मैदान',
+    eventEn: 'Award Ceremony · Shivaji Ground',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-06-arena-wide',
+    src: '/assets/aistudio/FB_IMG_1797449959351_dd7c0644.jpg',
+    category: 'dangal',
+    titleHi: 'पारंपरिक ढोल-नगाड़ों और सैकड़ों दर्शकों के बीच जगमगाता रात्रिकालीन अखाड़ा',
+    titleEn: 'Wide Floodlit Clay Akhada Arena with Traditional Dhol & Spectators',
+    eventHi: 'नरसिंह खेल महोत्सव 2026 · विशाल ईनामी दंगल',
+    eventEn: 'Narsingh Khel Mahotsav 2026 · Dangal',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-07-trophy-lift',
+    src: '/assets/aistudio/FB_IMG_1797449924187_cf9071f8.jpg',
+    category: 'dangal',
+    titleHi: 'मंच पर विशाल ईनामी दंगल 2026 चैंपियनशिप ट्रॉफी का विजयोत्सव',
+    titleEn: 'Celebrating with Grand Vishal Inami Dangal 2026 Championship Trophy',
+    eventHi: 'मणिनागेंद्र सिंह फाउंडेशन · नरसिंहपुर',
+    eventEn: 'Mani Nagendra Singh Foundation · Narsinghpur',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-08-day-action',
+    src: '/assets/aistudio/FB_IMG_1797449981154_c46eaf75.jpg',
+    category: 'dangal',
+    isPortrait: true,
+    titleHi: 'मिट्टी के अखाड़े में कुश्ती कला और दमखम का रोमांचक प्रदर्शन',
+    titleEn: 'Action Grappling & Traditional Mat Technique in Clay Akhada',
+    eventHi: 'विशाल ईनामी दंगल (87 जोड़े मुकाबले)',
+    eventEn: 'Vishal Inami Dangal (87 Bouts)',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-09-youth-shield',
+    src: '/assets/aistudio/FB_IMG_1797449919824_1ee77f08.jpg',
+    category: 'dangal',
+    titleHi: 'उत्कृष्ट प्रदर्शन करने वाले युवा पहलवान को शील्ड व सम्मान प्रदान करते हुए अतिथिगण',
+    titleEn: 'Honoring Rising Wrestler with Official Dangal Shield on Stage',
+    eventHi: 'शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर',
+    eventEn: 'Shivaji Ground (Church Ground), Narsinghpur',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-10-cup-medal',
+    src: '/assets/aistudio/FB_IMG_1797449910140_4b2d0ed0.jpg',
+    category: 'dangal',
+    titleHi: '07 दिसम्बर 2026 मुख्य मंच पर विजेता पहलवान को कप व मेडल से सम्मान',
+    titleEn: 'Cup & Medal Presentation to Champion Wrestler (7 December 2026)',
+    eventHi: 'विधायक कप विशाल ईनामी दंगल',
+    eventEn: 'Vidhayak Cup Vishal Inami Dangal',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-11-night-grip',
+    src: '/assets/aistudio/FB_IMG_1797449956001_78d63376.jpg',
+    category: 'dangal',
+    titleHi: 'कांटे की टक्कर — रात्रिकालीन दंगल में अखाड़ा निर्णायकों व दर्शकों का उत्साह',
+    titleEn: 'Intense Grappling Lock-up Watched Closely by Akhada Officials',
+    eventHi: 'विशाल ईनामी दंगल · शिवाजी मैदान',
+    eventEn: 'Vishal Inami Dangal · Shivaji Ground',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-12-crowd',
+    src: '/assets/aistudio/FB_IMG_1797449970788_ed0e9e3b.jpg',
+    category: 'dangal',
+    titleHi: 'शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर में दंगल देखने उमड़ा विशाल जनसैलाब',
+    titleEn: 'Thousands of Spectators Packed Around Shivaji Ground Wrestling Arena',
+    eventHi: 'नरसिंह खेल महोत्सव 2026 · दर्शक दीर्घा',
+    eventEn: 'Narsingh Khel Mahotsav 2026 · Spectators',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-13-ustad-bout',
+    src: '/assets/aistudio/FB_IMG_1797449977935_09afb878.jpg',
+    category: 'dangal',
+    isPortrait: true,
+    titleHi: 'अखाड़ा उस्तादों एवं निर्णायकों की देखरेख में अनुशासित पारंपरिक कुश्ती मुकाबला',
+    titleEn: 'Disciplined Bout Officiated by Akhada Mentors & Referees',
+    eventHi: 'विशाल ईनामी दंगल (संस्कार व मर्यादा)',
+    eventEn: 'Vishal Inami Dangal (Akhada Tradition)',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'dangal-14-closing-memory',
+    src: '/assets/aistudio/FB_IMG_1797449916133_beeb462f.jpg',
+    category: 'dangal',
+    titleHi: 'आयोजन समिति, निर्णायकों एवं विजेता पहलवानों के साथ दंगल समापन की यादगार झलक',
+    titleEn: 'Memorable Closing Ceremony Group Photo in the Clay Akhada',
+    eventHi: 'मणिनागेंद्र सिंह फाउंडेशन · नरसिंहपुर',
+    eventEn: 'Mani Nagendra Singh Foundation · Narsinghpur',
+    dateHi: '7 दिसंबर 2026',
+    dateEn: '7 Dec 2026',
+  },
+  {
+    id: 'gal-hockey',
+    src: '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg',
+    category: 'hockey',
+    titleHi: 'राज्य स्तरीय हॉकी टूर्नामेंट — रोमांचक मैदानी झलकियाँ',
+    titleEn: 'State Level Hockey Tournament — Matchday Action',
+    eventHi: 'राज्य स्तरीय हॉकी टूर्नामेंट · नरसिंहपुर',
+    eventEn: 'State Level Hockey Tournament · Narsinghpur',
+    dateHi: '9–13 दिसंबर 2026',
+    dateEn: '9–13 Dec 2026',
+  },
+  {
+    id: 'gal-arena',
+    src: FOUNDATION_IMAGES.sports,
+    category: 'khel',
+    titleHi: 'नरसिंहपुर एवं गोटेगांव खेल परिसर — खिलाड़ी प्रशिक्षण व प्रोत्साहन',
+    titleEn: 'Narsinghpur & Gotegaon Sports Complex — Athlete Training',
+    eventHi: 'नरसिंह खेल महोत्सव 2026-27',
+    eventEn: 'Narsingh Khel Mahotsav 2026-27',
+    dateHi: 'दिसंबर 2026 – जनवरी 2027',
+    dateEn: 'Dec 2026 – Jan 2027',
+  },
+  {
+    id: 'gal-sainik',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-16_at_5.31.55_PM_098f350f.jpeg',
+    category: 'khel',
+    titleHi: 'मणिनागेंद्र सिंह सैनिक स्कूल एवं युवा प्रतिभा प्रोत्साहन पहल',
+    titleEn: 'Mani Nagendra Singh Sainik School & Youth Sports Outreach',
+    eventHi: 'मणिनागेंद्र सिंह फाउंडेशन',
+    eventEn: 'Mani Nagendra Singh Foundation',
+    dateHi: 'गोटेगांव · नरसिंहपुर',
+    dateEn: 'Gotegaon · Narsinghpur',
+  },
+];
+
+export const LIVE_BROADCAST_SLOTS: LiveBroadcastSlot[] = [
+  {
+    id: 'stream-volleyball',
+    matchHi: 'राज्य स्तरीय सीनियर वॉलीबॉल — मुख्य कोर्ट लाइव प्रसारण',
+    matchEn: 'State Level Senior Volleyball — Center Court Live Broadcast',
+    scheduleHi: '26 से 28 दिसंबर 2026 · सायं फ्लडलाइट मुकाबले',
+    scheduleEn: '26–28 Dec 2026 · Evening Floodlit Fixtures',
+    channelStatusHi: 'शेड्यूल प्रसारण',
+    channelStatusEn: 'Scheduled Stream',
+    youtubeUrl: KHEL_VENUE_INFO.youtubeChannelUrl,
+  },
+  {
+    id: 'stream-cricket',
+    matchHi: 'अखिल भारतीय लेदर बॉल क्रिकेट — प्रातः 9:00 बजे से लाइव',
+    matchEn: 'All India Leather Ball Cricket — Live from 9:00 AM',
+    scheduleHi: '6 से 16 जनवरी 2027 · नरसिंहपुर मुख्य क्रिकेट ग्राउंड',
+    scheduleEn: '6–16 Jan 2027 · Narsinghpur Main Cricket Ground',
+    channelStatusHi: 'आगामी लाइव',
+    channelStatusEn: 'Upcoming Live',
+    youtubeUrl: KHEL_VENUE_INFO.youtubeChannelUrl,
+  },
+  {
+    id: 'stream-highlights',
+    matchHi: 'राज्य स्तरीय हॉकी व इनामी दंगल — मुख्य झलकियाँ',
+    matchEn: 'State Hockey & Prize Dangal — Official Match Highlights',
+    scheduleHi: 'संपन्न मुकाबले · दिसंबर 2026 रीप्ले उपलब्ध',
+    scheduleEn: 'Concluded Events · Dec 2026 Replays Available',
+    channelStatusHi: 'रीप्ले उपलब्ध',
+    channelStatusEn: 'Replay Ready',
+    youtubeUrl: KHEL_VENUE_INFO.youtubeChannelUrl,
+  },
+];

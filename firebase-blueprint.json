@@ -1,0 +1,324 @@
+{
+  "entities": {
+    "DailyVisit": {
+      "title": "DailyVisit",
+      "description": "Aggregate daily visitor count for the Mani Nagendra Singh Foundation website, keyed by IST calendar date (YYYY-MM-DD). Contains no PII.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "IST calendar date in YYYY-MM-DD format matching the document ID.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "count": {
+          "type": "integer",
+          "description": "Total number of website visits recorded on this IST calendar date."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily visit counter was last incremented."
+        }
+      },
+      "required": ["date", "count", "updatedAt"]
+    },
+    "SiteStats": {
+      "title": "SiteStats",
+      "description": "All-time aggregate website visitor summary for Mani Nagendra Singh Foundation. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "totalVisits": {
+          "type": "integer",
+          "description": "Cumulative count of website visits recorded across all days."
+        },
+        "lastVisitDate": {
+          "type": "string",
+          "description": "Most recent IST calendar date (YYYY-MM-DD) with a recorded visit.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cumulative visitor count was last incremented."
+        }
+      },
+      "required": ["totalVisits", "lastVisitDate", "updatedAt"]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Live aggregate fan poll vote counter for Narsingh Khel Mahotsav 2026-27 tournaments. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "optionId": {
+          "type": "string",
+          "description": "Tournament poll option identifier matching document ID.",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "votes": {
+          "type": "integer",
+          "description": "Community votes recorded in Firestore for this option."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest vote."
+        }
+      },
+      "required": ["optionId", "votes", "updatedAt"]
+    },
+    "VolunteerRegistration": {
+      "title": "VolunteerRegistration",
+      "description": "Submitted event volunteer registration & digital card record (PII protected, admin read-only).",
+      "type": "object",
+      "properties": {
+        "volunteerId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "wardAddress": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "eventChoice": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "dutyRole": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "interestNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "assigned"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "volunteerId",
+        "fullName",
+        "mobile",
+        "district",
+        "wardAddress",
+        "eventChoice",
+        "dutyRole",
+        "interestNote",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdmissionInquiry": {
+      "title": "AdmissionInquiry",
+      "description": "Submitted Mani Nagendra Singh Sainik School admission inquiry (PII protected, admin read-only).",
+      "type": "object",
+      "properties": {
+        "inquiryId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "parentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "targetClass": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "queryNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "inquiryId",
+        "studentName",
+        "parentName",
+        "mobile",
+        "targetClass",
+        "location",
+        "queryNote",
+        "status",
+        "createdAt"
+      ]
+    },
+    "DonationRequest": {
+      "title": "DonationRequest",
+      "description": "Submitted 80G tax-exemption donation receipt verification request (PII protected, admin read-only).",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "donorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "pan": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "accountId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "accountName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "amount": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "utrRef": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verified", "issued"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requestId",
+        "donorName",
+        "mobile",
+        "email",
+        "pan",
+        "accountId",
+        "accountName",
+        "amount",
+        "utrRef",
+        "purpose",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/dailyVisits/{dateId}": {
+      "schema": {
+        "$ref": "#/entities/DailyVisit"
+      },
+      "description": "Public aggregate daily visitor counters indexed by IST date (YYYY-MM-DD)."
+    },
+    "/siteStats/{statId}": {
+      "schema": {
+        "$ref": "#/entities/SiteStats"
+      },
+      "description": "Public aggregate website visitor summary document (document ID 'visitors')."
+    },
+    "/pollVotes/{optionId}": {
+      "schema": {
+        "$ref": "#/entities/PollVote"
+      },
+      "description": "Public aggregate live fan poll counts for Narsingh Khel Mahotsav tournaments."
+    },
+    "/volunteerRegistrations/{registrationId}": {
+      "schema": {
+        "$ref": "#/entities/VolunteerRegistration"
+      },
+      "description": "Event volunteer submissions created publicly and viewable/manageable exclusively by verified Foundation Admin."
+    },
+    "/admissionInquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/AdmissionInquiry"
+      },
+      "description": "Mani Nagendra Singh Sainik School admission inquiries created publicly and viewable/manageable exclusively by verified Foundation Admin."
+    },
+    "/donationRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/DonationRequest"
+      },
+      "description": "80G donation receipt requests created publicly and viewable/manageable exclusively by verified Foundation Admin."
+    }
+  }
+}

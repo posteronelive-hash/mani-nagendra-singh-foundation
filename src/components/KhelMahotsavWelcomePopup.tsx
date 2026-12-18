@@ -1,0 +1,270 @@
+import { useEffect, useState } from 'react';
+import { ArrowRight, CalendarDays, MapPin, Trophy, X } from 'lucide-react';
+import { FOUNDATION_LOGO } from '../data/foundationData';
+import { KHEL_TOURNAMENTS, KHEL_VENUE_INFO } from '../data/khelMahotsavData';
+import { navigateToHash } from '../utils/routes';
+
+interface KhelMahotsavWelcomePopupProps {
+  lang: 'en' | 'hi';
+}
+
+const AUTO_CLOSE_MS = 5000;
+
+export function ComicNewBadge({
+  lang,
+  size = 'sm',
+}: {
+  lang: 'en' | 'hi';
+  size?: 'sm' | 'md';
+}) {
+  const isHi = lang === 'hi';
+  const dims = size === 'md' ? 'w-14 h-9' : 'w-11 h-7';
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex items-center justify-center shrink-0 select-none comic-pop-badge ${dims}`}
+    >
+      <svg
+        viewBox="0 0 88 52"
+        className="w-full h-full overflow-visible drop-shadow-[1px_2px_0px_rgba(26,35,126,0.95)]"
+        role="img"
+        aria-hidden="true"
+      >
+        {/* Red-orange comic offset back-burst */}
+        <polygon
+          points="44,3 53,12 67,5 68,18 84,18 75,28 85,39 69,39 65,50 52,42 43,51 34,42 20,49 18,37 3,37 13,27 4,16 19,17 22,5 35,12"
+          fill="#E65100"
+          transform="translate(2.2, 2.2)"
+        />
+        {/* Bright comic yellow jagged starburst with bold dark ink stroke */}
+        <polygon
+          points="44,3 53,12 67,5 68,18 84,18 75,28 85,39 69,39 65,50 52,42 43,51 34,42 20,49 18,37 3,37 13,27 4,16 19,17 22,5 35,12"
+          fill="#FFE600"
+          stroke="#1A237E"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        {/* Bold comic lettering */}
+        <text
+          x="44"
+          y={isHi ? '31.5' : '32'}
+          textAnchor="middle"
+          fill="#B71C1C"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          paintOrder="stroke"
+          fontWeight="900"
+          fontSize={isHi ? '17.5' : '16.5'}
+          letterSpacing={isHi ? '0' : '1'}
+          className={isHi ? 'font-devanagari' : 'font-sans'}
+        >
+          {isHi ? 'नया' : 'NEW'}
+        </text>
+      </svg>
+    </span>
+  );
+}
+
+export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps) {
+  const isHi = lang === 'hi';
+  const [isOpen, setIsOpen] = useState(true);
+  const [remainingMs, setRemainingMs] = useState(AUTO_CLOSE_MS);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isTouchPaused, setIsTouchPaused] = useState(false);
+
+  const isPaused = isHoverPaused || isTouchPaused;
+  const featuredUpcoming = KHEL_TOURNAMENTS.filter((t) => t.status === 'upcoming').slice(0, 3);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || isPaused) return;
+
+    let lastTick = Date.now();
+    const interval = window.setInterval(() => {
+      const now = Date.now();
+      const delta = now - lastTick;
+      lastTick = now;
+
+      setRemainingMs((prev) => {
+        const next = Math.max(0, prev - delta);
+        if (next <= 0) {
+          setIsOpen(false);
+        }
+        return next;
+      });
+    }, 50);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, [isOpen, isPaused]);
+
+  if (!isOpen) return null;
+
+  const remainingSeconds = Math.max(1, Math.ceil(remainingMs / 1000));
+  const progressRatio = Math.max(0, Math.min(1, remainingMs / AUTO_CLOSE_MS));
+
+  const handleGoToKhelMahotsav = () => {
+    setIsOpen(false);
+    navigateToHash('#khel-mahotsav');
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="khel-welcome-popup-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D1347]/70 backdrop-blur-[2px] animate-[popupFadeIn_200ms_ease-out]"
+      onClick={() => setIsOpen(false)}
+    >
+      <div
+        className="relative w-full max-w-xl bg-white rounded-2xl border-2 border-[#FFB300]/80 shadow-2xl overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+        onMouseEnter={() => setIsHoverPaused(true)}
+        onMouseLeave={() => setIsHoverPaused(false)}
+        onTouchStart={() => {
+          setIsTouchPaused(true);
+          setRemainingMs((prev) => Math.max(prev, AUTO_CLOSE_MS));
+        }}
+        onTouchEnd={() => setIsTouchPaused(false)}
+        onTouchCancel={() => setIsTouchPaused(false)}
+      >
+        {/* Top Festive Header Band */}
+        <div className="bg-gradient-to-r from-[#1A237E] via-[#212D94] to-[#E65100] px-5 sm:px-7 pt-5 pb-5 text-white relative">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src={FOUNDATION_LOGO}
+                alt={
+                  isHi
+                    ? 'मणिनागेंद्र सिंह फाउंडेशन प्रतीक चिह्न'
+                    : 'Mani Nagendra Singh Foundation Crest'
+                }
+                className="w-11 h-11 rounded-full object-contain bg-white p-0.5 shrink-0 border border-[#FFB300]"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <ComicNewBadge lang={lang} size="sm" />
+                  <span className="text-xs font-extrabold tracking-wide text-[#FFE082]">
+                    {isHi ? 'वर्तमान में जारी भव्य आयोजन' : 'LIVE NOW · ONGOING EVENT'}
+                  </span>
+                </div>
+                <h2
+                  id="khel-welcome-popup-title"
+                  className={`mt-1 text-xl sm:text-2xl font-extrabold text-white leading-tight ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
+                >
+                  {isHi ? KHEL_VENUE_INFO.titleHi : KHEL_VENUE_INFO.titleEn}
+                </h2>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label={isHi ? 'पॉपअप बंद करें' : 'Close announcement'}
+              className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white inline-flex items-center justify-center transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB300]"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <p className="mt-3 text-xs sm:text-sm text-white/90 flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-[#FFB300] shrink-0" aria-hidden="true" />
+            <span className={isHi ? 'font-devanagari' : ''}>
+              {isHi
+                ? 'मुख्य थीम: युवाओं की शक्ति – नशामुक्ति · नरसिंहपुर (म.प्र.) · मणिनागेंद्र सिंह फाउंडेशन'
+                : 'Theme: Youth Power – Addiction-Free Youth · Narsinghpur (M.P.) · Mani Nagendra Singh Foundation'}
+            </span>
+          </p>
+        </div>
+
+        {/* Highlighted Upcoming Tournaments Preview */}
+        <div className="px-5 sm:px-7 py-5 bg-[#FFFDF9]">
+          <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#E65100]">
+            <span className="inline-flex items-center gap-1.5">
+              <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {isHi
+                  ? 'प्रमुख आगामी प्रतियोगिताएं (दिसंबर 2026 – जनवरी 2027)'
+                  : 'Highlighted Upcoming Tournaments (Dec 2026 – Jan 2027)'}
+              </span>
+            </span>
+          </div>
+
+          <ul className="mt-3 space-y-2.5">
+            {featuredUpcoming.map((item) => (
+              <li
+                key={item.id}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-3.5 py-2.5 rounded-lg bg-[#FFF6EC] border border-[#E65100]/25"
+              >
+                <span
+                  className={`text-sm font-bold text-[#1A237E] ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
+                >
+                  {isHi ? item.titleHi : item.titleEn}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#BF360C] whitespace-nowrap tabular-nums">
+                  <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{isHi ? item.dateHi : item.dateEn}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-3 text-xs text-stone-600">
+            {isHi
+              ? `इसके साथ वॉलीबॉल, क्रिकेट, महिला फुटबॉल, जूडो, शतरंज व कैरम सहित कुल ${KHEL_TOURNAMENTS.length} भव्य प्रतियोगिताएं — पंजीयन संपर्क, शेड्यूल व ई-सर्टिफिकेट उपलब्ध।`
+              : `Plus Volleyball, All-India Cricket, Women’s Football, Judo, Chess & Carrom — ${KHEL_TOURNAMENTS.length} grand tournaments with schedules, contacts & digital e-certificates.`}
+          </p>
+
+          {/* Footer CTA & Auto-Close Countdown */}
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={handleGoToKhelMahotsav}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#E65100] hover:bg-[#BF360C] rounded-md transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E65100]"
+            >
+              <span>
+                {isHi ? 'नरसिंह खेल महोत्सव देखें' : 'Explore Narsingh Khel Mahotsav'}
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+
+            <span className="text-xs font-medium text-stone-500 text-center sm:text-right tabular-nums">
+              {isPaused
+                ? isHi
+                  ? 'पढ़ने के लिए रोका गया'
+                  : 'Paused while viewing'
+                : isHi
+                  ? `${remainingSeconds} सेकंड में स्वतः बंद होगा`
+                  : `Auto-closing in ${remainingSeconds}s`}
+            </span>
+          </div>
+        </div>
+
+        {/* 5-Second Auto-Dismiss Progress Bar */}
+        <div className="h-1.5 w-full bg-stone-200 overflow-hidden">
+          <div
+            className="h-full w-full bg-gradient-to-r from-[#E65100] via-[#FFB300] to-[#1A237E] origin-left transition-transform duration-75 ease-linear"
+            style={{ transform: `scaleX(${progressRatio})` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

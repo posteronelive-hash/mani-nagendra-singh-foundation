@@ -1,0 +1,6 @@
+{
+  "name": "Mani Nagendra Singh Foundation",
+  "description": "Official website of Mani Nagendra Singh Foundation (मणिनागेंद्र सिंह फाउंडेशन), a registered social welfare organization in Gotegaon, District Narsinghpur, Madhya Pradesh serving across Education, Healthcare, Sports, River Conservation, and Cultural Heritage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

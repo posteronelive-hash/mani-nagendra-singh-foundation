@@ -1,0 +1,244 @@
+import { useCallback, useEffect, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
+import { Navbar } from './components/Navbar';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { HeroAndStats } from './components/HeroAndStats';
+import { HighlightsAndUpdatesSection } from './components/HighlightsAndUpdatesSection';
+import { NarsinghKhelMahotsavSection } from './components/NarsinghKhelMahotsavSection';
+import { AboutSection } from './components/AboutSection';
+import { InitiativesCarousel } from './components/InitiativesCarousel';
+import { FlagshipInstitutionsSection } from './components/FlagshipInstitutionsSection';
+import { PillarsAndArchive } from './components/PillarsAndArchive';
+import { LeadershipAndCalendar } from './components/LeadershipAndCalendar';
+import { DonationSection } from './components/DonationSection';
+import { FacebookFeedPage } from './components/FacebookFeedPage';
+import { ContactSection, SiteFooter } from './components/ContactAndFooter';
+import { DonationReceiptModal } from './components/DonationReceiptModal';
+import { KhelMahotsavWelcomePopup } from './components/KhelMahotsavWelcomePopup';
+import { RamjiAssistant } from './components/RamjiAssistant';
+import { AdminDashboardModal } from './components/AdminDashboardModal';
+import type { PillarId } from './data/foundationData';
+import { navigateToHash, resolveHashRoute, type PageId } from './utils/routes';
+
+export default function App() {
+  const [lang, setLang] = useState<'en' | 'hi'>('hi');
+  const [currentPage, setCurrentPage] = useState<PageId>(() =>
+    resolveHashRoute(typeof window !== 'undefined' ? window.location.hash : '').page
+  );
+  const [donateModalOpen, setDonateModalOpen] = useState(false);
+  const [donateAccountId, setDonateAccountId] = useState('general-fund');
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [prefilledEventNote, setPrefilledEventNote] = useState('');
+  const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [archiveCategoryReq, setArchiveCategoryReq] = useState<{
+    category: PillarId;
+    nonce: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 520);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Sync active page and sub-anchors with URL hash (#home, #about, #khel-mahotsav, #projects, #donate, #contact)
+  useEffect(() => {
+    let subScrollTimer: number | undefined;
+
+    const applyHashRoute = (isInitialLoad: boolean) => {
+      const { page, subAnchor } = resolveHashRoute(window.location.hash);
+      setCurrentPage(page);
+
+      if (subAnchor && !subAnchor.startsWith('donate-')) {
+        window.clearTimeout(subScrollTimer);
+        subScrollTimer = window.setTimeout(() => {
+          document.getElementById(subAnchor)?.scrollIntoView({ behavior: 'smooth' });
+        }, 70);
+      } else if (!isInitialLoad && !subAnchor) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    applyHashRoute(true);
+    const onHashChange = () => applyHashRoute(false);
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      window.clearTimeout(subScrollTimer);
+      window.removeEventListener('hashchange', onHashChange);
+    };
+  }, []);
+
+  const handleNavigatePage = useCallback((page: PageId) => {
+    navigateToHash(`#${page}`);
+  }, []);
+
+  const openDonationModal = (accountId = 'general-fund') => {
+    setDonateAccountId(accountId);
+    setDonateModalOpen(true);
+  };
+
+  const handleVolunteerForEvent = (eventTitle: string) => {
+    setPrefilledEventNote(eventTitle);
+    navigateToHash('#contact');
+  };
+
+  const handleExploreSports = () => {
+    setArchiveCategoryReq({ category: 'sports', nonce: Date.now() });
+    navigateToHash('#projects');
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#18181B]">
+      {mapsQuotaExceeded && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
+
+      <Navbar
+        lang={lang}
+        currentPage={currentPage}
+        onToggleLang={setLang}
+        onNavigate={handleNavigatePage}
+        onOpenDonateModal={() => openDonationModal('general-fund')}
+      />
+
+      <main className="flex-1">
+        <div key={currentPage} className="page-transition-enter">
+          {currentPage === 'home' && (
+            <>
+              <HeroAndStats
+                lang={lang}
+                onOpenDonateModal={() => openDonationModal('general-fund')}
+              />
+              <HighlightsAndUpdatesSection
+                lang={lang}
+                onVolunteerForEvent={handleVolunteerForEvent}
+                onExploreSports={handleExploreSports}
+              />
+            </>
+          )}
+
+          {currentPage === 'about' && (
+            <>
+              <AboutSection lang={lang} />
+              <InitiativesCarousel lang={lang} />
+              <FlagshipInstitutionsSection
+                lang={lang}
+                onExploreSports={handleExploreSports}
+              />
+              <LeadershipAndCalendar
+                lang={lang}
+                onVolunteerForEvent={handleVolunteerForEvent}
+                showLeadership={true}
+                showCalendar={false}
+              />
+            </>
+          )}
+
+          {currentPage === 'khel-mahotsav' && (
+            <NarsinghKhelMahotsavSection
+              lang={lang}
+              onVolunteerForEvent={handleVolunteerForEvent}
+            />
+          )}
+
+          {currentPage === 'projects' && (
+            <>
+              <PillarsAndArchive
+                lang={lang}
+                externalCategoryRequest={archiveCategoryReq}
+              />
+              <LeadershipAndCalendar
+                lang={lang}
+                onVolunteerForEvent={handleVolunteerForEvent}
+                showLeadership={false}
+                showCalendar={true}
+              />
+            </>
+          )}
+
+          {currentPage === 'facebook-feed' && (
+            <FacebookFeedPage lang={lang} />
+          )}
+
+          {currentPage === 'donate' && (
+            <DonationSection
+              lang={lang}
+              onOpenReceiptModal={(accId) => openDonationModal(accId ?? 'general-fund')}
+            />
+          )}
+
+          {currentPage === 'contact' && (
+            <ContactSection
+              lang={lang}
+              prefilledEventNote={prefilledEventNote}
+            />
+          )}
+        </div>
+      </main>
+
+      <SiteFooter
+        lang={lang}
+        onOpenAdminModal={() => setAdminModalOpen(true)}
+      />
+
+      <MobileBottomNav
+        lang={lang}
+        currentPage={currentPage}
+        onNavigate={handleNavigatePage}
+        onToggleLang={setLang}
+        onOpenDonateModal={() => openDonationModal('general-fund')}
+      />
+
+      <DonationReceiptModal
+        isOpen={donateModalOpen}
+        initialAccountId={donateAccountId}
+        lang={lang}
+        onClose={() => setDonateModalOpen(false)}
+      />
+
+      <AdminDashboardModal
+        isOpen={adminModalOpen}
+        lang={lang}
+        onClose={() => setAdminModalOpen(false)}
+      />
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label={lang === 'hi' ? 'सबसे ऊपर जाएं' : 'Back to top'}
+          className="fixed bottom-20 left-4 lg:bottom-5 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-[#1A237E] bg-white/95 hover:bg-white border border-stone-300 shadow-lg rounded-full transition-all cursor-pointer"
+        >
+          <ArrowUp className="w-4 h-4 text-[#E65100]" aria-hidden="true" />
+          <span className="hidden sm:inline">
+            {lang === 'hi' ? 'ऊपर जाएं' : 'Top'}
+          </span>
+        </button>
+      )}
+
+      <KhelMahotsavWelcomePopup lang={lang} />
+      <RamjiAssistant lang={lang} />
+    </div>
+  );
+}
