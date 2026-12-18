@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useState } from 'react';
 import { CheckCircle2, MessageCircle, X } from 'lucide-react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { BANK_ACCOUNTS, ORGANIZATION_INFO } from '../data/foundationData';
+import { useCms } from '../context/CmsContext';
 import { db } from '../firebase';
 
 interface DonationReceiptModalProps {
@@ -17,6 +17,7 @@ export function DonationReceiptModal({
   lang,
   onClose,
 }: DonationReceiptModalProps) {
+  const { bankAccounts: BANK_ACCOUNTS, orgInfo: ORGANIZATION_INFO } = useCms();
   const [donorName, setDonorName] = useState('');
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');

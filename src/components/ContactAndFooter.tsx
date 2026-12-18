@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Globe,
   Info,
+  Layers,
   Lock,
   Mail,
   MapPin,
@@ -13,7 +14,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { FOUNDATION_LOGO, ORGANIZATION_INFO } from '../data/foundationData';
+import { FOUNDATION_LOGO } from '../data/foundationData';
+import { useCms } from '../context/CmsContext';
 import { KHEL_TOURNAMENTS } from '../data/khelMahotsavData';
 import { db } from '../firebase';
 import { OfficeLocationMap } from './OfficeLocationMap';
@@ -31,12 +33,14 @@ interface ContactSectionProps {
 interface SiteFooterProps {
   lang: 'en' | 'hi';
   onOpenAdminModal: () => void;
+  onOpenEditorModal: () => void;
 }
 
 interface ContactAndFooterProps {
   lang: 'en' | 'hi';
   prefilledEventNote: string;
   onOpenAdminModal: () => void;
+  onOpenEditorModal: () => void;
 }
 
 const VOLUNTEER_STORAGE_KEY = 'mnsf_volunteer_card_v1';
@@ -76,6 +80,7 @@ const DUTY_ROLE_OPTIONS: SelectOption[] = [
 ];
 
 export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps) {
+  const { orgInfo: ORGANIZATION_INFO } = useCms();
   const isHi = lang === 'hi';
 
   const upcomingEventOptions: SelectOption[] = useMemo(() => {
@@ -684,7 +689,8 @@ export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps
   );
 }
 
-export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
+export function SiteFooter({ lang, onOpenAdminModal, onOpenEditorModal }: SiteFooterProps) {
+  const { orgInfo: ORGANIZATION_INFO } = useCms();
   const isHi = lang === 'hi';
 
   return (
@@ -846,6 +852,15 @@ export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
                 <Lock className="w-3 h-3" aria-hidden="true" />
                 <span>{isHi ? 'कार्यालय एडमिन पोर्टल' : 'Office Admin Portal'}</span>
               </button>
+              <span aria-hidden="true" className="text-white/40">·</span>
+              <button
+                type="button"
+                onClick={onOpenEditorModal}
+                className="inline-flex items-center gap-1.5 text-[#FFB300] hover:text-white underline decoration-[#FFB300]/50 transition-colors cursor-pointer font-semibold"
+              >
+                <Layers className="w-3 h-3" aria-hidden="true" />
+                <span>{isHi ? 'वेबसाइट एडिटर (CMS)' : 'Website Editor'}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -857,11 +872,16 @@ export function ContactAndFooter({
   lang,
   prefilledEventNote,
   onOpenAdminModal,
+  onOpenEditorModal,
 }: ContactAndFooterProps) {
   return (
     <>
       <ContactSection lang={lang} prefilledEventNote={prefilledEventNote} />
-      <SiteFooter lang={lang} onOpenAdminModal={onOpenAdminModal} />
+      <SiteFooter
+        lang={lang}
+        onOpenAdminModal={onOpenAdminModal}
+        onOpenEditorModal={onOpenEditorModal}
+      />
     </>
   );
 }

@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { FOUNDATION_IMAGES, ORGANIZATION_INFO } from '../data/foundationData';
+import { useCms } from '../context/CmsContext';
 import { FacebookFeedWidget } from './FacebookFeedWidget';
 
 interface HighlightsAndUpdatesSectionProps {
@@ -26,6 +27,7 @@ export function HighlightsAndUpdatesSection({
   onVolunteerForEvent,
   onExploreSports,
 }: HighlightsAndUpdatesSectionProps) {
+  const { activeNotices } = useCms();
   const [activeModal, setActiveModal] = useState<HighlightModalKey>(null);
   const [kabaddiImgFailed, setKabaddiImgFailed] = useState(false);
   const [hockeyImgFailed, setHockeyImgFailed] = useState(false);
@@ -96,6 +98,77 @@ export function HighlightsAndUpdatesSection({
                 : 'Gotegaon · District Narsinghpur, Madhya Pradesh'}
             </p>
           </div>
+
+          {activeNotices.length > 0 && (
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {activeNotices.map((notice) => {
+                const title =
+                  lang === 'hi' ? notice.titleHi || notice.titleEn : notice.titleEn || notice.titleHi;
+                const desc =
+                  lang === 'hi'
+                    ? notice.descriptionHi || notice.descriptionEn
+                    : notice.descriptionEn || notice.descriptionHi;
+                const dateLabel = lang === 'hi' ? notice.dateHi : notice.dateEn;
+                const locLabel = lang === 'hi' ? notice.locationHi : notice.locationEn;
+                const ctaLabel =
+                  lang === 'hi'
+                    ? notice.ctaLabelHi || notice.ctaLabelEn
+                    : notice.ctaLabelEn || notice.ctaLabelHi;
+                const isExt = notice.ctaLink ? /^https?:\/\//i.test(notice.ctaLink) : false;
+
+                return (
+                  <article
+                    key={notice.id}
+                    className="rounded-xl border border-[#E65100]/35 bg-[#FFF9F2] p-5 flex flex-col sm:flex-row gap-4 justify-between shadow-xs"
+                  >
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#E65100]">
+                        <span>{lang === 'hi' ? notice.badgeHi || 'ताज़ा सूचना' : notice.badgeEn || 'LIVE NOTICE'}</span>
+                        {dateLabel && (
+                          <>
+                            <span className="text-stone-400">·</span>
+                            <span className="text-stone-700">{dateLabel}</span>
+                          </>
+                        )}
+                        {locLabel && (
+                          <>
+                            <span className="text-stone-400">·</span>
+                            <span className="text-stone-600">{locLabel}</span>
+                          </>
+                        )}
+                      </div>
+                      <h3 className="mt-1.5 text-lg font-bold text-[#1A237E] leading-snug">
+                        {title}
+                      </h3>
+                      {desc && (
+                        <p className="mt-1.5 text-xs sm:text-sm text-stone-700 leading-relaxed whitespace-pre-line">
+                          {desc}
+                        </p>
+                      )}
+                      {ctaLabel && notice.ctaLink && (
+                        <a
+                          href={notice.ctaLink}
+                          target={isExt ? '_blank' : undefined}
+                          rel={isExt ? 'noopener noreferrer' : undefined}
+                          className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-[#1A237E] hover:bg-[#111859] rounded-md"
+                        >
+                          <span>{ctaLabel}</span>
+                          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                    {notice.imageUrl && (
+                      <img
+                        src={notice.imageUrl}
+                        alt={title}
+                        className="w-full sm:w-32 h-32 object-cover rounded-lg border border-stone-200 shrink-0"
+                      />
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {/* LEFT CARD: UPCOMING MEGA EVENT (HIGHLIGHTED) */}

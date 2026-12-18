@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, FileCheck2, Landmark, Link2, Share2, ShieldCheck, Smartphone } from 'lucide-react';
-import { BANK_ACCOUNTS, ORGANIZATION_INFO, type BankAccountInfo } from '../data/foundationData';
+import { type BankAccountInfo } from '../data/foundationData';
+import { useCms } from '../context/CmsContext';
 
 interface DonationSectionProps {
   lang: 'en' | 'hi';
@@ -8,6 +9,7 @@ interface DonationSectionProps {
 }
 
 export function DonationSection({ lang, onOpenReceiptModal }: DonationSectionProps) {
+  const { bankAccounts: BANK_ACCOUNTS, orgInfo: ORGANIZATION_INFO } = useCms();
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [highlightedAccountId, setHighlightedAccountId] = useState<string | null>(null);
 
@@ -40,7 +42,7 @@ export function DonationSection({ lang, onOpenReceiptModal }: DonationSectionPro
       window.clearTimeout(clearTimer);
       window.removeEventListener('hashchange', syncFromHash);
     };
-  }, []);
+  }, [BANK_ACCOUNTS]);
 
   const showTemporaryFeedback = (key: string) => {
     setCopiedId(key);

@@ -17,10 +17,13 @@ import { DonationReceiptModal } from './components/DonationReceiptModal';
 import { KhelMahotsavWelcomePopup } from './components/KhelMahotsavWelcomePopup';
 import { RamjiAssistant } from './components/RamjiAssistant';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
+import { WebsiteEditorModal } from './components/WebsiteEditorModal';
+import { CustomSectionsRenderer } from './components/CustomSectionsRenderer';
+import { CmsProvider } from './context/CmsContext';
 import type { PillarId } from './data/foundationData';
 import { navigateToHash, resolveHashRoute, type PageId } from './utils/routes';
 
-export default function App() {
+function AppContent() {
   const [lang, setLang] = useState<'en' | 'hi'>('hi');
   const [currentPage, setCurrentPage] = useState<PageId>(() =>
     resolveHashRoute(typeof window !== 'undefined' ? window.location.hash : '').page
@@ -28,6 +31,7 @@ export default function App() {
   const [donateModalOpen, setDonateModalOpen] = useState(false);
   const [donateAccountId, setDonateAccountId] = useState('general-fund');
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [editorModalOpen, setEditorModalOpen] = useState(false);
   const [prefilledEventNote, setPrefilledEventNote] = useState('');
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -54,6 +58,11 @@ export default function App() {
     let subScrollTimer: number | undefined;
 
     const applyHashRoute = (isInitialLoad: boolean) => {
+      const cleanedHash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+      if (cleanedHash === 'editor') {
+        setEditorModalOpen(true);
+        return;
+      }
       const { page, subAnchor } = resolveHashRoute(window.location.hash);
       setCurrentPage(page);
 
@@ -194,12 +203,15 @@ export default function App() {
               prefilledEventNote={prefilledEventNote}
             />
           )}
+
+          <CustomSectionsRenderer page={currentPage} lang={lang} />
         </div>
       </main>
 
       <SiteFooter
         lang={lang}
         onOpenAdminModal={() => setAdminModalOpen(true)}
+        onOpenEditorModal={() => setEditorModalOpen(true)}
       />
 
       <MobileBottomNav
@@ -223,6 +235,17 @@ export default function App() {
         onClose={() => setAdminModalOpen(false)}
       />
 
+      <WebsiteEditorModal
+        isOpen={editorModalOpen}
+        lang={lang}
+        onClose={() => {
+          setEditorModalOpen(false);
+          if (window.location.hash.toLowerCase() === '#editor') {
+            navigateToHash('#home');
+          }
+        }}
+      />
+
       {showBackToTop && (
         <button
           type="button"
@@ -240,5 +263,13 @@ export default function App() {
       <KhelMahotsavWelcomePopup lang={lang} />
       <RamjiAssistant lang={lang} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <CmsProvider>
+      <AppContent />
+    </CmsProvider>
   );
 }

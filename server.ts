@@ -5,6 +5,18 @@ import { Readable } from 'node:stream';
 import express, { type Request, type Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
 import { buildRamjiSystemInstruction } from './server/ramjiKnowledge.ts';
+import {
+  deleteCmsUpload,
+  getCmsUploadsDir,
+  handleCmsLogin,
+  handleCmsLogout,
+  handleCmsSessionCheck,
+  isEditorAuthenticated,
+  listCmsUploads,
+  readCmsContent,
+  saveCmsImageUpload,
+  writeCmsContent,
+} from './server/cmsStore.ts';
 
 interface ChatTurn {
   role: 'user' | 'assistant';
@@ -12,7 +24,6 @@ interface ChatTurn {
 }
 
 const PORT = Number(process.env.PORT) || 3000;
-const RAMJI_SYSTEM_INSTRUCTION = buildRamjiSystemInstruction();
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -87,9 +98,86 @@ async function resolveHeroReelVideoUrl(forceRefresh = false): Promise<string> {
 
 async function startServer() {
   const app = express();
+
+  // Serve CMS-uploaded images from persistent storage
+  app.use(
+    '/cms-uploads',
+    express.static(getCmsUploadsDir(), {
+      maxAge: '7d',
+      index: false,
+    })
+  );
+
+  // Larger JSON limit strictly for base64 image uploads
+  app.post('/api/cms/upload', express.json({ limit: '12mb' }), (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Editor login required.' });
+      return;
+    }
+    const dataUrl = typeof req.body?.dataUrl === 'string' ? req.body.dataUrl : '';
+    const filename = typeof req.body?.filename === 'string' ? req.body.filename : 'photo.jpg';
+    if (!dataUrl) {
+      res.status(400).json({ error: 'No image data provided.' });
+      return;
+    }
+    try {
+      const saved = saveCmsImageUpload(dataUrl, filename);
+      res.json({ ok: true, file: saved });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to upload image.';
+      res.status(400).json({ error: msg });
+    }
+  });
+
   app.use(express.json({ limit: '256kb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ ok: true });
+  });
+
+  // Live CMS Editor API endpoints
+  app.get('/api/cms/content', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(readCmsContent());
+  });
+
+  app.get('/api/cms/session', handleCmsSessionCheck);
+  app.post('/api/cms/login', handleCmsLogin);
+  app.post('/api/cms/logout', handleCmsLogout);
+
+  app.put('/api/cms/content', (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Editor login required.' });
+      return;
+    }
+    try {
+      const saved = writeCmsContent(req.body);
+      res.json({ ok: true, content: saved });
+    } catch (err) {
+      console.error('CMS save error:', err);
+      res.status(500).json({ error: 'Failed to save website updates.' });
+    }
+  });
+
+  app.get('/api/cms/uploads', (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Editor login required.' });
+      return;
+    }
+    res.json({ files: listCmsUploads() });
+  });
+
+  app.delete('/api/cms/uploads/:filename', (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Editor login required.' });
+      return;
+    }
+    const filename = typeof req.params.filename === 'string' ? req.params.filename : '';
+    const deleted = deleteCmsUpload(filename);
+    if (!deleted) {
+      res.status(404).json({ error: 'File not found.' });
+      return;
+    }
     res.json({ ok: true });
   });
 
@@ -197,10 +285,12 @@ async function startServer() {
     };
 
     try {
+      const liveCms = readCmsContent();
+      const systemInstruction = buildRamjiSystemInstruction(liveCms.ramjiCustomKnowledge);
       const stream = await ai.interactions.create({
         model: 'gemini-3.5-flash-lite',
         input: transcriptParts.join('\n'),
-        system_instruction: RAMJI_SYSTEM_INSTRUCTION,
+        system_instruction: systemInstruction,
         stream: true,
         store: false,
       });

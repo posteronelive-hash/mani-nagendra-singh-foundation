@@ -16,7 +16,7 @@ import {
   KHEL_VENUE_INFO,
 } from '../src/data/khelMahotsavData.ts';
 
-export function buildRamjiSystemInstruction(): string {
+export function buildRamjiSystemInstruction(customKnowledge?: string): string {
   const pillarsText = CORE_PILLARS.map(
     (p) =>
       `- ${p.titleEn} (${p.titleHi}): ${p.summaryEn} | Key Stat: ${p.keyStatEn}\n  Highlights: ${p.highlights
@@ -187,6 +187,10 @@ ${calendarText}
 9. 80G TAX-EXEMPT DONATIONS & BANK ACCOUNTS (#donate)
 ======================================================================
 - Tax Status: Registered under Section 12A & 80G of the Income Tax Act (eligible for tax deduction). Website has an instant 80G Receipt Inquiry modal and shareable WhatsApp bank detail links.
-${bankText}
+${bankText}${
+    customKnowledge?.trim()
+      ? `\n\n======================================================================\n10. LIVE ADMIN-ADDED UPDATES, NOTICES & CUSTOM FAQS (HIGH PRIORITY)\n======================================================================\n${customKnowledge.trim()}\n`
+      : ''
+  }
 `;
 }

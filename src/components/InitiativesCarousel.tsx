@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { FOUNDATION_IMAGES } from '../data/foundationData';
+import { useCms } from '../context/CmsContext';
 
 interface InitiativesCarouselProps {
   lang: 'en' | 'hi';
@@ -97,6 +98,21 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
 ];
 
 export function InitiativesCarousel({ lang }: InitiativesCarouselProps) {
+  const { activeSlides } = useCms();
+  const slides = useMemo<CarouselSlide[]>(() => {
+    const customMapped: CarouselSlide[] = activeSlides.map((s) => ({
+      id: s.id,
+      image: s.imageUrl,
+      titleEn: s.titleEn || s.titleHi,
+      subtitleEn: s.subtitleEn || s.subtitleHi,
+      fullCaptionEn: `${s.titleEn || s.titleHi}${s.subtitleEn ? ` — ${s.subtitleEn}` : ''}`,
+      titleHi: s.titleHi || s.titleEn,
+      subtitleHi: s.subtitleHi || s.subtitleEn,
+      fullCaptionHi: `${s.titleHi || s.titleEn}${s.subtitleHi ? ` — ${s.subtitleHi}` : ''}`,
+    }));
+    return [...customMapped, ...CAROUSEL_SLIDES];
+  }, [activeSlides]);
+
   const [isDesktop, setIsDesktop] = useState(true);
   const [startIndex, setStartIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -111,7 +127,7 @@ export function InitiativesCarousel({ lang }: InitiativesCarouselProps) {
   }, []);
 
   const visibleCount = isDesktop ? 3 : 1;
-  const maxStartIndex = Math.max(0, CAROUSEL_SLIDES.length - visibleCount);
+  const maxStartIndex = Math.max(0, slides.length - visibleCount);
 
   useEffect(() => {
     setStartIndex((prev) => Math.min(prev, maxStartIndex));
@@ -122,17 +138,17 @@ export function InitiativesCarousel({ lang }: InitiativesCarouselProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') {
-        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % CAROUSEL_SLIDES.length));
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % slides.length));
       }
       if (e.key === 'ArrowLeft') {
         setLightboxIndex((prev) =>
-          prev === null ? null : (prev - 1 + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length
+          prev === null ? null : (prev - 1 + slides.length) % slides.length
         );
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIndex]);
+  }, [lightboxIndex, slides.length]);
 
   const handlePrev = () => {
     setStartIndex((prev) => (prev <= 0 ? maxStartIndex : prev - 1));
@@ -142,8 +158,8 @@ export function InitiativesCarousel({ lang }: InitiativesCarouselProps) {
     setStartIndex((prev) => (prev >= maxStartIndex ? 0 : prev + 1));
   };
 
-  const visibleSlides = CAROUSEL_SLIDES.slice(startIndex, startIndex + visibleCount);
-  const activeSlide = lightboxIndex !== null ? CAROUSEL_SLIDES[lightboxIndex] : null;
+  const visibleSlides = slides.slice(startIndex, startIndex + visibleCount);
+  const activeSlide = lightboxIndex !== null ? slides[lightboxIndex] : null;
 
   return (
     <section
@@ -167,8 +183,8 @@ export function InitiativesCarousel({ lang }: InitiativesCarouselProps) {
           <div className="flex items-center gap-3 shrink-0">
             <span className="font-mono text-xs font-semibold text-stone-500 tabular-nums">
               {isDesktop
-                ? `${startIndex + 1}–${startIndex + visibleCount} / ${CAROUSEL_SLIDES.length}`
-                : `${startIndex + 1} / ${CAROUSEL_SLIDES.length}`}
+                ? `${startIndex + 1}–${startIndex + visibleCount} / ${slides.length}`
+                : `${startIndex + 1} / ${slides.length}`}
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -294,15 +310,13 @@ export function InitiativesCarousel({ lang }: InitiativesCarouselProps) {
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200">
               <span className="font-mono text-xs font-semibold text-stone-500 tabular-nums">
-                0{lightboxIndex + 1} / 0{CAROUSEL_SLIDES.length}
+                {String(lightboxIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
               </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() =>
-                    setLightboxIndex(
-                      (lightboxIndex - 1 + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length
-                    )
+                    setLightboxIndex((lightboxIndex - 1 + slides.length) % slides.length)
                   }
                   aria-label={lang === 'hi' ? 'पिछला चित्र' : 'Previous photo'}
                   className="w-9 h-9 inline-flex items-center justify-center rounded-md text-stone-600 hover:bg-stone-100 cursor-pointer"
@@ -311,7 +325,7 @@ export function InitiativesCarousel({ lang }: InitiativesCarouselProps) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex((lightboxIndex + 1) % CAROUSEL_SLIDES.length)}
+                  onClick={() => setLightboxIndex((lightboxIndex + 1) % slides.length)}
                   aria-label={lang === 'hi' ? 'अगला चित्र' : 'Next photo'}
                   className="w-9 h-9 inline-flex items-center justify-center rounded-md text-stone-600 hover:bg-stone-100 cursor-pointer"
                 >

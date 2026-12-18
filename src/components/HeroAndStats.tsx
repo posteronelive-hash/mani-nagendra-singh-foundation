@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, HeartHandshake, Volume2, VolumeX } from 'lucide-react';
 import {
   FOUNDATION_IMAGES,
-  IMPACT_METRICS,
-  ORGANIZATION_INFO,
   type ImpactMetric,
 } from '../data/foundationData';
+import { useCms } from '../context/CmsContext';
 import { MemorialTributeFrame } from './MemorialTributeFrame';
 
 interface HeroAndStatsProps {
@@ -57,6 +56,12 @@ function AnimatedStatNumber({ metric, lang }: { metric: ImpactMetric; lang: 'en'
     return () => observer.disconnect();
   }, [metric.value, hasAnimated]);
 
+  useEffect(() => {
+    if (hasAnimated) {
+      setDisplayValue(metric.value);
+    }
+  }, [metric.value, hasAnimated]);
+
   const accentClass =
     metric.accent === 'emerald'
       ? 'text-[#2E7D32]'
@@ -84,6 +89,7 @@ const HERO_FACEBOOK_REEL_EMBED_FALLBACK =
   '&show_text=false&autoplay=true&mute=1&t=0';
 
 export function HeroAndStats({ lang, onOpenDonateModal }: HeroAndStatsProps) {
+  const { orgInfo: ORGANIZATION_INFO, impactMetrics: IMPACT_METRICS } = useCms();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [streamFailed, setStreamFailed] = useState(false);
@@ -137,9 +143,7 @@ export function HeroAndStats({ lang, onOpenDonateModal }: HeroAndStatsProps) {
           {/* Left Narrative Column */}
           <div className="lg:col-span-5 flex flex-col justify-center">
             <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#E65100] mb-3">
-              {lang === 'hi'
-                ? 'गोटेगांव, जिला नरसिंहपुर, मध्य प्रदेश · पंजीकृत सामाजिक सेवा संस्था'
-                : 'Gotegaon, District Narsinghpur, Madhya Pradesh · Registered NGO'}
+              {lang === 'hi' ? ORGANIZATION_INFO.heroBadgeHi : ORGANIZATION_INFO.heroBadgeEn}
             </p>
 
             <h1
@@ -151,15 +155,13 @@ export function HeroAndStats({ lang, onOpenDonateModal }: HeroAndStatsProps) {
             </h1>
 
             <p className="mt-3 text-base sm:text-lg font-bold text-stone-900 leading-snug tracking-tight">
-              {lang === 'hi'
-                ? 'मणिनागेंद्र सिंह फाउंडेशन — शिक्षा, स्वास्थ्य, खेल, जल संरक्षण और संस्कृति को समर्पित'
-                : 'Mani Nagendra Singh Foundation — Dedicated to Education, Healthcare, Sports & Heritage'}
+              {lang === 'hi' ? ORGANIZATION_INFO.heroSubtitleHi : ORGANIZATION_INFO.heroSubtitleEn}
             </p>
 
             <p className="mt-4 text-sm sm:text-base text-stone-600 leading-relaxed">
               {lang === 'hi'
-                ? 'वर्ष 2023 से नरसिंहपुर जिले एवं मध्य प्रदेश में निःशुल्क चिकित्सा एवं नेत्र शिविर, सैनिक स्कूल व विधायक पाठशाला, युवा खेल प्रशिक्षण, सींगरी व माँ नर्मदा संरक्षण तथा सामाजिक कल्याण के क्षेत्र में निरंतर सेवारत।'
-                : 'Serving District Narsinghpur and Madhya Pradesh since May 2023 across Healthcare, Education, Rural Sports, River Conservation, and Social Welfare — built on public trust, transparency, and community participation.'}
+                ? ORGANIZATION_INFO.heroDescriptionHi
+                : ORGANIZATION_INFO.heroDescriptionEn}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
