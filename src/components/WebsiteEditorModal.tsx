@@ -67,6 +67,7 @@ function cloneDraft(cms: CmsContentData): CmsContentData {
     ).map((b) => ({ ...b })),
     notices: (cms.notices || []).map((n) => ({ ...n })),
     customSections: (cms.customSections || []).map((s) => ({ ...s })),
+    visualSections: structuredClone(cms.visualSections || []),
     customSlides: (cms.customSlides || []).map((sl) => ({ ...sl })),
     ramjiCustomKnowledge: cms.ramjiCustomKnowledge || '',
   };

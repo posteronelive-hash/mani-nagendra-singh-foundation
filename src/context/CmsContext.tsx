@@ -20,6 +20,7 @@ import {
   type CmsCustomSection,
   type CmsGallerySlide,
   type CmsNoticeItem,
+  type CmsVisualSection,
 } from '../types/cms';
 
 export interface MergedOrgInfo {
@@ -77,6 +78,7 @@ interface CmsContextValue {
   activeNotices: CmsNoticeItem[];
   activeSlides: CmsGallerySlide[];
   getSectionsForPage: (page: string) => CmsCustomSection[];
+  getVisualSectionsForPage: (page: string) => CmsVisualSection[];
   applyCmsContent: (next: CmsContentData) => void;
   refreshCms: () => Promise<void>;
 }
@@ -158,6 +160,12 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     [cms.customSections]
   );
 
+  const getVisualSectionsForPage = useCallback(
+    (page: string) =>
+      (cms.visualSections || []).filter((sec) => sec.active !== false && sec.page === page),
+    [cms.visualSections]
+  );
+
   const value = useMemo<CmsContextValue>(
     () => ({
       cms,
@@ -168,6 +176,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       activeNotices,
       activeSlides,
       getSectionsForPage,
+      getVisualSectionsForPage,
       applyCmsContent,
       refreshCms,
     }),
@@ -180,6 +189,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       activeNotices,
       activeSlides,
       getSectionsForPage,
+      getVisualSectionsForPage,
       applyCmsContent,
       refreshCms,
     ]

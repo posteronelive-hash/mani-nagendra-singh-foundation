@@ -18,7 +18,9 @@ import { KhelMahotsavWelcomePopup } from './components/KhelMahotsavWelcomePopup'
 import { RamjiAssistant } from './components/RamjiAssistant';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
 import { WebsiteEditorModal } from './components/WebsiteEditorModal';
+import { VisualBuilderModal } from './components/VisualBuilderModal';
 import { CustomSectionsRenderer } from './components/CustomSectionsRenderer';
+import { VisualSectionsRenderer } from './components/VisualSectionsRenderer';
 import { CmsProvider } from './context/CmsContext';
 import type { PillarId } from './data/foundationData';
 import { navigateToHash, resolveHashRoute, type PageId } from './utils/routes';
@@ -32,6 +34,7 @@ function AppContent() {
   const [donateAccountId, setDonateAccountId] = useState('general-fund');
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [editorModalOpen, setEditorModalOpen] = useState(false);
+  const [visualBuilderOpen, setVisualBuilderOpen] = useState(false);
   const [prefilledEventNote, setPrefilledEventNote] = useState('');
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -59,8 +62,8 @@ function AppContent() {
 
     const applyHashRoute = (isInitialLoad: boolean) => {
       const cleanedHash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-      if (cleanedHash === 'editor') {
-        setEditorModalOpen(true);
+      if (cleanedHash === 'editor' || cleanedHash === 'builder') {
+        setVisualBuilderOpen(true);
         return;
       }
       const { page, subAnchor } = resolveHashRoute(window.location.hash);
@@ -205,6 +208,7 @@ function AppContent() {
           )}
 
           <CustomSectionsRenderer page={currentPage} lang={lang} />
+          <VisualSectionsRenderer page={currentPage} lang={lang} />
         </div>
       </main>
 
@@ -212,6 +216,7 @@ function AppContent() {
         lang={lang}
         onOpenAdminModal={() => setAdminModalOpen(true)}
         onOpenEditorModal={() => setEditorModalOpen(true)}
+        onOpenVisualBuilder={() => setVisualBuilderOpen(true)}
       />
 
       <MobileBottomNav
@@ -238,9 +243,22 @@ function AppContent() {
       <WebsiteEditorModal
         isOpen={editorModalOpen}
         lang={lang}
+        onClose={() => setEditorModalOpen(false)}
+      />
+
+      <VisualBuilderModal
+        isOpen={visualBuilderOpen}
+        initialPage={currentPage}
+        lang={lang}
+        onToggleLang={setLang}
+        onOpenClassicCms={() => {
+          setVisualBuilderOpen(false);
+          setEditorModalOpen(true);
+        }}
         onClose={() => {
-          setEditorModalOpen(false);
-          if (window.location.hash.toLowerCase() === '#editor') {
+          setVisualBuilderOpen(false);
+          const h = window.location.hash.toLowerCase();
+          if (h === '#editor' || h === '#builder') {
             navigateToHash('#home');
           }
         }}

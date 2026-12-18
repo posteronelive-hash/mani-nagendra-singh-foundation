@@ -10,6 +10,9 @@ import {
   type CmsNoticeItem,
   type CmsTargetPage,
   type CmsUploadedFile,
+  type CmsVisualSection,
+  type CmsWidget,
+  type CmsWidgetType,
 } from '../src/types/cms.ts';
 
 const COOKIE_NAME = 'mnsf_editor_session';
@@ -25,6 +28,92 @@ const VALID_PAGES = new Set<CmsTargetPage>([
   'contact',
 ]);
 const VALID_STYLES = new Set(['white', 'saffron', 'navy']);
+const VALID_WIDGET_TYPES = new Set<CmsWidgetType>([
+  'heading',
+  'text',
+  'image',
+  'video',
+  'button',
+  'card',
+  'spacer',
+]);
+
+function cleanSafeUrl(val: unknown, maxLen = 600): string | undefined {
+  const s = cleanOptStr(val, maxLen);
+  if (!s) return undefined;
+  if (/^(https?:\/\/|\/|#)/i.test(s)) return s;
+  return undefined;
+}
+
+function cleanColor(val: unknown, fallback: string): string {
+  const s = cleanStr(val, 40);
+  if (/^#[0-9a-fA-F]{3,8}$/.test(s) || s === 'transparent') return s;
+  return fallback;
+}
+
+function sanitizeWidget(raw: unknown, idx: number): CmsWidget | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const w = raw as Record<string, unknown>;
+  const type = VALID_WIDGET_TYPES.has(w.type as CmsWidgetType)
+    ? (w.type as CmsWidgetType)
+    : 'text';
+  const rawStyle =
+    w.style && typeof w.style === 'object' ? (w.style as Record<string, unknown>) : {};
+  const colSpan = w.colSpan === 2 || w.colSpan === 3 ? w.colSpan : 1;
+
+  return {
+    id: cleanStr(w.id, 80) || `widget-${Date.now()}-${idx}`,
+    type,
+    colSpan,
+    textHi: cleanOptStr(w.textHi, 6000),
+    textEn: cleanOptStr(w.textEn, 6000),
+    headingLevel: w.headingLevel === 'h3' ? 'h3' : 'h2',
+    kickerHi: cleanOptStr(w.kickerHi, 160),
+    kickerEn: cleanOptStr(w.kickerEn, 160),
+    imageUrl: cleanSafeUrl(w.imageUrl, 600),
+    altHi: cleanOptStr(w.altHi, 200),
+    altEn: cleanOptStr(w.altEn, 200),
+    imageAspect:
+      w.imageAspect === '16/9' || w.imageAspect === '4/3' || w.imageAspect === 'square'
+        ? w.imageAspect
+        : 'auto',
+    videoUrl: cleanSafeUrl(w.videoUrl, 600),
+    buttonLabelHi: cleanOptStr(w.buttonLabelHi, 120),
+    buttonLabelEn: cleanOptStr(w.buttonLabelEn, 120),
+    buttonUrl: cleanSafeUrl(w.buttonUrl, 600),
+    buttonVariant:
+      w.buttonVariant === 'navy' || w.buttonVariant === 'outline' ? w.buttonVariant : 'saffron',
+    badgeHi: cleanOptStr(w.badgeHi, 80),
+    badgeEn: cleanOptStr(w.badgeEn, 80),
+    titleHi: cleanOptStr(w.titleHi, 240),
+    titleEn: cleanOptStr(w.titleEn, 240),
+    bodyHi: cleanOptStr(w.bodyHi, 4000),
+    bodyEn: cleanOptStr(w.bodyEn, 4000),
+    heightPx:
+      typeof w.heightPx === 'number' && Number.isFinite(w.heightPx)
+        ? Math.min(200, Math.max(8, Math.round(w.heightPx)))
+        : 32,
+    showDivider: Boolean(w.showDivider),
+    style: {
+      textColor: cleanOptStr(rawStyle.textColor, 40),
+      backgroundColor: cleanOptStr(rawStyle.backgroundColor, 40),
+      fontSize:
+        rawStyle.fontSize === 'sm' ||
+        rawStyle.fontSize === 'lg' ||
+        rawStyle.fontSize === 'xl'
+          ? rawStyle.fontSize
+          : 'md',
+      align:
+        rawStyle.align === 'center' || rawStyle.align === 'right' ? rawStyle.align : 'left',
+      borderRadius:
+        rawStyle.borderRadius === 'none' || rawStyle.borderRadius === 'xl'
+          ? rawStyle.borderRadius
+          : 'md',
+      padding:
+        rawStyle.padding === 'sm' || rawStyle.padding === 'md' ? rawStyle.padding : 'none',
+    },
+  };
+}
 
 interface LoginRateRecord {
   count: number;
@@ -242,6 +331,38 @@ function sanitizeCmsContent(raw: unknown): CmsContentData {
         .filter((sl) => Boolean(sl.imageUrl))
     : [];
 
+  const visualSections: CmsVisualSection[] = Array.isArray(obj.visualSections)
+    ? obj.visualSections
+        .filter((vs): vs is Record<string, unknown> => Boolean(vs) && typeof vs === 'object')
+        .slice(0, 40)
+        .map((vs, idx) => {
+          const page = VALID_PAGES.has(vs.page as CmsTargetPage)
+            ? (vs.page as CmsTargetPage)
+            : 'home';
+          const columns: 1 | 2 | 3 = vs.columns === 2 || vs.columns === 3 ? vs.columns : 1;
+          const paddingY =
+            vs.paddingY === 'sm' || vs.paddingY === 'lg' ? vs.paddingY : 'md';
+          const widgets = Array.isArray(vs.widgets)
+            ? vs.widgets
+                .slice(0, 30)
+                .map((w, wIdx) => sanitizeWidget(w, wIdx))
+                .filter((w): w is CmsWidget => w !== null)
+            : [];
+          return {
+            id: cleanStr(vs.id, 80) || `vsec-${Date.now()}-${idx}`,
+            page,
+            name: cleanStr(vs.name, 120) || `Section ${idx + 1}`,
+            active: vs.active !== false,
+            columns,
+            paddingY,
+            maxWidth: vs.maxWidth === 'full' ? 'full' : 'boxed',
+            backgroundColor: cleanColor(vs.backgroundColor, '#FFFFFF'),
+            textColor: cleanColor(vs.textColor, '#18181B'),
+            widgets,
+          };
+        })
+    : [];
+
   return {
     version: 1,
     updatedAt: cleanStr(obj.updatedAt, 60),
@@ -250,6 +371,7 @@ function sanitizeCmsContent(raw: unknown): CmsContentData {
     bankAccounts: bankAccounts && bankAccounts.length > 0 ? bankAccounts : null,
     notices,
     customSections,
+    visualSections,
     customSlides,
     ramjiCustomKnowledge: cleanStr(obj.ramjiCustomKnowledge, 16000),
   };
