@@ -1443,25 +1443,25 @@ export const LEADERSHIP_PRINCIPAL: LeaderProfile[] = [
     tier: 'principal',
   },
   {
-    name: 'Shri Hakam Singh Chadhar (Ex MLA, Gotegaon)',
-    nameHi: 'श्री हाकम सिंह चढ़ार जी (पूर्व विधायक, गोटेगांव)',
-    designationEn: 'Secretary',
-    designationHi: 'सचिव',
-    credential: 'Former Member of Legislative Assembly, Gotegaon · Program Planning & Execution',
-    credentialHi: 'पूर्व विधायक, गोटेगांव विधानसभा · कार्यक्रम योजना एवं संचालन',
-    initials: 'HC',
-    photo: '/assets/aistudio/05_Shri_Hakam_Singh_Chadhar_1d0eac2a.webp',
-    tier: 'principal',
-  },
-  {
     name: 'Er. Sardar Singh Patel',
     nameHi: 'इं. सरदार सिंह पटेल जी',
-    designationEn: 'Senior Trustee & Institutional Governance',
-    designationHi: 'वरिष्ठ न्यासी एवं संस्थागत संचालन',
+    designationEn: 'Secretary',
+    designationHi: 'सचिव',
     credential: 'Operations, Infrastructure & Institutional Governance',
     credentialHi: 'संस्थागत प्रबंधन, अधोसंरचना एवं संचालन नेतृत्व',
     initials: 'SS',
     photo: '/assets/aistudio/04_Er._Sardar_Singh_Patel_500c7803.webp',
+    tier: 'principal',
+  },
+  {
+    name: 'Shri Hakam Singh Chadhar (Ex MLA, Gotegaon)',
+    nameHi: 'श्री हाकम सिंह चढ़ार जी (पूर्व विधायक, गोटेगांव)',
+    designationEn: 'Joint Secretary',
+    designationHi: 'सह-सचिव',
+    credential: 'Former Member of Legislative Assembly, Gotegaon',
+    credentialHi: 'पूर्व विधायक, गोटेगांव विधानसभा',
+    initials: 'HC',
+    photo: '/assets/aistudio/05_Shri_Hakam_Singh_Chadhar_1d0eac2a.webp',
     tier: 'principal',
   },
   {
@@ -1829,10 +1829,10 @@ export const FOUNDATION_HIERARCHY: HierarchyNode = {
       badgeColor: 'navy',
       people: [
         {
-          nameHi: 'श्री हाकम सिंह जी (पूर्व विधायक, गोटेगांव)',
-          nameEn: 'Shri Hakam Singh Ji (Ex-MLA, Gotegaon)',
-          initials: 'HS',
-          photo: '/assets/aistudio/05_Shri_Hakam_Singh_Chadhar_1d0eac2a.webp',
+          nameHi: 'इं. सरदार सिंह जी पटेल',
+          nameEn: 'Er. Sardar Singh Ji Patel',
+          initials: 'SS',
+          photo: '/assets/aistudio/04_Er._Sardar_Singh_Patel_500c7803.webp',
         },
       ],
       dutiesHi: [
@@ -1909,8 +1909,8 @@ export const FOUNDATION_HIERARCHY: HierarchyNode = {
           dutiesEn: [
             'Campus infrastructure delivery, academic governance, and project execution at Gotegaon',
           ],
-          coordinationNoteHi: 'सचिव (श्री हाकम सिंह जी) के साथ प्रत्यक्ष समन्वय',
-          coordinationNoteEn: 'Coordinated directly with Secretary (Shri Hakam Singh Ji)',
+          coordinationNoteHi: 'सचिव (इं. सरदार सिंह जी पटेल) के साथ प्रत्यक्ष समन्वय',
+          coordinationNoteEn: 'Coordinated directly with Secretary (Er. Sardar Singh Ji Patel)',
           children: [
             {
               id: 'site-construction-team',
