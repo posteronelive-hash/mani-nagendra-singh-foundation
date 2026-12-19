@@ -221,6 +221,9 @@ export function WebsiteEditorModal({ isOpen, lang, onClose }: WebsiteEditorModal
       }
       setPassword('');
       setAuthenticated(true);
+      window.dispatchEvent(
+        new CustomEvent('mnsf-cms-auth-changed', { detail: { authenticated: true } })
+      );
       void loadUploads();
     } catch {
       setLoginError('Network error while signing in.');
@@ -233,6 +236,9 @@ export function WebsiteEditorModal({ isOpen, lang, onClose }: WebsiteEditorModal
     await fetch('/api/cms/logout', { method: 'POST' });
     setAuthenticated(false);
     setStatusMessage(null);
+    window.dispatchEvent(
+      new CustomEvent('mnsf-cms-auth-changed', { detail: { authenticated: false } })
+    );
   };
 
   const handleSaveLive = async () => {

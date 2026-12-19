@@ -407,6 +407,9 @@ export function VisualBuilderModal({
       }
       setPassword('');
       setAuthenticated(true);
+      window.dispatchEvent(
+        new CustomEvent('mnsf-cms-auth-changed', { detail: { authenticated: true } })
+      );
       void loadUploads();
     } catch {
       setLoginError('Network error while signing in.');
@@ -418,6 +421,9 @@ export function VisualBuilderModal({
   const handleLogout = async () => {
     await fetch('/api/cms/logout', { method: 'POST' });
     setAuthenticated(false);
+    window.dispatchEvent(
+      new CustomEvent('mnsf-cms-auth-changed', { detail: { authenticated: false } })
+    );
   };
 
   const handlePublish = async () => {

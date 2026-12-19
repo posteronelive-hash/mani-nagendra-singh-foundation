@@ -19,6 +19,7 @@ import { RamjiAssistant } from './components/RamjiAssistant';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
 import { WebsiteEditorModal } from './components/WebsiteEditorModal';
 import { VisualBuilderModal } from './components/VisualBuilderModal';
+import { AdminSelectInspector } from './components/AdminSelectInspector';
 import { CustomSectionsRenderer } from './components/CustomSectionsRenderer';
 import { VisualSectionsRenderer } from './components/VisualSectionsRenderer';
 import { CmsProvider } from './context/CmsContext';
@@ -35,6 +36,47 @@ function AppContent() {
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [editorModalOpen, setEditorModalOpen] = useState(false);
   const [visualBuilderOpen, setVisualBuilderOpen] = useState(false);
+  const [cmsAuthenticated, setCmsAuthenticated] = useState(false);
+
+  const isLocalPreview =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+  useEffect(() => {
+    let active = true;
+    const syncSession = async () => {
+      try {
+        const res = await fetch('/api/cms/session', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as { authenticated?: boolean };
+        if (active) {
+          setCmsAuthenticated(Boolean(data.authenticated));
+        }
+      } catch {
+        // ignore network errors
+      }
+    };
+    void syncSession();
+
+    const onAuthChanged = (e: Event) => {
+      const detail = (e as CustomEvent<{ authenticated?: boolean }>).detail;
+      if (typeof detail?.authenticated === 'boolean') {
+        setCmsAuthenticated(detail.authenticated);
+      } else {
+        void syncSession();
+      }
+    };
+    window.addEventListener('mnsf-cms-auth-changed', onAuthChanged);
+    return () => {
+      active = false;
+      window.removeEventListener('mnsf-cms-auth-changed', onAuthChanged);
+    };
+  }, []);
+
+  const handleInspectorLogout = async () => {
+    await fetch('/api/cms/logout', { method: 'POST' });
+    setCmsAuthenticated(false);
+  };
   const [prefilledEventNote, setPrefilledEventNote] = useState('');
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -278,6 +320,15 @@ function AppContent() {
 
       <KhelMahotsavWelcomePopup lang={lang} />
       <RamjiAssistant lang={lang} />
+
+      <AdminSelectInspector
+        enabled={(cmsAuthenticated || isLocalPreview) && !visualBuilderOpen && !editorModalOpen}
+        currentPage={currentPage}
+        lang={lang}
+        onOpenVisualBuilder={() => setVisualBuilderOpen(true)}
+        onOpenClassicCms={() => setEditorModalOpen(true)}
+        onLogout={handleInspectorLogout}
+      />
     </div>
   );
 }
