@@ -44,7 +44,6 @@ const SUB_ANCHOR_TO_PAGE: Record<string, PageId> = {
   hierarchy: 'home',
   // About Us
   about: 'about',
-  'org-chart': 'about',
   'initiatives-gallery': 'about',
   institutions: 'about',
   leadership: 'about',

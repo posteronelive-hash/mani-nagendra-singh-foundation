@@ -10,7 +10,6 @@ import {
   GitBranch,
   GraduationCap,
   Image as ImageIcon,
-  Info,
   Link2,
   Maximize2,
   ShieldCheck,
@@ -166,10 +165,6 @@ export function OrganizationHierarchyTree({
                       ? 'प्रमुख संगठनात्मक संरचना · 7 समितियाँ'
                       : 'Featured Governance Chart · 7 Committees'}
                   </span>
-                </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2E7D32]">
-                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isHi ? 'सचिव: श्री हाकम सिंह जी (अद्यतन)' : 'Secretary: Shri Hakam Singh Ji'}</span>
                 </span>
               </div>
 
@@ -636,33 +631,6 @@ export function OrganizationHierarchyTree({
           {/* VIEW 2: OFFICIAL ORG CHART IMAGE WITH SMOOTH ANIMATION */}
           {viewMode === 'image' && (
             <div key="image-view" className="hierarchy-node-enter mt-6 space-y-4">
-              <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950">
-                <div className="flex items-start gap-2">
-                  <Info className="w-4 h-4 text-[#E65100] shrink-0 mt-0.5" aria-hidden="true" />
-                  <p>
-                    {isHi ? (
-                      <>
-                        <strong>अद्यतन सूचना:</strong> वर्तमान में फाउंडेशन के{' '}
-                        <strong>सचिव श्री हाकम सिंह जी (पूर्व विधायक, गोटेगांव)</strong> हैं (इस पुराने चित्र में पूर्व नाम अंकित है)। इंटरैक्टिव चार्ट में सभी वर्तमान पद एवं कार्य अद्यतन हैं।
-                      </>
-                    ) : (
-                      <>
-                        <strong>Updated Note:</strong> Currently{' '}
-                        <strong>Shri Hakam Singh Ji (Ex-MLA, Gotegaon)</strong> serves as the Foundation Secretary. The Interactive Tree tab reflects all current designations.
-                      </>
-                    )}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('interactive')}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#1A237E] hover:underline shrink-0 cursor-pointer"
-                >
-                  <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isHi ? 'इंटरैक्टिव ट्री देखें →' : 'Switch to Interactive Tree →'}</span>
-                </button>
-              </div>
-
               <div className="relative group rounded-xl border border-stone-200 bg-[#FAFAFA] overflow-hidden shadow-sm">
                 <button
                   type="button"
@@ -705,7 +673,7 @@ export function OrganizationHierarchyTree({
             <div className="px-4 py-3 bg-[#1A237E] text-white flex items-center justify-between gap-2">
               <span className="text-xs sm:text-sm font-bold">
                 {isHi
-                  ? 'मणिनागेंद्र सिंह फाउंडेशन — आधिकारिक संगठन चार्ट (सचिव: श्री हाकम सिंह जी)'
+                  ? 'मणिनागेंद्र सिंह फाउंडेशन — आधिकारिक संगठन चार्ट'
                   : 'Mani Nagendra Singh Foundation — Official Organization Chart'}
               </span>
               <button
