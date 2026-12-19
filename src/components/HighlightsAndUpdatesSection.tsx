@@ -385,7 +385,7 @@ export function HighlightsAndUpdatesSection({
                   <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" aria-hidden="true" />
                 </a>
                 <a
-                  href="#leadership"
+                  href="#org-chart"
                   className="py-3.5 flex items-center justify-between text-stone-800 hover:text-[#E65100] font-semibold transition-colors"
                 >
                   <span>

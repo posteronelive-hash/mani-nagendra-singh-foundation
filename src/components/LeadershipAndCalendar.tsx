@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarDays, ChevronRight, MapPin, Users, X } from 'lucide-react';
+import { CalendarDays, ChevronRight, GitBranch, MapPin, Users, X } from 'lucide-react';
 import {
   ANNUAL_CALENDAR,
   EXECUTIVE_MEMBERS,
@@ -7,7 +7,6 @@ import {
   type CalendarMilestone,
   type LeaderProfile,
 } from '../data/foundationData';
-import { OrganizationHierarchyTree } from './OrganizationHierarchyTree';
 
 interface LeadershipAndCalendarProps {
   lang: 'en' | 'hi';
@@ -45,9 +44,18 @@ export function LeadershipAndCalendar({
                 ? 'मणिनागेंद्र सिंह फाउंडेशन के समस्त सेवा प्रकल्पों का संचालन अनुभवी पदाधिकारियों एवं समर्पित कार्यकारिणी सदस्यों के मार्गदर्शन में किया जाता है।'
                 : 'Every initiative of Mani Nagendra Singh Foundation is overseen by our registered Governing Body and Executive Committee, ensuring disciplined execution and full financial transparency.'}
             </p>
+            <a
+              href="#org-chart"
+              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FFF3E0] border border-[#E65100]/30 text-xs font-bold text-[#BF360C] hover:bg-[#E65100] hover:text-white transition-colors"
+            >
+              <GitBranch className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>
+                {lang === 'hi'
+                  ? 'संगठन चार्ट एवं 7 समितियाँ देखें'
+                  : 'View Interactive Organization Chart'}
+              </span>
+            </a>
           </div>
-
-          <OrganizationHierarchyTree lang={lang} />
 
           {/* Principal Office Bearers Grid */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

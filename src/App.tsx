@@ -196,7 +196,7 @@ function AppContent() {
                 className="py-12 lg:py-16 bg-[#FAFAFA] border-b border-stone-200"
               >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <OrganizationHierarchyTree lang={lang} />
+                  <OrganizationHierarchyTree lang={lang} highlighted={true} />
                 </div>
               </section>
             </>
@@ -204,6 +204,15 @@ function AppContent() {
 
           {currentPage === 'about' && (
             <>
+              <section
+                id="org-chart"
+                data-mnsf-component="src/components/OrganizationHierarchyTree.tsx"
+                className="py-10 lg:py-14 bg-gradient-to-b from-[#FFF7EE] via-[#FAFAFA] to-[#F4F2EE] border-b border-stone-200"
+              >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <OrganizationHierarchyTree lang={lang} highlighted={true} />
+                </div>
+              </section>
               <AboutSection lang={lang} />
               <InitiativesCarousel lang={lang} />
               <FlagshipInstitutionsSection
