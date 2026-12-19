@@ -384,6 +384,17 @@ export function HighlightsAndUpdatesSection({
                   </span>
                   <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" aria-hidden="true" />
                 </a>
+                <a
+                  href="#leadership"
+                  className="py-3.5 flex items-center justify-between text-stone-800 hover:text-[#E65100] font-semibold transition-colors"
+                >
+                  <span>
+                    {lang === 'hi'
+                      ? 'संगठन संरचना, 7 समितियाँ एवं नेतृत्व चार्ट'
+                      : 'Organizational Hierarchy & 7 Committees'}
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" aria-hidden="true" />
+                </a>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">

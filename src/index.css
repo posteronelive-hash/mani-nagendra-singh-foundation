@@ -68,6 +68,39 @@
   animation: pageFadeSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes treeNodeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hierarchy-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease-out;
+}
+
+.hierarchy-accordion[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hierarchy-accordion-inner {
+  overflow: hidden;
+}
+
+.hierarchy-node-enter {
+  animation: treeNodeReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .comic-pop-badge {
   animation: comicPop 2.2s ease-in-out infinite;
   transform-origin: center;
@@ -77,8 +110,12 @@
   html {
     scroll-behavior: auto;
   }
-  .page-transition-enter {
+  .page-transition-enter,
+  .hierarchy-node-enter {
     animation: none;
+  }
+  .hierarchy-accordion {
+    transition: none;
   }
   .comic-pop-badge {
     animation: none;

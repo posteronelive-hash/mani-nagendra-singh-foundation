@@ -7,6 +7,7 @@ import {
   type CalendarMilestone,
   type LeaderProfile,
 } from '../data/foundationData';
+import { OrganizationHierarchyTree } from './OrganizationHierarchyTree';
 
 interface LeadershipAndCalendarProps {
   lang: 'en' | 'hi';
@@ -45,6 +46,8 @@ export function LeadershipAndCalendar({
                 : 'Every initiative of Mani Nagendra Singh Foundation is overseen by our registered Governing Body and Executive Committee, ensuring disciplined execution and full financial transparency.'}
             </p>
           </div>
+
+          <OrganizationHierarchyTree lang={lang} />
 
           {/* Principal Office Bearers Grid */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

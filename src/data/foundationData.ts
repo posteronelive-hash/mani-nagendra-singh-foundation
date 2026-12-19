@@ -1434,8 +1434,8 @@ export const LEADERSHIP_PRINCIPAL: LeaderProfile[] = [
   {
     name: 'Smt. Sumanlata Patel',
     nameHi: 'श्रीमती सुमनलता पटेल जी',
-    designationEn: 'Vice President',
-    designationHi: 'उपाध्यक्ष',
+    designationEn: 'Vice President & Chairperson (Young Cadets Wing)',
+    designationHi: 'उपाध्यक्ष एवं चेयरपर्सन (यंग कैडेट्स विंग)',
     credential: 'Social Welfare & Women Empowerment Leadership',
     credentialHi: 'सामाजिक कल्याण एवं महिला सशक्तिकरण नेतृत्व',
     initials: 'SP',
@@ -1480,7 +1480,7 @@ export const LEADERSHIP_PRINCIPAL: LeaderProfile[] = [
 export const EXECUTIVE_MEMBERS: LeaderProfile[] = [
   { name: 'Smt. Pushplata Patel', nameHi: 'श्रीमती पुष्पलता पटेल जी', designationEn: 'Executive Committee Member', designationHi: 'कार्यकारिणी सदस्य', initials: 'PP', photo: '/assets/aistudio/07_Smt._Pushplata__Patel_c7d3b234.webp', tier: 'executive' },
   { name: 'Shri Rajendra Kumar Patel', nameHi: 'श्री राजेंद्र कुमार पटेल जी', designationEn: 'Executive Committee Member', designationHi: 'कार्यकारिणी सदस्य', initials: 'RP', photo: '/assets/aistudio/08_Shri_Rajendra_Kumar_Patel_133ef5aa.webp', tier: 'executive' },
-  { name: 'Ms. Pratigya Patel', nameHi: 'सुश्री प्रतिज्ञा पटेल जी', designationEn: 'Executive Committee Member', designationHi: 'कार्यकारिणी सदस्य', initials: 'PP', photo: '/assets/aistudio/09_Ms._Pratigya_Patel_18d808d0.webp', tier: 'executive' },
+  { name: 'Ms. Pratigya Patel', nameHi: 'सुश्री प्रतिज्ञा पटेल जी', designationEn: 'Health Committee & Executive Member', designationHi: 'स्वास्थ्य समिति एवं कार्यकारिणी सदस्य', initials: 'PP', photo: '/assets/aistudio/09_Ms._Pratigya_Patel_18d808d0.webp', tier: 'executive' },
   { name: 'Shri Neer Gulia', nameHi: 'श्री नीर गुलिया जी', designationEn: 'Executive Committee Member', designationHi: 'कार्यकारिणी सदस्य', initials: 'NG', photo: '/assets/aistudio/10_Shri_Neer_Gulia_cf8526c2.webp', tier: 'executive' },
   { name: 'Shri Pankaj Chouksey', nameHi: 'श्री पंकज चौकसे जी', designationEn: 'Executive Committee Member', designationHi: 'कार्यकारिणी सदस्य', initials: 'PC', photo: '/assets/aistudio/11_Shri_Pankaj_Chouksey_0ac8a3fb.webp', tier: 'executive' },
   { name: 'Shri Shakti Singh Rajput', nameHi: 'श्री शक्ति सिंह राजपूत जी', designationEn: 'Executive Committee Member', designationHi: 'कार्यकारिणी सदस्य', initials: 'SR', photo: '/assets/aistudio/12_Shri_Shakti_Singh_Rajput_11a7e7ec.webp', tier: 'executive' },
@@ -1775,3 +1775,321 @@ export function getLocalizedImpact(impact: string, lang: 'en' | 'hi'): string {
   if (lang === 'en') return impact;
   return IMPACT_HI_MAP[impact] ?? impact;
 }
+
+export interface HierarchyPerson {
+  nameHi: string;
+  nameEn: string;
+  initials: string;
+  photo?: string;
+}
+
+export interface HierarchyNode {
+  id: string;
+  roleHi: string;
+  roleEn: string;
+  subtitleHi?: string;
+  subtitleEn?: string;
+  badgeColor: 'navy' | 'saffron' | 'emerald';
+  people?: HierarchyPerson[];
+  dutiesHi: string[];
+  dutiesEn: string[];
+  coordinationNoteHi?: string;
+  coordinationNoteEn?: string;
+  children?: HierarchyNode[];
+}
+
+export const FOUNDATION_HIERARCHY: HierarchyNode = {
+  id: 'president',
+  roleHi: 'अध्यक्ष · मणिनागेंद्र सिंह फाउंडेशन',
+  roleEn: 'President · Mani Nagendra Singh Foundation',
+  subtitleHi: 'कैबिनेट मंत्री, मध्यप्रदेश शासन',
+  subtitleEn: 'Cabinet Minister, Government of Madhya Pradesh',
+  badgeColor: 'navy',
+  people: [
+    {
+      nameHi: 'श्री प्रहलाद सिंह पटेल',
+      nameEn: 'Shri Prahlad Singh Patel',
+      initials: 'PP',
+      photo: '/assets/aistudio/01_Shri_Prahlad_Singh_Patel_portrait.webp',
+    },
+  ],
+  dutiesHi: [
+    'फाउंडेशन के सभी सामाजिक, शैक्षणिक, स्वास्थ्य, खेल एवं सांस्कृतिक प्रकल्पों का सर्वोच्च मार्गदर्शन एवं नेतृत्व',
+    'समस्त 7 समितियों और संस्थागत इकाइयों के बीच समन्वय एवं नीतिगत निर्णय',
+  ],
+  dutiesEn: [
+    'Supreme leadership and strategic guidance across all social, educational, health, sports, and cultural initiatives',
+    'Policy governance and coordination across all 7 Foundation committees and institutional wings',
+  ],
+  children: [
+    {
+      id: 'secretary',
+      roleHi: 'सचिव',
+      roleEn: 'Secretary',
+      badgeColor: 'navy',
+      people: [
+        {
+          nameHi: 'श्री सरदार सिंह जी पटेल',
+          nameEn: 'Shri Sardar Singh Ji Patel',
+          initials: 'SS',
+          photo: '/assets/aistudio/04_Er._Sardar_Singh_Patel_500c7803.webp',
+        },
+      ],
+      dutiesHi: [
+        'कार्यक्रम योजना निर्माण (Program Planning)',
+        'प्रकल्पों की निगरानी एवं समीक्षा (Monitoring)',
+        'जमीनी स्तर पर प्रभावी क्रियान्वयन (Implementation)',
+      ],
+      dutiesEn: [
+        'Program planning and operational roadmap design',
+        'Continuous monitoring across ongoing social initiatives',
+        'On-ground execution and institutional implementation',
+      ],
+      coordinationNoteHi: 'मणिनागेंद्र सिंह सैनिक स्कूल गोटेगांव से समन्वय (Dotted Coordination Link)',
+      coordinationNoteEn: 'Direct operational coordination with Mani Nagendra Singh Sainik School Gotegaon',
+    },
+    {
+      id: 'treasurer',
+      roleHi: 'कोषाध्यक्ष',
+      roleEn: 'Treasurer',
+      badgeColor: 'navy',
+      people: [
+        {
+          nameHi: 'श्री राव हेमराज सिंह जी',
+          nameEn: 'Shri Rao Hemraj Singh Ji',
+          initials: 'RH',
+          photo: '/assets/aistudio/06_Shri_Rao_Hemraj_Singh_Patel_48c58b4c.webp',
+        },
+      ],
+      dutiesHi: [
+        'निधि प्रबंधन एवं संसाधन जुटाना (Funding)',
+        'दान एवं 80G योगदान अभिलेख (Donation Management)',
+        'व्यय नियंत्रण एवं पारदर्शी लेखांकन (Expenditures)',
+      ],
+      dutiesEn: [
+        'Institutional funding and resource stewardship',
+        'Donation tracking and Section 12A/80G compliance',
+        'Transparent expenditure management and accounting',
+      ],
+    },
+    {
+      id: 'education-committee',
+      roleHi: 'अध्यक्ष, शिक्षा समिति',
+      roleEn: 'Chairman, Education Committee',
+      subtitleHi: '2 सैनिक स्कूल प्रभागों का नेतृत्व',
+      subtitleEn: 'Leads 2 Sainik School Wings',
+      badgeColor: 'saffron',
+      people: [
+        {
+          nameHi: 'श्री जालम सिंह जी पटेल',
+          nameEn: 'Shri Jalam Singh Ji Patel',
+          initials: 'JP',
+          photo: '/assets/aistudio/02_Shri_Jalam_Singh_Patel_1ff52aeb.webp',
+        },
+      ],
+      dutiesHi: [
+        'मणिनागेंद्र सिंह सैनिक स्कूल, गोटेगांव का समग्र शैक्षणिक एवं परिसर मार्गदर्शन',
+        'यंग कैडेट्स विंग (Young Cadets Wing) का नीतिगत संचालन एवं पर्यवेक्षण',
+      ],
+      dutiesEn: [
+        'Overall leadership of Mani Nagendra Singh Sainik School, Gotegaon',
+        'Strategic oversight of the Sainik School Young Cadets Wing',
+      ],
+      children: [
+        {
+          id: 'sainik-school-gotegaon',
+          roleHi: 'मणिनागेंद्र सिंह सैनिक स्कूल, गोटेगांव',
+          roleEn: 'Mani Nagendra Singh Sainik School Gotegaon',
+          subtitleHi: 'मुख्य परिसर एवं संचालन इकाइयाँ',
+          subtitleEn: 'Main Campus & Execution Teams',
+          badgeColor: 'navy',
+          dutiesHi: [
+            '10.5 एकड़ आवासीय सैनिक स्कूल परिसर का निर्माण, शैक्षणिक संचालन एवं परियोजना नियंत्रण',
+          ],
+          dutiesEn: [
+            'Campus infrastructure delivery, academic governance, and project execution at Gotegaon',
+          ],
+          coordinationNoteHi: 'सचिव (श्री सरदार सिंह जी पटेल) के साथ प्रत्यक्ष समन्वय',
+          coordinationNoteEn: 'Coordinated directly with Secretary (Shri Sardar Singh Ji Patel)',
+          children: [
+            {
+              id: 'site-construction-team',
+              roleHi: 'साइट कंस्ट्रक्शन मैनेजर (टीम)',
+              roleEn: 'Site Construction Manager (Team)',
+              badgeColor: 'emerald',
+              dutiesHi: [
+                'परिसर अधोसंरचना, भवन निर्माण गुणवत्ता एवं साइट सुरक्षा प्रबंधन',
+              ],
+              dutiesEn: [
+                'Campus infrastructure, civil construction quality, and site progress management',
+              ],
+            },
+            {
+              id: 'academic-manager-team',
+              roleHi: 'अकादमिक मैनेजर (टीम)',
+              roleEn: 'Academic Manager (Team)',
+              badgeColor: 'emerald',
+              dutiesHi: [
+                'CBSE पाठ्यक्रम, कक्षा संचालन, कैडेट अनुशासन एवं परीक्षा तैयारी',
+              ],
+              dutiesEn: [
+                'CBSE curriculum planning, faculty coordination, and cadet academic excellence',
+              ],
+            },
+            {
+              id: 'project-manager-team',
+              roleHi: 'प्रोजेक्ट मैनेजर (टीम)',
+              roleEn: 'Project Manager (Team)',
+              badgeColor: 'emerald',
+              dutiesHi: [
+                'समयबद्ध परियोजना क्रियान्वयन, संसाधन समन्वय एवं प्रगति रिपोर्टिंग',
+              ],
+              dutiesEn: [
+                'End-to-end milestone delivery, vendor coordination, and operational reporting',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'young-cadets-wing',
+          roleHi: 'मणिनागेंद्र सिंह सैनिक स्कूल (यंग कैडेट्स विंग)',
+          roleEn: 'Mani Nagendra Singh Sainik School (Young Cadets Wing)',
+          subtitleHi: 'चेयरपर्सन नेतृत्व एवं विद्यालय प्रशासन',
+          subtitleEn: 'Chairperson Leadership & School Governance',
+          badgeColor: 'saffron',
+          people: [
+            {
+              nameHi: 'श्रीमती सुमनलता जी पटेल',
+              nameEn: 'Smt. Sumanlata Ji Patel',
+              initials: 'SP',
+              photo: '/assets/aistudio/03_Smt._Sumanlata_Patel_34463f6a.webp',
+            },
+          ],
+          dutiesHi: [
+            'चेयरपर्सन (Chairperson) के रूप में यंग कैडेट्स विंग का मार्गदर्शन एवं अनुशासन',
+            'गवर्निंग बॉडी (Governing Body) एवं स्कूल स्टाफ (School Staff) का नेतृत्व',
+          ],
+          dutiesEn: [
+            'Serving as Chairperson guiding the Young Cadets Wing and cadet welfare',
+            'Overseeing the Governing Body and School Staff administration',
+          ],
+          children: [
+            {
+              id: 'ycw-governing-body',
+              roleHi: 'गवर्निंग बॉडी (शासी निकाय)',
+              roleEn: 'Governing Body',
+              badgeColor: 'navy',
+              dutiesHi: [
+                'विद्यालय की नीतियाँ, प्रवेश मानक एवं गुणवत्ता नियंत्रण',
+              ],
+              dutiesEn: [
+                'School policies, admission standards, and institutional quality assurance',
+              ],
+              children: [
+                {
+                  id: 'ycw-school-staff',
+                  roleHi: 'स्कूल स्टाफ (शिक्षक एवं प्रशिक्षक)',
+                  roleEn: 'School Staff',
+                  badgeColor: 'emerald',
+                  dutiesHi: [
+                    'दैनिक शिक्षण, शारीरिक प्रशिक्षण, छात्र मार्गदर्शन एवं परिसर देखभाल',
+                  ],
+                  dutiesEn: [
+                    'Daily classroom teaching, cadet drill training, mentoring, and campus care',
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'management-exec-committee',
+      roleHi: 'प्रबंध कार्यकारिणी समिति',
+      roleEn: 'Management Executive Committee',
+      badgeColor: 'navy',
+      dutiesHi: [
+        'समीक्षा एवं लेखा परीक्षण (Audit)',
+        'सामाजिक प्रभाव मूल्यांकन (Impact Assessment)',
+      ],
+      dutiesEn: [
+        'Internal Review & Institutional Audit',
+        'Program Impact Assessment & Governance Oversight',
+      ],
+    },
+    {
+      id: 'sports-committee',
+      roleHi: 'खेल समिति',
+      roleEn: 'Sports Committee',
+      badgeColor: 'saffron',
+      people: [
+        {
+          nameHi: 'श्री प्रबल सिंह पटेल',
+          nameEn: 'Shri Prabal Singh Patel',
+          initials: 'PP',
+        },
+      ],
+      dutiesHi: [
+        'युवा खेल प्रशिक्षण शिविर (Training Camps)',
+        'सहयोग क्रीड़ा मंडल गोटेगांव (SKMG) के साथ कबड्डी टूर्नामेंट',
+        'MP लीग एवं क्षेत्रीय खेल आयोजन',
+      ],
+      dutiesEn: [
+        'Youth athletic training camps and grassroots coaching',
+        'Kabaddi tournaments in collaboration with SKMG (Sahyog Kreeda Mandal Gotegaon)',
+        'MP League and state-level sports championships',
+      ],
+    },
+    {
+      id: 'health-committee',
+      roleHi: 'स्वास्थ्य समिति',
+      roleEn: 'Health Committee',
+      badgeColor: 'emerald',
+      people: [
+        {
+          nameHi: 'सुश्री प्रतिज्ञा पटेल',
+          nameEn: 'Ms. Pratigya Patel',
+          initials: 'PP',
+          photo: '/assets/aistudio/09_Ms._Pratigya_Patel_18d808d0.webp',
+        },
+      ],
+      dutiesHi: [
+        'निःशुल्क स्वास्थ्य एवं चिकित्सा शिविर (Free Health Camps)',
+        'स्वैच्छिक रक्तदान शिविर (Blood Donation Camps)',
+      ],
+      dutiesEn: [
+        'Free specialist medical & health checkup camps',
+        'Voluntary blood donation drives across rural & urban centers',
+      ],
+    },
+    {
+      id: 'public-awareness-committee',
+      roleHi: 'जनजागरण समिति',
+      roleEn: 'Public Awareness Committee',
+      badgeColor: 'emerald',
+      people: [
+        {
+          nameHi: 'श्री राजू राजपूत जी',
+          nameEn: 'Shri Raju Rajput Ji',
+          initials: 'RR',
+        },
+        {
+          nameHi: 'श्री सतीश पटेल जी',
+          nameEn: 'Shri Satish Patel Ji',
+          initials: 'SP',
+        },
+      ],
+      dutiesHi: [
+        'नशा मुक्ति जनजागरूकता अभियान (Addiction-Free Youth)',
+        'पर्यावरण एवं नदी संरक्षण (Environment Conservation)',
+        'नारी शक्ति एवं महिला सशक्तिकरण (Women Empowerment)',
+      ],
+      dutiesEn: [
+        'De-addiction and youth awareness campaigns (Nasha Mukti)',
+        'Environmental & river conservation outreach',
+        'Women empowerment & Nari Shakti initiatives',
+      ],
+    },
+  ],
+};

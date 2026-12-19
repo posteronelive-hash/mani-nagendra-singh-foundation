@@ -3,12 +3,14 @@ import {
   BANK_ACCOUNTS,
   CORE_PILLARS,
   EXECUTIVE_MEMBERS,
+  FOUNDATION_HIERARCHY,
   IMPACT_METRICS,
   INITIATIVES_ARCHIVE,
   LEADERSHIP_PRINCIPAL,
   MEMORIAL_TRIBUTE,
   ONGOING_CONTINUOUS_WORKS,
   ORGANIZATION_INFO,
+  type HierarchyNode,
 } from '../src/data/foundationData.ts';
 import {
   KHEL_FAN_POLL_OPTIONS,
@@ -39,6 +41,18 @@ export function buildRamjiSystemInstruction(customKnowledge?: string): string {
   const execText = EXECUTIVE_MEMBERS.map(
     (m) => `${m.name} (${m.nameHi ?? ''})`
   ).join(', ');
+
+  const flattenHierarchy = (node: HierarchyNode, depth = 0): string => {
+    const indent = '  '.repeat(depth);
+    const peopleStr = node.people?.length
+      ? ` [${node.people.map((p) => `${p.nameHi} / ${p.nameEn}`).join(', ')}]`
+      : '';
+    const dutiesStr = node.dutiesHi.length ? ` — Works: ${node.dutiesHi.join('; ')}` : '';
+    const selfLine = `${indent}- ${node.roleHi} (${node.roleEn})${peopleStr}${dutiesStr}`;
+    const childLines = (node.children || []).map((ch) => flattenHierarchy(ch, depth + 1));
+    return [selfLine, ...childLines].join('\n');
+  };
+  const hierarchyText = flattenHierarchy(FOUNDATION_HIERARCHY);
 
   const calendarText = ANNUAL_CALENDAR.map(
     (c) =>
@@ -177,6 +191,9 @@ Principal Leadership:
 ${leadersText}
 
 Executive Committee Members (11): ${execText}
+
+Organizational Hierarchy & Committees:
+${hierarchyText}
 
 ======================================================================
 8. ANNUAL FOUNDATION CALENDAR (#calendar)

@@ -22,6 +22,7 @@ import { VisualBuilderModal } from './components/VisualBuilderModal';
 import { AdminSelectInspector } from './components/AdminSelectInspector';
 import { CustomSectionsRenderer } from './components/CustomSectionsRenderer';
 import { VisualSectionsRenderer } from './components/VisualSectionsRenderer';
+import { OrganizationHierarchyTree } from './components/OrganizationHierarchyTree';
 import { CmsProvider } from './context/CmsContext';
 import type { PillarId } from './data/foundationData';
 import { navigateToHash, resolveHashRoute, type PageId } from './utils/routes';
@@ -189,6 +190,15 @@ function AppContent() {
                 onVolunteerForEvent={handleVolunteerForEvent}
                 onExploreSports={handleExploreSports}
               />
+              <section
+                id="hierarchy"
+                data-mnsf-component="src/components/OrganizationHierarchyTree.tsx"
+                className="py-12 lg:py-16 bg-[#FAFAFA] border-b border-stone-200"
+              >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <OrganizationHierarchyTree lang={lang} />
+                </div>
+              </section>
             </>
           )}
 
