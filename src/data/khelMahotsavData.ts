@@ -6,7 +6,6 @@ export type ModalDetailType =
   | 'winners'
   | 'gallery'
   | 'results'
-  | 'certificate'
   | 'schedule'
   | 'scoreboard'
   | 'fixture'
@@ -141,8 +140,8 @@ export const KHEL_VENUE_INFO = {
       phone: '+91 7723888999',
     },
     {
-      labelHi: 'मीडिया, स्कोरबोर्ड व ई-सर्टिफिकेट हेल्पलाइन',
-      labelEn: 'Media, Scoreboard & E-Certificate Helpline',
+      labelHi: 'मीडिया, स्कोरबोर्ड व फोटो गैलरी हेल्पलाइन',
+      labelEn: 'Media, Scoreboard & Photo Gallery Helpline',
       phone: '+91 8359807175',
     },
   ],
@@ -218,7 +217,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     status: 'completed',
     actions: [
       { labelHi: 'परिणाम एवं स्कोर', labelEn: 'Results & Scores', modalType: 'results', variant: 'primary' },
-      { labelHi: 'ई-सर्टिफिकेट डाउनलोड', labelEn: 'Download E-Certificate', modalType: 'certificate', variant: 'secondary' },
+      { labelHi: 'फोटो गैलरी', labelEn: 'Photo Gallery', modalType: 'gallery', variant: 'secondary' },
     ],
     modalHeadingHi: 'राज्य स्तरीय हॉकी टूर्नामेंट — अंतिम परिणाम एवं स्कोरकार्ड',
     modalHeadingEn: 'State Level Hockey Tournament — Final Results & Scorecard',
@@ -229,24 +228,24 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     highlightsHi: [
       'कुल 20 टीमों (8 महिला + 12 पुरुष) के बीच लीग एवं नॉकआउट मुकाबले संपन्न',
       'पुरुष एवं महिला दोनों वर्गों में सर्वश्रेष्ठ खिलाड़ी, सर्वश्रेष्ठ गोलकीपर व टॉप स्कोरर सम्मान',
-      'सभी प्रतिभागी खिलाड़ी नीचे ई-सर्टिफिकेट पोर्टल से अपना डिजिटल प्रमाण-पत्र प्राप्त कर सकते हैं',
+      'सभी प्रतिभागी खिलाड़ी नीचे फोटो गैलरी से टूर्नामेंट की यादगार झलकियाँ देख व डाउनलोड कर सकते हैं',
     ],
     highlightsEn: [
       '20 total teams (8 Women + 12 Men) competed across 5 action-packed days',
       'Best Player, Best Goalkeeper, and Top Scorer awards presented in both divisions',
-      'Participating athletes can download their digital E-Certificate directly below',
+      'Participating athletes and spectators can browse and download tournament photos in the Photo Gallery below',
     ],
     tableHeadersHi: ['प्रतियोगिता वर्ग', 'टीम संख्या एवं स्वरूप', 'आयोजन स्थल व अवधि', 'प्रमुख सम्मान एवं परिणाम'],
     tableHeadersEn: ['Division', 'Teams & Format', 'Venue & Dates', 'Awards & Summary'],
     tableRowsHi: [
       ['पुरुष वर्ग (सीनियर)', '12 पुरुष टीमें (लीग एवं नॉकआउट)', 'स्टेडियम ग्राउंड, नरसिंहपुर · 9–13 दिसंबर', 'विजेता व उपविजेता ट्रॉफी + सर्वश्रेष्ठ खिलाड़ी व गोलकीपर'],
       ['महिला वर्ग (सीनियर)', '8 महिला टीमें (लीग एवं नॉकआउट)', 'स्टेडियम ग्राउंड, नरसिंहपुर · 9–13 दिसंबर', 'विजेता व उपविजेता ट्रॉफी + टॉप स्कोरर सम्मान'],
-      ['खिलाड़ी प्रमाण-पत्र', 'सभी 20 प्रतिभागी टीमें एवं निर्णायक मंडल', 'गोटेगांव / नरसिंहपुर डिजिटल पोर्टल', 'डिजिटल सहभागिता ई-सर्टिफिकेट उपलब्ध'],
+      ['खिलाड़ी एवं टीम गैलरी', 'सभी 20 प्रतिभागी टीमें एवं निर्णायक मंडल', 'नरसिंहपुर डिजिटल पोर्टल', 'आधिकारिक फोटो गैलरी उपलब्ध'],
     ],
     tableRowsEn: [
       ['Men Division (Senior)', '12 Men Teams (League & Knockout)', 'Stadium Ground, Narsinghpur · 9–13 Dec', 'Champion & Runner-Up Trophies + Best Player & Goalkeeper'],
       ['Women Division (Senior)', '8 Women Teams (League & Knockout)', 'Stadium Ground, Narsinghpur · 9–13 Dec', 'Champion & Runner-Up Trophies + Top Scorer Honor'],
-      ['Participant Records', 'All 20 Competing Squads & Match Officials', 'Digital Athlete Portal', 'Digital Participation E-Certificate Live'],
+      ['Participant Highlights', 'All 20 Competing Squads & Match Officials', 'Digital Media Hub', 'Official HD Photo Gallery Available'],
     ],
   },
 

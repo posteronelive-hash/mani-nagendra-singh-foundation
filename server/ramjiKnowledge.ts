@@ -159,7 +159,6 @@ D. Associate Sports Body — Sahyog Kreeda Mandal, Gotegaon (सहयोग क
      * Contacts: Harbhajan Singh Khanuja (9425168523), Ambrish Sharma (8770673736), Vinod Verma (9926409229).
 - Interactive Features on Website:
   * 3 Filter Tabs (Upcoming Tournaments [${liveTournaments.filter((t) => t.status === 'upcoming').length}], All Tournaments [${liveTournaments.length}], Completed & Results [${liveTournaments.filter((t) => t.status === 'completed').length}]).
-  * Digital E-Certificate Portal (instant downloadable PNG participation certificate).
   * Live Fan Poll (options: ${KHEL_FAN_POLL_OPTIONS.map((o) => o.labelEn).join(', ')}).
   * Official Facebook Live Hub & HD Photo Gallery download.
 - All ${liveTournaments.length} Tournaments:

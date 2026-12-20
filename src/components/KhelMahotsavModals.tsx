@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  Award,
   CalendarDays,
   Check,
   ChevronLeft,
@@ -15,7 +14,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { FOUNDATION_LOGO, ORGANIZATION_INFO } from '../data/foundationData';
+import { ORGANIZATION_INFO } from '../data/foundationData';
 import {
   DANGAL_OFFICIAL_POST,
   getEffectiveTournamentStatus,
@@ -28,7 +27,6 @@ import {
 export type ActiveKhelModal =
   | { type: 'tournament'; tournament: KhelTournament }
   | { type: 'venue' }
-  | { type: 'certificate'; participant: string; sportHi: string; sportEn: string }
   | { type: 'gallery'; eventId?: string; initialTitleHi?: string; initialTitleEn?: string }
   | { type: 'livestream' }
   | null;
@@ -38,7 +36,6 @@ interface KhelMahotsavModalsProps {
   lang: 'en' | 'hi';
   onClose: () => void;
   onVolunteerForEvent: (eventTitle: string) => void;
-  onOpenCertificateForSport: (sportHi: string, sportEn: string) => void;
   onOpenGalleryForEvent?: (eventId: string, titleHi: string, titleEn: string) => void;
 }
 
@@ -49,18 +46,14 @@ export function KhelMahotsavModals({
   lang,
   onClose,
   onVolunteerForEvent,
-  onOpenCertificateForSport,
   onOpenGalleryForEvent,
 }: KhelMahotsavModalsProps) {
-  const [downloadingCert, setDownloadingCert] = useState(false);
-  const [certDownloaded, setCertDownloaded] = useState(false);
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
   const [galleryTab, setGalleryTab] = useState<GalleryTabFilter>('all');
   const [copiedDangalPost, setCopiedDangalPost] = useState(false);
 
   useEffect(() => {
     if (!modal) return;
-    setCertDownloaded(false);
     setActivePhotoId(null);
     setCopiedDangalPost(false);
     if (modal.type === 'gallery') {
@@ -76,171 +69,6 @@ export function KhelMahotsavModals({
   if (!modal) return null;
 
   const isHi = lang === 'hi';
-
-  const generateCertificateId = (name: string) => {
-    const clean = name.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) || 'NKM';
-    let hash = 0;
-    for (let i = 0; i < name.length; i += 1) {
-      hash = (hash * 31 + name.charCodeAt(i)) % 9000;
-    }
-    return `MNSF-2026-${clean}-${String(1000 + Math.abs(hash)).slice(0, 4)}`;
-  };
-
-  const handleDownloadCertificatePng = (participant: string, sportLabel: string) => {
-    setDownloadingCert(true);
-    try {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1400;
-      canvas.height = 980;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      // Clean ivory certificate sheet
-      ctx.fillStyle = '#FFFDF9';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Outer navy border + inner saffron frame
-      ctx.strokeStyle = '#1A237E';
-      ctx.lineWidth = 18;
-      ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
-
-      ctx.strokeStyle = '#E65100';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(64, 64, canvas.width - 128, canvas.height - 128);
-
-      // Header band
-      ctx.fillStyle = '#1A237E';
-      ctx.font = 'bold 34px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        isHi ? 'मणिनागेंद्र सिंह फाउंडेशन' : 'MANI NAGENDRA SINGH FOUNDATION',
-        canvas.width / 2,
-        160
-      );
-
-      ctx.fillStyle = '#E65100';
-      ctx.font = 'bold 28px sans-serif';
-      ctx.fillText(
-        isHi ? 'नरसिंह खेल महोत्सव 2026-27' : 'NARSINGH KHEL MAHOTSAV 2026-27',
-        canvas.width / 2,
-        215
-      );
-
-      ctx.fillStyle = '#57534E';
-      ctx.font = '20px sans-serif';
-      ctx.fillText(
-        isHi
-          ? 'आयोजन स्थल: जिला मुख्यालय नरसिंहपुर (म.प्र.) · मुख्य कार्यालय: गोटेगांव'
-          : 'Venue: District Headquarters Narsinghpur (M.P.) · Head Office: Gotegaon',
-        canvas.width / 2,
-        260
-      );
-
-      // Divider
-      ctx.strokeStyle = '#D6D3D1';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(240, 295);
-      ctx.lineTo(canvas.width - 240, 295);
-      ctx.stroke();
-
-      // Title
-      ctx.fillStyle = '#1A237E';
-      ctx.font = 'bold 48px sans-serif';
-      ctx.fillText(
-        isHi ? 'सहभागिता प्रमाण-पत्र' : 'CERTIFICATE OF PARTICIPATION',
-        canvas.width / 2,
-        385
-      );
-
-      ctx.fillStyle = '#44403C';
-      ctx.font = '24px sans-serif';
-      ctx.fillText(
-        isHi ? 'यह प्रमाणित किया जाता है कि' : 'This is proudly presented to',
-        canvas.width / 2,
-        455
-      );
-
-      // Participant Name
-      ctx.fillStyle = '#E65100';
-      ctx.font = 'bold 54px sans-serif';
-      ctx.fillText(
-        participant.trim() || (isHi ? 'प्रतिभागी खिलाड़ी' : 'Participating Athlete'),
-        canvas.width / 2,
-        540
-      );
-
-      // Underline beneath name
-      ctx.strokeStyle = '#1A237E';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(350, 565);
-      ctx.lineTo(canvas.width - 350, 565);
-      ctx.stroke();
-
-      // Sport Details
-      ctx.fillStyle = '#292524';
-      ctx.font = '26px sans-serif';
-      ctx.fillText(
-        isHi
-          ? `ने "${sportLabel}" (नरसिंह खेल महोत्सव 2026-27) में`
-          : `for active participation in "${sportLabel}"`,
-        canvas.width / 2,
-        635
-      );
-      ctx.fillText(
-        isHi
-          ? 'उत्कृष्ट खेल भावना एवं अनुशासन के साथ सहभागिता की।'
-          : 'during Narsingh Khel Mahotsav 2026-27 with exemplary sportsmanship.',
-        canvas.width / 2,
-        680
-      );
-
-      // Footer metadata & signatures
-      const certId = generateCertificateId(participant);
-      ctx.fillStyle = '#57534E';
-      ctx.font = '18px monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(
-        isHi ? `प्रमाण-पत्र क्रमांक: ${certId}` : `Certificate ID: ${certId}`,
-        120,
-        845
-      );
-      ctx.fillText(
-        isHi
-          ? `पंजीकरण क्रमांक: ${ORGANIZATION_INFO.registrationNo}`
-          : `Reg. No.: ${ORGANIZATION_INFO.registrationNo}`,
-        120,
-        875
-      );
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#1A237E';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(
-        isHi
-          ? 'आयोजन समिति · मणिनागेंद्र सिंह फाउंडेशन'
-          : 'Organizing Committee · Mani Nagendra Singh Foundation',
-        canvas.width - 120,
-        845
-      );
-      ctx.fillStyle = '#57534E';
-      ctx.font = '18px sans-serif';
-      ctx.fillText(
-        isHi ? 'गोटेगांव · जिला नरसिंहपुर (म.प्र.)' : 'Gotegaon · District Narsinghpur (M.P.)',
-        canvas.width - 120,
-        875
-      );
-
-      const link = document.createElement('a');
-      link.download = `Narsingh_Khel_Mahotsav_Certificate_${certId}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      setCertDownloaded(true);
-    } finally {
-      setDownloadingCert(false);
-    }
-  };
 
   return (
     <div
@@ -390,7 +218,7 @@ export function KhelMahotsavModals({
                 </a>
 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  {modal.tournament.id === 'state-dangal' && onOpenGalleryForEvent && (
+                  {onOpenGalleryForEvent && (
                     <button
                       type="button"
                       onClick={() =>
@@ -403,22 +231,15 @@ export function KhelMahotsavModals({
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#1A237E] bg-stone-100 hover:bg-stone-200 rounded-md transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <ImageIcon className="w-4 h-4" aria-hidden="true" />
-                      <span>{isHi ? 'फोटो गैलरी (14)' : 'Photo Gallery (14)'}</span>
-                    </button>
-                  )}
-                  {modal.tournament.id === 'state-hockey' && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onOpenCertificateForSport(
-                          modal.tournament.titleHi,
-                          modal.tournament.titleEn
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#1A237E] bg-stone-100 hover:bg-stone-200 rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <Award className="w-4 h-4" aria-hidden="true" />
-                      <span>{isHi ? 'ई-सर्टिफिकेट प्राप्त करें' : 'Get E-Certificate'}</span>
+                      <span>
+                        {modal.tournament.id === 'state-dangal'
+                          ? isHi
+                            ? 'फोटो गैलरी (14)'
+                            : 'Photo Gallery (14)'
+                          : isHi
+                            ? 'फोटो गैलरी'
+                            : 'Photo Gallery'}
+                      </span>
                     </button>
                   )}
                   <button
@@ -547,152 +368,7 @@ export function KhelMahotsavModals({
           </>
         )}
 
-        {/* 3. DIGITAL E-CERTIFICATE PREVIEW & DOWNLOAD MODAL */}
-        {modal.type === 'certificate' && (
-          <>
-            <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
-              <span className="text-xs font-bold tracking-wider text-[#2E7D32]">
-                {isHi
-                  ? 'डिजिटल ई-सर्टिफिकेट प्रीव्यू'
-                  : 'Digital Participation E-Certificate Preview'}
-              </span>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={isHi ? 'सर्टिफिकेट बंद करें' : 'Close certificate'}
-                className="w-9 h-9 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-stone-900 hover:bg-stone-100 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-5">
-              {/* Printable Official Certificate Sheet */}
-              <div className="bg-[#FFFDF9] border-4 border-[#1A237E] p-1.5 rounded-lg">
-                <div className="border border-[#E65100] rounded px-5 py-7 sm:px-8 sm:py-8 text-center">
-                  <div className="flex items-center justify-center gap-3">
-                    <img
-                      src={FOUNDATION_LOGO}
-                      alt={
-                        isHi
-                          ? 'मणिनागेंद्र सिंह फाउंडेशन प्रतीक चिह्न'
-                          : 'Mani Nagendra Singh Foundation Crest'
-                      }
-                      className="w-12 h-12 rounded-full object-contain bg-white border border-stone-200"
-                    />
-                    <div className="text-left">
-                      <p
-                        className={`text-sm sm:text-base font-extrabold text-[#1A237E] ${
-                          isHi ? 'font-devanagari' : ''
-                        }`}
-                      >
-                        {isHi ? 'मणिनागेंद्र सिंह फाउंडेशन' : 'Mani Nagendra Singh Foundation'}
-                      </p>
-                      <p className="text-[11px] font-semibold text-stone-500">
-                        {isHi
-                          ? 'मुख्य कार्यालय: गोटेगांव, जिला नरसिंहपुर (म.प्र.)'
-                          : 'Head Office: Gotegaon, District Narsinghpur (M.P.)'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p
-                    className={`mt-5 text-xs font-bold tracking-wider text-[#E65100] ${
-                      isHi ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    {isHi ? 'नरसिंह खेल महोत्सव 2026-27' : 'Narsingh Khel Mahotsav 2026-27'}
-                  </p>
-                  <h3
-                    className={`mt-1.5 text-xl sm:text-2xl font-extrabold text-[#1A237E] ${
-                      isHi ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    {isHi ? 'डिजिटल सहभागिता प्रमाण-पत्र' : 'Certificate of Participation'}
-                  </h3>
-
-                  <p className="mt-4 text-xs sm:text-sm text-stone-600">
-                    {isHi
-                      ? 'यह प्रमाणित किया जाता है कि'
-                      : 'This digital certificate is proudly presented to'}
-                  </p>
-
-                  <p
-                    className={`mt-2 inline-block px-6 pb-1.5 border-b-2 border-[#1A237E] text-xl sm:text-2xl font-extrabold text-[#E65100] ${
-                      isHi ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    {modal.participant.trim() ||
-                      (isHi ? 'प्रतिभागी खिलाड़ी' : 'Participating Athlete')}
-                  </p>
-
-                  <p className="mt-4 text-xs sm:text-sm text-stone-700 max-w-lg mx-auto leading-relaxed">
-                    {isHi
-                      ? `ने जिला मुख्यालय नरसिंहपुर में आयोजित "${modal.sportHi}" (नरसिंह खेल महोत्सव 2026-27) में उत्कृष्ट खेल भावना एवं अनुशासन के साथ सहभागिता की।`
-                      : `for active participation and exemplary sportsmanship in "${modal.sportEn}" during Narsingh Khel Mahotsav 2026-27 held at District HQ Narsinghpur (M.P.).`}
-                  </p>
-
-                  <div className="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3 text-[11px] text-stone-500">
-                    <span className="font-mono tabular-nums">
-                      {isHi
-                        ? `क्रमांक: ${generateCertificateId(modal.participant)}`
-                        : `ID: ${generateCertificateId(modal.participant)}`}
-                    </span>
-                    <span className="font-semibold text-[#1A237E]">
-                      {isHi
-                        ? 'आयोजन समिति · मणिनागेंद्र सिंह फाउंडेशन'
-                        : 'Organizing Committee · Mani Nagendra Singh Foundation'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs text-stone-500">
-                  {isHi
-                    ? 'यह नमूना डिजिटल ई-सर्टिफिकेट है जिसे खिलाड़ी अपने मोबाइल में सहेज सकते हैं।'
-                    : 'Sample digital participation certificate ready to download as PNG.'}
-                </p>
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100 rounded-md cursor-pointer"
-                  >
-                    {isHi ? 'बंद करें' : 'Close'}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={downloadingCert}
-                    onClick={() =>
-                      handleDownloadCertificatePng(
-                        modal.participant,
-                        isHi ? modal.sportHi : modal.sportEn
-                      )
-                    }
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#2E7D32] hover:bg-[#1B5E20] rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    {certDownloaded ? (
-                      <>
-                        <Check className="w-4 h-4" aria-hidden="true" />
-                        <span>{isHi ? 'सर्टिफिकेट डाउनलोड हुआ' : 'Certificate Downloaded'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Download className="w-4 h-4" aria-hidden="true" />
-                        <span>
-                          {isHi ? 'सर्टिफिकेट डाउनलोड करें' : 'Download PNG Certificate'}
-                        </span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        {/* 4. HD PHOTO GALLERY MODAL */}
+        {/* 3. HD PHOTO GALLERY MODAL */}
         {modal.type === 'gallery' && (() => {
           const dangalPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category === 'dangal');
           const otherPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category !== 'dangal');

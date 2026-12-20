@@ -234,8 +234,8 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
 
           <p className="mt-3 text-xs text-stone-600">
             {isHi
-              ? `इसके साथ वॉलीबॉल, क्रिकेट, महिला फुटबॉल, जूडो, शतरंज व कैरम सहित कुल ${KHEL_TOURNAMENTS.length} भव्य प्रतियोगिताएं — पंजीयन संपर्क, शेड्यूल व ई-सर्टिफिकेट उपलब्ध।`
-              : `Plus Volleyball, All-India Cricket, Women’s Football, Judo, Chess & Carrom — ${KHEL_TOURNAMENTS.length} grand tournaments with schedules, contacts & digital e-certificates.`}
+              ? `इसके साथ वॉलीबॉल, क्रिकेट, महिला फुटबॉल, जूडो, शतरंज व कैरम सहित कुल ${KHEL_TOURNAMENTS.length} भव्य प्रतियोगिताएं — पंजीयन संपर्क, शेड्यूल व फोटो गैलरी उपलब्ध।`
+              : `Plus Volleyball, All-India Cricket, Women’s Football, Judo, Chess & Carrom — ${KHEL_TOURNAMENTS.length} grand tournaments with schedules, contacts & HD photo gallery.`}
           </p>
 
           {/* Footer CTA & Auto-Close Countdown */}

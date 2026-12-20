@@ -468,8 +468,8 @@ export function HighlightsAndUpdatesSection({
                 </h3>
                 <p className="mt-2 text-sm text-stone-600 leading-relaxed">
                   {lang === 'hi'
-                    ? '11 खेल प्रतियोगिताएं, ई-सर्टिफिकेट डाउनलोड, लाइव फैन पोल एवं आयोजन शेड्यूल देखें।'
-                    : 'Explore all 11 tournaments, digital e-certificate portal, live fan poll, and match schedules.'}
+                    ? '11 खेल प्रतियोगिताएं, फोटो गैलरी, लाइव फैन पोल एवं आयोजन शेड्यूल देखें।'
+                    : 'Explore all 11 tournaments, HD photo gallery, live fan poll, and match schedules.'}
                 </p>
               </div>
               <span className="mt-5 pt-4 border-t border-stone-100 inline-flex items-center justify-between text-sm font-semibold text-[#E65100]">

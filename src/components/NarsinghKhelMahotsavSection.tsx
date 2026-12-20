@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Award,
   BarChart3,
   CalendarClock,
   CalendarDays,
   Check,
   CheckCircle2,
   ChevronRight,
-  Download,
   Image as ImageIcon,
   Link2,
   MapPin,
@@ -24,6 +22,7 @@ import {
 import {
   getTournamentsWithEffectiveStatus,
   KHEL_FAN_POLL_OPTIONS,
+  KHEL_GALLERY_PHOTOS,
   KHEL_VENUE_INFO,
   type KhelTournament,
   type TournamentAction,
@@ -72,11 +71,6 @@ export function NarsinghKhelMahotsavSection({
   );
   const [activeModal, setActiveModal] = useState<ActiveKhelModal>(null);
   const [copiedScheduleLink, setCopiedScheduleLink] = useState(false);
-
-  // E-Certificate widget state
-  const [certInput, setCertInput] = useState('');
-  const [certSportId, setCertSportId] = useState('state-hockey');
-  const [certError, setCertError] = useState('');
 
   // Live Fan Poll state backed by Firestore + localStorage per-browser vote lock
   const [remoteVotes, setRemoteVotes] = useState<Record<string, number>>({});
@@ -197,43 +191,13 @@ export function NarsinghKhelMahotsavSection({
     if (action.modalType === 'gallery') {
       setActiveModal({
         type: 'gallery',
+        eventId: tournament.id,
         initialTitleHi: tournament.titleHi,
         initialTitleEn: tournament.titleEn,
       });
       return;
     }
-    if (action.modalType === 'certificate') {
-      setCertSportId(tournament.id);
-      setActiveModal({
-        type: 'certificate',
-        participant: certInput.trim() || (isHi ? 'प्रतिभागी खिलाड़ी' : 'Participating Player'),
-        sportHi: tournament.titleHi,
-        sportEn: tournament.titleEn,
-      });
-      return;
-    }
     setActiveModal({ type: 'tournament', tournament });
-  };
-
-  const handleOpenCertificatePreview = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!certInput.trim()) {
-      setCertError(
-        isHi
-          ? 'कृपया अपना नाम या मोबाइल नंबर दर्ज करें।'
-          : 'Please enter your Name or Mobile Number.'
-      );
-      return;
-    }
-    setCertError('');
-    const chosen =
-      effectiveTournaments.find((t) => t.id === certSportId) ?? effectiveTournaments[1];
-    setActiveModal({
-      type: 'certificate',
-      participant: certInput.trim(),
-      sportHi: chosen.titleHi,
-      sportEn: chosen.titleEn,
-    });
   };
 
   const getScheduleShareUrl = () => {
@@ -264,7 +228,7 @@ export function NarsinghKhelMahotsavSection({
           upcomingList.length > 0 ? 'प्रमुख आगामी प्रतियोगिताएं:' : 'आयोजन अपडेट:',
           ...eventLinesHi,
           '',
-          `पूरा शेड्यूल, संपर्क नंबर व ई-सर्टिफिकेट देखें:\n${shareUrl}`,
+          `पूरा शेड्यूल, संपर्क नंबर व फोटो गैलरी देखें:\n${shareUrl}`,
         ]
       : [
           'Narsingh Khel Mahotsav 2026-27 (Vidhayak Cup)',
@@ -274,7 +238,7 @@ export function NarsinghKhelMahotsavSection({
           upcomingList.length > 0 ? 'Key Upcoming Tournaments:' : 'Tournament Status:',
           ...eventLinesEn,
           '',
-          `View full schedule, contacts & E-Certificates:\n${shareUrl}`,
+          `View full schedule, contacts & Photo Gallery:\n${shareUrl}`,
         ];
     return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
   };
@@ -606,17 +570,15 @@ export function NarsinghKhelMahotsavSection({
                       }`}
                     >
                       {(() => {
-                        const hasCertOrGallery = event.actions.some(
-                          (a) => a.modalType === 'certificate' || a.modalType === 'gallery'
-                        );
+                        const hasGallery = event.actions.some((a) => a.modalType === 'gallery');
                         const displayActions: TournamentAction[] =
-                          isCompleted && !hasCertOrGallery
+                          isCompleted && !hasGallery
                             ? [
                                 ...event.actions,
                                 {
-                                  labelHi: 'ई-सर्टिफिकेट डाउनलोड',
-                                  labelEn: 'Download E-Certificate',
-                                  modalType: 'certificate',
+                                  labelHi: 'फोटो गैलरी',
+                                  labelEn: 'Photo Gallery',
+                                  modalType: 'gallery',
                                   variant: 'secondary',
                                 },
                               ]
@@ -661,8 +623,8 @@ export function NarsinghKhelMahotsavSection({
                   }`}
                 >
                   {isHi
-                    ? 'ई-सर्टिफिकेट, लाइव फैन पोल एवं मैच प्रसारण'
-                    : 'E-Certificate Portal, Live Fan Poll & Match Broadcasts'}
+                    ? 'फोटो गैलरी, लाइव फैन पोल एवं मैच प्रसारण'
+                    : 'Photo Gallery, Live Fan Poll & Match Broadcasts'}
                 </h3>
               </div>
               <p className="text-xs text-stone-500">
@@ -673,14 +635,14 @@ export function NarsinghKhelMahotsavSection({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-              {/* CARD 1: DIGITAL E-CERTIFICATE DOWNLOAD PORTAL */}
+              {/* CARD 1: OFFICIAL HD PHOTO GALLERY PORTAL */}
               <div className="bg-white border border-stone-200 rounded-xl p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-bold text-[#2E7D32]">
-                      {isHi ? 'खिलाड़ी प्रमाण-पत्र सेवा' : 'Participant Portal'}
+                      {isHi ? 'आधिकारिक मीडिया संग्रह' : 'Official Media Archive'}
                     </span>
-                    <Award className="w-5 h-5 text-[#2E7D32] shrink-0" aria-hidden="true" />
+                    <ImageIcon className="w-5 h-5 text-[#2E7D32] shrink-0" aria-hidden="true" />
                   </div>
 
                   <h4
@@ -688,74 +650,44 @@ export function NarsinghKhelMahotsavSection({
                       isHi ? 'font-devanagari' : ''
                     }`}
                   >
-                    {isHi ? 'डिजिटल ई-सर्टिफिकेट डाउनलोड' : 'Digital E-Certificate Portal'}
+                    {isHi ? 'टूर्नामेंट फोटो गैलरी' : 'Tournament Photo Gallery'}
                   </h4>
                   <p className="mt-1.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
                     {isHi
-                      ? 'प्रतिभागी खिलाड़ी अपना नाम या मोबाइल नंबर दर्ज कर सहभागिता ई-सर्टिफिकेट तुरंत प्रीव्यू व डाउनलोड कर सकते हैं।'
-                      : 'Enter your Name or Mobile Number to preview and download a digital participation certificate.'}
+                      ? 'विशाल ईनामी दंगल, राज्य हॉकी एवं सभी खेल प्रतियोगिताओं की उच्च गुणवत्ता वाली तस्वीरें देखें व डाउनलोड करें।'
+                      : 'Browse and download high-resolution photos from Vishal Inami Dangal, State Hockey, and Khel Mahotsav events.'}
                   </p>
 
-                  <form onSubmit={handleOpenCertificatePreview} className="mt-4 space-y-3">
-                    <div>
-                      <label
-                        htmlFor="khel-cert-sport"
-                        className="block text-xs font-semibold text-stone-600 mb-1"
+                  <div className="mt-4 grid grid-cols-3 gap-2">
+                    {KHEL_GALLERY_PHOTOS.slice(0, 3).map((photo) => (
+                      <button
+                        key={photo.id}
+                        type="button"
+                        onClick={() => setActiveModal({ type: 'gallery' })}
+                        className="aspect-[4/3] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 hover:ring-2 hover:ring-[#E65100] transition-all cursor-pointer"
                       >
-                        {isHi ? 'प्रतियोगिता चुनें' : 'Select Tournament'}
-                      </label>
-                      <select
-                        id="khel-cert-sport"
-                        value={certSportId}
-                        onChange={(e) => setCertSportId(e.target.value)}
-                        className="w-full px-3 py-2 text-xs sm:text-sm bg-[#FAFAFA] border border-stone-300 rounded-md text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#1A237E]"
-                      >
-                        {effectiveTournaments.map((t) => (
-                          <option key={t.id} value={t.id}>
-                            {isHi ? t.titleHi : t.titleEn}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="khel-cert-name"
-                        className="block text-xs font-semibold text-stone-600 mb-1"
-                      >
-                        {isHi ? 'खिलाड़ी का नाम या मोबाइल नंबर' : 'Player Name or Mobile Number'}
-                      </label>
-                      <input
-                        id="khel-cert-name"
-                        type="text"
-                        value={certInput}
-                        onChange={(e) => {
-                          setCertInput(e.target.value);
-                          if (certError) setCertError('');
-                        }}
-                        placeholder={
-                          isHi
-                            ? 'उदा. आरव पटेल या 9425000000'
-                            : 'e.g. Aarav Patel or 9425000000'
-                        }
-                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-stone-300 rounded-md text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#1A237E]"
-                      />
-                      {certError && (
-                        <p className="mt-1 text-xs font-medium text-[#C62828]">{certError}</p>
-                      )}
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#2E7D32] hover:bg-[#1B5E20] rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <Download className="w-4 h-4" aria-hidden="true" />
-                      <span>
-                        {isHi ? 'सर्टिफिकेट प्रीव्यू / डाउनलोड' : 'Preview & Download Certificate'}
-                      </span>
-                    </button>
-                  </form>
+                        <img
+                          src={photo.src}
+                          alt={isHi ? photo.titleHi : photo.titleEn}
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveModal({ type: 'gallery' })}
+                  className="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#2E7D32] hover:bg-[#1B5E20] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <ImageIcon className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {isHi
+                      ? `फोटो गैलरी खोलें (${KHEL_GALLERY_PHOTOS.length})`
+                      : `Open Photo Gallery (${KHEL_GALLERY_PHOTOS.length})`}
+                  </span>
+                </button>
               </div>
 
               {/* CARD 2: LIVE FAN POLL */}
@@ -929,14 +861,6 @@ export function NarsinghKhelMahotsavSection({
         lang={lang}
         onClose={() => setActiveModal(null)}
         onVolunteerForEvent={onVolunteerForEvent}
-        onOpenCertificateForSport={(sportHi, sportEn) =>
-          setActiveModal({
-            type: 'certificate',
-            participant: certInput.trim() || (isHi ? 'प्रतिभागी खिलाड़ी' : 'Participating Athlete'),
-            sportHi,
-            sportEn,
-          })
-        }
         onOpenGalleryForEvent={(eventId, titleHi, titleEn) =>
           setActiveModal({
             type: 'gallery',
