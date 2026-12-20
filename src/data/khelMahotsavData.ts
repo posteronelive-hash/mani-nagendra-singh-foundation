@@ -65,7 +65,7 @@ export interface FanPollOption {
 export interface KhelGalleryPhoto {
   id: string;
   src: string;
-  category?: 'dangal' | 'khokho' | 'hockey' | 'khel';
+  category?: 'dangal' | 'khokho' | 'table-tennis' | 'hockey' | 'khel';
   isPortrait?: boolean;
   titleHi: string;
   titleEn: string;
@@ -133,6 +133,28 @@ export const KHOKHO_OFFICIAL_POST = {
   closingEn:
     'The closing ceremony witnessed celebration and excitement among all athletes. Heartfelt congratulations and best wishes for a bright future to all winners and participating players.',
   hashtags: '#नरसिंहखेलमहोत्सव2026 #मणिनागेंद्रसिंहफाउंडेशन #विधायककप #खोखोप्रतियोगिता',
+} as const;
+
+export const TABLE_TENNIS_OFFICIAL_POST = {
+  taglineHi: 'विधायक कप टेबल टेनिस (सीजन 02) · भव्य समापन झलकियाँ',
+  taglineEn: 'Vidhayak Cup Table Tennis (Season 02) · Grand Finale Highlights',
+  headlineHi: 'राज्य स्तरीय टेबल टेनिस प्रतियोगिता (सीजन 02) — चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर',
+  headlineEn: 'State Open Table Tennis Tournament (Season 02) — Church Ground New Indoor Hall, Narsinghpur',
+  dateHi: '20 दिसंबर 2026',
+  dateEn: '20 December 2026',
+  openerHi: 'विधायक कप टेबल टेनिस प्रतियोगिता का भव्य समापन सफलतापूर्वक संपन्न।',
+  openerEn: 'Vidhayak Cup Table Tennis Tournament concluded successfully on 20 December 2026.',
+  introHi:
+    'आज 20 दिसंबर 2026 को मणिनागेंद्र सिंह फाउंडेशन एवं सहयोग क्रीड़ा मंडल, गोटेगांव के संयुक्त तत्वावधान में चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर में आयोजित टेबल टेनिस प्रतियोगिता सफलतापूर्वक संपन्न हुई। इस प्रतियोगिता में नरसिंहपुर, गाडरवारा, करेली, बरमान और गोटेगांव (सर्रा) की टीमों ने उत्साहपूर्वक भाग लिया और शानदार खेल का प्रदर्शन किया।',
+  introEn:
+    'Organized jointly by Mani Nagendra Singh Foundation and Sahyog Kreeda Mandal, Gotegaon at Church Ground New Indoor Hall, Narsinghpur on 20 December 2026, the Table Tennis Tournament concluded with great enthusiasm. Teams from Narsinghpur, Gadarwara, Kareli, Barman, and Gotegaon (Sarra) participated and showcased outstanding sportsmanship.',
+  pendingNoteHi: 'विजेता एवं उपविजेता परिणाम की आधिकारिक सूची शीघ्र ही अपडेट की जाएगी।',
+  pendingNoteEn: 'Official list of winners and runners-up will be updated shortly.',
+  closingHi:
+    'सभी विजेता, उपविजेता और प्रतिभागी खिलाड़ियों व टीमों को हार्दिक बधाई एवं उज्ज्वल भविष्य की शुभकामनाएँ!',
+  closingEn:
+    'Heartfelt congratulations and best wishes for a bright future to all winners, runners-up, and participating players and teams!',
+  hashtags: '#नरसिंहखेलमहोत्सव2026 #मणिनागेंद्रसिंहफाउंडेशन #विधायककप #टेबलटेनिस',
 } as const;
 
 export interface LiveBroadcastSlot {
@@ -338,42 +360,48 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     serialNo: 4,
     titleHi: 'राज्य स्तरीय टेबल टेनिस प्रतियोगिता (सीजन 02 — विधायक कप)',
     titleEn: 'State Open Table Tennis Tournament (Season 02 — Vidhayak Cup)',
-    dateHi: '20 दिसंबर 2026 (सुबह 09:30 बजे से)',
-    dateEn: '20 December 2026 (Matches Start 09:30 AM)',
+    dateHi: '20 दिसंबर 2026 (संपन्न)',
+    dateEn: '20 December 2026 (Completed)',
     levelHi: 'राज्य स्तरीय (सीजन 02 — विधायक कप)',
     levelEn: 'State Level (State Open — Season 02)',
-    participationHi: 'Men’s Team (3), Single, 45+, Women’s Singles · पंजीयन: 18 दि. शाम 6 बजे तक',
-    participationEn: 'Men’s Team (3), Single, 45+, Women’s Singles · Reg. till 18 Dec, 6 PM',
-    venueHi: 'नरसिंहपुर, मध्य प्रदेश (संपर्क: 7089514340 / 9098188140)',
-    venueEn: 'Narsinghpur, M.P. (Contacts: 7089514340 / 9098188140)',
+    participationHi: 'नरसिंहपुर, गाडरवारा, करेली, बरमान व गोटेगांव (सर्रा) की टीमें',
+    participationEn: 'Teams from Narsinghpur, Gadarwara, Kareli, Barman & Gotegaon (Sarra)',
+    venueHi: 'चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर (म.प्र.)',
+    venueEn: 'Church Ground New Indoor Hall, Narsinghpur (M.P.)',
     endDate: '2026-12-20',
     endHourIst: 18,
-    status: 'upcoming',
+    status: 'completed',
     actions: [
       {
-        labelHi: 'श्रेणियाँ, पंजीयन व संपर्क',
-        labelEn: 'Categories & Registration',
-        modalType: 'details',
+        labelHi: 'समापन विवरण व श्रेणियाँ',
+        labelEn: 'Closing Details & Categories',
+        modalType: 'winners',
         variant: 'primary',
       },
+      {
+        labelHi: 'फोटो गैलरी (6)',
+        labelEn: 'Photo Gallery (6)',
+        modalType: 'gallery',
+        variant: 'secondary',
+      },
     ],
-    modalHeadingHi: 'राज्य स्तरीय टेबल टेनिस प्रतियोगिता — State Open Season 02 (विधायक कप)',
-    modalHeadingEn: 'State Open Table Tennis Tournament — Season 02 (Vidhayak Cup)',
+    modalHeadingHi: 'विधायक कप टेबल टेनिस प्रतियोगिता (सीजन 02) — भव्य समापन',
+    modalHeadingEn: 'Vidhayak Cup Table Tennis Tournament (Season 02) — Grand Finale',
     modalIntroHi:
-      'नरसिंहपुर खेल महोत्सव 2026 (“युवाओं की शक्ति – नशामुक्ति”) के अंतर्गत मणिनागेंद्र सिंह फाउंडेशन द्वारा 20 दिसंबर 2026 को सुबह 09:30 बजे से राज्य स्तरीय टेबल टेनिस प्रतियोगिता (State Open Tournament — सीजन 02) का आयोजन किया जा रहा है। पंजीयन की अंतिम तिथि 18/12/2026 शाम 06:00 बजे तक है।',
+      'आज 20 दिसंबर 2026 को चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर में आयोजित टेबल टेनिस प्रतियोगिता सफलतापूर्वक संपन्न हुई। इस प्रतियोगिता में नरसिंहपुर, गाडरवारा, करेली, बरमान और गोटेगांव (सर्रा) की टीमों ने उत्साहपूर्वक भाग लिया और शानदार खेल का प्रदर्शन किया।',
     modalIntroEn:
-      'Under Narsinghpur Khel Mahotsav 2026 (“Youth Power – Addiction-Free Youth”), Mani Nagendra Singh Foundation presents the State Open Table Tennis Tournament (Season 02 — Vidhayak Cup) on 20 December 2026 starting 09:30 AM. Registration deadline is 18 December 2026 at 06:00 PM.',
+      'Concluded successfully on 20 December 2026 at Church Ground New Indoor Hall, Narsinghpur, featuring enthusiastic participation and spirited matches from teams representing Narsinghpur, Gadarwara, Kareli, Barman, and Gotegaon (Sarra).',
     highlightsHi: [
-      'मैच तिथि व समय: 20 दिसंबर 2026, सुबह 09:30 बजे से प्रारंभ · पंजीयन अंतिम समय-सीमा: 18/12/2026 शाम 06:00 बजे तक',
-      'पंजीयन प्रक्रिया: आधिकारिक पोस्टर पर दिए गए QR कोड के माध्यम से रजिस्ट्रेशन पूर्ण कर उसका स्क्रीनशॉट 7089514340 पर भेजें',
-      'आधिकारिक संपर्क सूत्र: प्रकाश (7089514340) एवं कृष्णा (9098188140)',
-      'आयोजन थीम: युवाओं की शक्ति – नशामुक्ति · आयोजक: मणिनागेंद्र सिंह फाउंडेशन',
+      'आयोजक: मणिनागेंद्र सिंह फाउंडेशन एवं सहयोग क्रीड़ा मंडल, गोटेगांव (चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर)',
+      'सहभागी क्षेत्र: नरसिंहपुर, गाडरवारा, करेली, बरमान एवं गोटेगांव (सर्रा) की टीमें',
+      'विजेता एवं उपविजेता परिणाम की आधिकारिक सूची शीघ्र अपडेट की जाएगी',
+      'सभी विजेता, उपविजेता और प्रतिभागी खिलाड़ियों व टीमों को हार्दिक बधाई एवं उज्ज्वल भविष्य की शुभकामनाएँ!',
     ],
     highlightsEn: [
-      'Match Day: 20 Dec 2026 starting 09:30 AM · Registration closes 18 Dec 2026 at 06:00 PM',
-      'Registration Process: Scan the QR code on the official tournament poster and send the completion screenshot to 7089514340',
-      'Tournament Contacts: Prakash (7089514340) & Krishna (9098188140)',
-      'Campaign Theme: Youth Power – Addiction-Free Society · Organizer: Mani Nagendra Singh Foundation',
+      'Organized by Mani Nagendra Singh Foundation & Sahyog Kreeda Mandal, Gotegaon at Church Ground New Indoor Hall, Narsinghpur',
+      'Participating Teams: Narsinghpur, Gadarwara, Kareli, Barman & Gotegaon (Sarra)',
+      'Official winners and runners-up list will be updated shortly',
+      'Heartfelt congratulations and best wishes to all winners, runners-up, and participating players!',
     ],
     tableHeadersHi: ['क्रमांक', 'प्रतियोगिता श्रेणी', 'विवरण / नियम'],
     tableHeadersEn: ['S.No.', 'Tournament Category', 'Details / Eligibility'],
@@ -777,6 +805,74 @@ export const KHEL_FAN_POLL_OPTIONS: FanPollOption[] = [
 ];
 
 export const KHEL_GALLERY_PHOTOS: KhelGalleryPhoto[] = [
+  {
+    id: 'tt-01-hall-banner',
+    src: '/assets/table-tennis/tt-01-hall-banner.jpg',
+    category: 'table-tennis',
+    titleHi: 'चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर — विधायक कप टेबल टेनिस (सीजन 02) आयोजन',
+    titleEn: 'Church Ground New Indoor Hall, Narsinghpur — Vidhayak Cup Table Tennis Season 02',
+    eventHi: 'राज्य स्तरीय टेबल टेनिस प्रतियोगिता · नरसिंहपुर',
+    eventEn: 'State Open Table Tennis · Narsinghpur',
+    dateHi: '20 दिसंबर 2026',
+    dateEn: '20 Dec 2026',
+  },
+  {
+    id: 'tt-02-girls-match',
+    src: '/assets/table-tennis/tt-02-girls-match.jpg',
+    category: 'table-tennis',
+    isPortrait: true,
+    titleHi: 'टेबल क्रमांक 04 पर बालिका वर्ग का रोमांचक टेबल टेनिस मुकाबला',
+    titleEn: 'Girls Division Table Tennis Match Action on Table No. 04',
+    eventHi: 'विधायक कप टेबल टेनिस · इंडोर हॉल नरसिंहपुर',
+    eventEn: 'Vidhayak Cup Table Tennis · Indoor Hall Narsinghpur',
+    dateHi: '20 दिसंबर 2026',
+    dateEn: '20 Dec 2026',
+  },
+  {
+    id: 'tt-03-multi-table-action',
+    src: '/assets/table-tennis/tt-03-multi-table-action.jpg',
+    category: 'table-tennis',
+    titleHi: 'इंडोर हॉल में एक साथ विभिन्न टेबलों पर खेले गए रोमांचक मुकाबले',
+    titleEn: 'Multiple Simultaneous Table Tennis Matches Underway in the Indoor Hall',
+    eventHi: 'मणिनागेंद्र सिंह फाउंडेशन एवं सहयोग क्रीड़ा मंडल',
+    eventEn: 'Mani Nagendra Singh Foundation & Sahyog Kreeda Mandal',
+    dateHi: '20 दिसंबर 2026',
+    dateEn: '20 Dec 2026',
+  },
+  {
+    id: 'tt-04-match-officials',
+    src: '/assets/table-tennis/tt-04-match-officials.jpg',
+    category: 'table-tennis',
+    titleHi: 'निर्णायक मंडल व खिलाड़ियों की सहभागिता के साथ टेबल टेनिस टूर्नामेंट की झलक',
+    titleEn: 'Table Tennis Tournament Matches with Referees & Players Across Courts',
+    eventHi: 'राज्य स्तरीय टेबल टेनिस (सीजन 02) · नरसिंहपुर',
+    eventEn: 'State Open Table Tennis (Season 02) · Narsinghpur',
+    dateHi: '20 दिसंबर 2026',
+    dateEn: '20 Dec 2026',
+  },
+  {
+    id: 'tt-05-girls-rally',
+    src: '/assets/table-tennis/tt-05-girls-rally.jpg',
+    category: 'table-tennis',
+    isPortrait: true,
+    titleHi: 'बालिका वर्ग मुकाबले में तेज़ और सधी हुई रैली का शानदार क्षण',
+    titleEn: 'Fast-Paced Rally During Girls Division Match on Table No. 04',
+    eventHi: 'विधायक कप टेबल टेनिस प्रतियोगिता 2026',
+    eventEn: 'Vidhayak Cup Table Tennis Tournament 2026',
+    dateHi: '20 दिसंबर 2026',
+    dateEn: '20 Dec 2026',
+  },
+  {
+    id: 'tt-06-players-spectators',
+    src: '/assets/table-tennis/tt-06-players-spectators.jpg',
+    category: 'table-tennis',
+    titleHi: 'स्कोरबोर्ड एवं मुकाबले का उत्साहपूर्वक अवलोकन करते प्रतिभागी व दर्शक',
+    titleEn: 'Young Players & Spectators Watching Matches by the Scoreboard',
+    eventHi: 'चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर',
+    eventEn: 'Church Ground New Indoor Hall, Narsinghpur',
+    dateHi: '20 दिसंबर 2026',
+    dateEn: '20 Dec 2026',
+  },
   {
     id: 'khokho-01-winners-trophy',
     src: '/assets/khokho/khokho-01-winners-trophy.jpg',

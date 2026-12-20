@@ -149,9 +149,9 @@ D. Associate Sports Body — Sahyog Kreeda Mandal, Gotegaon (सहयोग क
   1. District Level Boys & Girls Kho-Kho (Vidhayak Cup) — COMPLETED on 20 Dec 2026 (Sunday) at Assembly Hall, Unity Club (U-CLUB), Narsinghpur:
      * Winners & Runners-Up: Girls Division Winner – Shivaji Club Barman (शिवाजी क्लब बरमान), Girls Runner-Up – Unity Club (यूनिटी क्लब); Boys Division Winner – Senior Unity Club Narsinghpur (सीनियर यूनिटी क्लब नरसिंहपुर), Boys Runner-Up – Junior Unity Club Narsinghpur (जूनियर यूनिटी क्लब नरसिंहपुर).
      * Prizes: Winner ₹11,000 + Trophy, Runner-up ₹9,000 + Trophy in both Boys & Girls divisions. 9 official closing ceremony & match photos are available in the website Photo Gallery.
-  2. State Open Table Tennis Tournament (Season 02 — Vidhayak Cup): 20 Dec 2026 (Matches start 09:30 AM). State Level.
-     * Categories: Men's Team (min & max 3 players), Men's Single, Men's 45+, Women's Singles.
-     * Registration: Closes 18/12/2026 at 06:00 PM. Register via QR code on the official poster and send screenshot to 7089514340. Contacts: Prakash (7089514340), Krishna (9098188140). (Exact street venue and cash prize amounts were not specified on the poster—do not invent them.)
+  2. State Open Table Tennis Tournament (Season 02 — Vidhayak Cup) — COMPLETED on 20 Dec 2026 (Sunday) at Church Ground New Indoor Hall, Narsinghpur (jointly organized by Mani Nagendra Singh Foundation & Sahyog Kreeda Mandal, Gotegaon):
+     * Participating Teams: Narsinghpur, Gadarwara, Kareli, Barman & Gotegaon (Sarra). Categories: Men's Team (3), Men's Single, Men's 45+, Women's Singles.
+     * Official winners & runners-up results will be updated shortly (do NOT invent or mix in Kho-Kho winners). 6 official tournament photos are available in the website Photo Gallery.
   3. Division Level Badminton Championship (Vidhayak Cup): 25–27 Dec 2026 at Sports & Youth Welfare Kreedangan Hall (Church Ground), Narsinghpur. Division Level. Women & Men divisions.
      * Categories: Under-15, Under-17, Under-19 (Boys/Girls Singles & Doubles), Open (Men/Women Singles & Doubles), Veterans 40+, 45+, 50+, 55+ (Doubles only).
      * Entry & Prizes: Free Entry; Aadhaar Card mandatory. Winners receive Trophy & Certificate plus equal cash prizes in Women & Men divisions (exact cash figures not printed on poster—do not invent them).
