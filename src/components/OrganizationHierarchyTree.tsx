@@ -95,7 +95,20 @@ export function OrganizationHierarchyTree({
   }, [imageZoomOpen]);
 
   const toggleNode = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    setExpandedIds((prev) => {
+      const nextOpen = !prev[id];
+      const next: Record<string, boolean> = { ...prev, [id]: nextOpen };
+      // When expanding Education Committee, also reveal both Sainik School wing details immediately
+      if (id === 'education-committee' && nextOpen) {
+        const edu = (FOUNDATION_HIERARCHY.children || []).find(
+          (c) => c.id === 'education-committee'
+        );
+        for (const wing of edu?.children || []) {
+          next[wing.id] = true;
+        }
+      }
+      return next;
+    });
   };
 
   const allIds = collectAllNodeIds(FOUNDATION_HIERARCHY);
@@ -346,12 +359,26 @@ export function OrganizationHierarchyTree({
                           const accent = getBadgeAccent(node.badgeColor);
                           const duties = isHi ? node.dutiesHi : node.dutiesEn;
                           const hasChildren = Boolean(node.children && node.children.length > 0);
+                          const cardOrderClass =
+                            idx === 0
+                              ? 'order-1'
+                              : idx === 1
+                                ? 'order-2'
+                                : idx === 2
+                                  ? 'order-3'
+                                  : idx === 3
+                                    ? 'order-5 md:order-4 lg:order-5 xl:order-4'
+                                    : idx === 4
+                                      ? 'order-6'
+                                      : idx === 5
+                                        ? 'order-7'
+                                        : 'order-8';
 
                           return (
                             <div
                               key={node.id}
                               style={{ animationDelay: `${idx * 55}ms` }}
-                              className={`hierarchy-node-enter rounded-xl border bg-white overflow-hidden transition-all duration-200 shadow-xs ${accent.ring} ${
+                              className={`${cardOrderClass} hierarchy-node-enter rounded-xl border bg-white overflow-hidden transition-all duration-200 shadow-xs ${accent.ring} ${
                                 isOpen ? 'shadow-md ring-1 ring-[#1A237E]/15' : ''
                               }`}
                             >
@@ -471,156 +498,146 @@ export function OrganizationHierarchyTree({
                             </div>
                           );
                         })}
-                      </div>
+                        {/* LEVEL 2 & 3: EDUCATION COMMITTEE -> 2 SAINIK SCHOOL WINGS (positioned directly beneath Shiksha Samiti across all breakpoints) */}
+                        {educationNode && isEducationOpen && (
+                          <div className="col-span-full order-4 md:order-5 lg:order-4 xl:order-5 pt-4 pb-2 border-t-2 border-b-2 border-dashed border-[#E65100]/35 bg-[#FFFDF9] rounded-xl px-4 sm:px-5">
+                            <div className="flex flex-col items-center text-center mb-4">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3E0] border border-[#E65100]/30 text-[11px] font-bold text-[#BF360C]">
+                                <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+                                {isHi
+                                  ? 'शिक्षा समिति (श्री जालम सिंह जी पटेल) के अंतर्गत संचालित 2 प्रभाग'
+                                  : '2 Institutional Wings under Education Committee (Shri Jalam Singh Ji Patel)'}
+                              </span>
+                              <div
+                                className="w-0.5 h-4 bg-[#E65100]/50 mt-2 hidden md:block"
+                                aria-hidden="true"
+                              />
+                              <div
+                                className="w-1/2 h-0.5 bg-[#E65100]/35 hidden md:block"
+                                aria-hidden="true"
+                              />
+                            </div>
 
-                      {/* LEVEL 2 & 3: EDUCATION COMMITTEE -> 2 SAINIK SCHOOL WINGS */}
-                      {educationNode && (
-                        <div
-                          className="hierarchy-accordion"
-                          data-open={isEducationOpen ? 'true' : 'false'}
-                        >
-                          <div className="hierarchy-accordion-inner">
-                            {isEducationOpen && (
-                              <div className="mt-6 pt-6 border-t-2 border-dashed border-[#E65100]/35">
-                                <div className="flex flex-col items-center text-center mb-5">
-                                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF3E0] border border-[#E65100]/30 text-[11px] font-bold text-[#BF360C]">
-                                    <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
-                                    {isHi
-                                      ? 'शिक्षा समिति (श्री जालम सिंह जी पटेल) के अंतर्गत संचालित 2 प्रभाग'
-                                      : '2 Institutional Wings under Education Committee (Shri Jalam Singh Ji Patel)'}
-                                  </span>
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start pb-3">
+                              {(educationNode.children || []).map((wing) => {
+                                const wingOpen = Boolean(expandedIds[wing.id]);
+                                return (
                                   <div
-                                    className="w-0.5 h-5 bg-[#E65100]/50 mt-2 hidden md:block"
-                                    aria-hidden="true"
-                                  />
-                                  <div
-                                    className="w-1/2 h-0.5 bg-[#E65100]/35 hidden md:block"
-                                    aria-hidden="true"
-                                  />
-                                </div>
-
-                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-                                  {(educationNode.children || []).map((wing) => {
-                                    const wingOpen = Boolean(expandedIds[wing.id]);
-                                    return (
-                                      <div
-                                        key={wing.id}
-                                        className="hierarchy-node-enter rounded-xl border-2 border-[#1A237E]/25 bg-[#FAFAFA] overflow-hidden shadow-xs"
-                                      >
-                                        <button
-                                          type="button"
-                                          onClick={() => toggleNode(wing.id)}
-                                          aria-expanded={wingOpen}
-                                          className="w-full p-4 sm:p-5 bg-white text-left flex items-start justify-between gap-3 cursor-pointer hover:bg-stone-50/70 transition-colors"
-                                        >
-                                          <div className="flex items-start gap-3">
-                                            {wing.people && wing.people.length > 0 ? (
-                                              <AvatarGroup node={wing} size="md" />
-                                            ) : (
-                                              <div className="w-12 h-12 rounded-xl bg-[#1A237E] text-[#FFB300] flex items-center justify-center shrink-0">
-                                                <Building2 className="w-6 h-6" aria-hidden="true" />
-                                              </div>
-                                            )}
-                                            <div>
-                                              <h5 className="text-sm sm:text-base font-extrabold text-[#1A237E] leading-snug">
-                                                {isHi ? wing.roleHi : wing.roleEn}
-                                              </h5>
-                                              {wing.people && wing.people[0] && (
-                                                <p className="mt-0.5 text-xs font-bold text-[#E65100]">
-                                                  {isHi
-                                                    ? `चेयरपर्सन: ${wing.people[0].nameHi}`
-                                                    : `Chairperson: ${wing.people[0].nameEn}`}
-                                                </p>
-                                              )}
-                                              <p className="mt-1 text-xs text-stone-600">
-                                                {isHi ? wing.dutiesHi[0] : wing.dutiesEn[0]}
-                                              </p>
-                                              {wing.coordinationNoteHi && (
-                                                <p className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 border border-dashed border-blue-300 text-[10px] font-semibold text-[#1A237E]">
-                                                  <Link2
-                                                    className="w-3 h-3 text-[#E65100]"
-                                                    aria-hidden="true"
-                                                  />
-                                                  {isHi
-                                                    ? wing.coordinationNoteHi
-                                                    : wing.coordinationNoteEn}
-                                                </p>
-                                              )}
-                                            </div>
+                                    key={wing.id}
+                                    className="hierarchy-node-enter rounded-xl border-2 border-[#1A237E]/25 bg-[#FAFAFA] overflow-hidden shadow-xs"
+                                  >
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleNode(wing.id)}
+                                      aria-expanded={wingOpen}
+                                      className="w-full p-4 sm:p-5 bg-white text-left flex items-start justify-between gap-3 cursor-pointer hover:bg-stone-50/70 transition-colors"
+                                    >
+                                      <div className="flex items-start gap-3">
+                                        {wing.people && wing.people.length > 0 ? (
+                                          <AvatarGroup node={wing} size="md" />
+                                        ) : (
+                                          <div className="w-12 h-12 rounded-xl bg-[#1A237E] text-[#FFB300] flex items-center justify-center shrink-0">
+                                            <Building2 className="w-6 h-6" aria-hidden="true" />
                                           </div>
-                                          <ChevronDown
-                                            className={`w-4 h-4 text-[#E65100] shrink-0 mt-1 transition-transform duration-300 ${
-                                              wingOpen ? 'rotate-180' : ''
-                                            }`}
-                                            aria-hidden="true"
-                                          />
-                                        </button>
+                                        )}
+                                        <div>
+                                          <h5 className="text-sm sm:text-base font-extrabold text-[#1A237E] leading-snug">
+                                            {isHi ? wing.roleHi : wing.roleEn}
+                                          </h5>
+                                          {wing.people && wing.people[0] && (
+                                            <p className="mt-0.5 text-xs font-bold text-[#E65100]">
+                                              {isHi
+                                                ? `चेयरपर्सन: ${wing.people[0].nameHi}`
+                                                : `Chairperson: ${wing.people[0].nameEn}`}
+                                            </p>
+                                          )}
+                                          <p className="mt-1 text-xs text-stone-600">
+                                            {isHi ? wing.dutiesHi[0] : wing.dutiesEn[0]}
+                                          </p>
+                                          {wing.coordinationNoteHi && (
+                                            <p className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 border border-dashed border-blue-300 text-[10px] font-semibold text-[#1A237E]">
+                                              <Link2
+                                                className="w-3 h-3 text-[#E65100]"
+                                                aria-hidden="true"
+                                              />
+                                              {isHi
+                                                ? wing.coordinationNoteHi
+                                                : wing.coordinationNoteEn}
+                                            </p>
+                                          )}
+                                        </div>
+                                      </div>
+                                      <ChevronDown
+                                        className={`w-4 h-4 text-[#E65100] shrink-0 mt-1 transition-transform duration-300 ${
+                                          wingOpen ? 'rotate-180' : ''
+                                        }`}
+                                        aria-hidden="true"
+                                      />
+                                    </button>
 
-                                        <div
-                                          className="hierarchy-accordion"
-                                          data-open={wingOpen ? 'true' : 'false'}
-                                        >
-                                          <div className="hierarchy-accordion-inner">
-                                            <div className="p-4 pt-3 border-t border-stone-200 space-y-2.5">
-                                              {(wing.children || []).map((team, tIdx) => (
-                                                <div key={team.id} className="space-y-2">
-                                                  <div
-                                                    style={{ animationDelay: `${tIdx * 60}ms` }}
-                                                    className="hierarchy-node-enter p-3.5 rounded-lg bg-white border border-stone-200 flex items-start gap-2.5 shadow-2xs"
-                                                  >
-                                                    <Users
-                                                      className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5"
+                                    <div
+                                      className="hierarchy-accordion"
+                                      data-open={wingOpen ? 'true' : 'false'}
+                                    >
+                                      <div className="hierarchy-accordion-inner">
+                                        <div className="p-4 pt-3 border-t border-stone-200 space-y-2.5">
+                                          {(wing.children || []).map((team, tIdx) => (
+                                            <div key={team.id} className="space-y-2">
+                                              <div
+                                                style={{ animationDelay: `${tIdx * 60}ms` }}
+                                                className="hierarchy-node-enter p-3.5 rounded-lg bg-white border border-stone-200 flex items-start gap-2.5 shadow-2xs"
+                                              >
+                                                <Users
+                                                  className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5"
+                                                  aria-hidden="true"
+                                                />
+                                                <div className="min-w-0">
+                                                  <p className="text-xs sm:text-sm font-bold text-[#1A237E]">
+                                                    {isHi ? team.roleHi : team.roleEn}
+                                                  </p>
+                                                  <p className="mt-0.5 text-xs text-stone-600 leading-relaxed">
+                                                    {isHi
+                                                      ? team.dutiesHi[0]
+                                                      : team.dutiesEn[0]}
+                                                  </p>
+                                                </div>
+                                              </div>
+
+                                              {(team.children || []).map((subTeam) => (
+                                                <div
+                                                  key={subTeam.id}
+                                                  className="ml-5 pl-3 border-l-2 border-[#E65100]/50"
+                                                >
+                                                  <div className="p-3 rounded-lg bg-white border border-stone-200 flex items-start gap-2.5">
+                                                    <ChevronRight
+                                                      className="w-4 h-4 text-[#E65100] shrink-0 mt-0.5"
                                                       aria-hidden="true"
                                                     />
-                                                    <div className="min-w-0">
+                                                    <div>
                                                       <p className="text-xs sm:text-sm font-bold text-[#1A237E]">
-                                                        {isHi ? team.roleHi : team.roleEn}
+                                                        {isHi ? subTeam.roleHi : subTeam.roleEn}
                                                       </p>
-                                                      <p className="mt-0.5 text-xs text-stone-600 leading-relaxed">
+                                                      <p className="mt-0.5 text-xs text-stone-600">
                                                         {isHi
-                                                          ? team.dutiesHi[0]
-                                                          : team.dutiesEn[0]}
+                                                          ? subTeam.dutiesHi[0]
+                                                          : subTeam.dutiesEn[0]}
                                                       </p>
                                                     </div>
                                                   </div>
-
-                                                  {(team.children || []).map((subTeam) => (
-                                                    <div
-                                                      key={subTeam.id}
-                                                      className="ml-5 pl-3 border-l-2 border-[#E65100]/50"
-                                                    >
-                                                      <div className="p-3 rounded-lg bg-white border border-stone-200 flex items-start gap-2.5">
-                                                        <ChevronRight
-                                                          className="w-4 h-4 text-[#E65100] shrink-0 mt-0.5"
-                                                          aria-hidden="true"
-                                                        />
-                                                        <div>
-                                                          <p className="text-xs sm:text-sm font-bold text-[#1A237E]">
-                                                            {isHi ? subTeam.roleHi : subTeam.roleEn}
-                                                          </p>
-                                                          <p className="mt-0.5 text-xs text-stone-600">
-                                                            {isHi
-                                                              ? subTeam.dutiesHi[0]
-                                                              : subTeam.dutiesEn[0]}
-                                                          </p>
-                                                        </div>
-                                                      </div>
-                                                    </div>
-                                                  ))}
                                                 </div>
                                               ))}
                                             </div>
-                                          </div>
+                                          ))}
                                         </div>
                                       </div>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            )}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>
