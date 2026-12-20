@@ -145,7 +145,7 @@ export const TABLE_TENNIS_OFFICIAL_POST = {
   openerHi: 'विधायक कप टेबल टेनिस प्रतियोगिता का भव्य समापन सफलतापूर्वक संपन्न।',
   openerEn: 'Vidhayak Cup Table Tennis Tournament concluded successfully on 20 December 2026.',
   introHi:
-    'आज 20 दिसंबर 2026 को मणिनागेंद्र सिंह फाउंडेशन एवं सहयोग क्रीड़ा मंडल, गोटेगांव के संयुक्त तत्वावधान में चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर में आयोजित टेबल टेनिस प्रतियोगिता सफलतापूर्वक संपन्न हुई। इस प्रतियोगिता में नरसिंहपुर, गाडरवारा, करेली, बरमान और गोटेगांव (सर्रा) की टीमों ने उत्साहपूर्वक भाग लिया और शानदार खेल का प्रदर्शन किया।',
+    '20 दिसंबर 2026 को मणिनागेंद्र सिंह फाउंडेशन एवं सहयोग क्रीड़ा मंडल, गोटेगांव के संयुक्त तत्वावधान में चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर में आयोजित टेबल टेनिस प्रतियोगिता सफलतापूर्वक संपन्न हुई। इस प्रतियोगिता में नरसिंहपुर, गाडरवारा, करेली, बरमान और गोटेगांव (सर्रा) की टीमों ने उत्साहपूर्वक भाग लिया और शानदार खेल का प्रदर्शन किया।',
   introEn:
     'Organized jointly by Mani Nagendra Singh Foundation and Sahyog Kreeda Mandal, Gotegaon at Church Ground New Indoor Hall, Narsinghpur on 20 December 2026, the Table Tennis Tournament concluded with great enthusiasm. Teams from Narsinghpur, Gadarwara, Kareli, Barman, and Gotegaon (Sarra) participated and showcased outstanding sportsmanship.',
   pendingNoteHi: 'विजेता एवं उपविजेता परिणाम की आधिकारिक सूची शीघ्र ही अपडेट की जाएगी।',
@@ -388,7 +388,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     modalHeadingHi: 'विधायक कप टेबल टेनिस प्रतियोगिता (सीजन 02) — भव्य समापन',
     modalHeadingEn: 'Vidhayak Cup Table Tennis Tournament (Season 02) — Grand Finale',
     modalIntroHi:
-      'आज 20 दिसंबर 2026 को चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर में आयोजित टेबल टेनिस प्रतियोगिता सफलतापूर्वक संपन्न हुई। इस प्रतियोगिता में नरसिंहपुर, गाडरवारा, करेली, बरमान और गोटेगांव (सर्रा) की टीमों ने उत्साहपूर्वक भाग लिया और शानदार खेल का प्रदर्शन किया।',
+      '20 दिसंबर 2026 को चर्च ग्राउंड न्यू इंडोर हॉल, नरसिंहपुर में आयोजित टेबल टेनिस प्रतियोगिता सफलतापूर्वक संपन्न हुई। इस प्रतियोगिता में नरसिंहपुर, गाडरवारा, करेली, बरमान और गोटेगांव (सर्रा) की टीमों ने उत्साहपूर्वक भाग लिया और शानदार खेल का प्रदर्शन किया।',
     modalIntroEn:
       'Concluded successfully on 20 December 2026 at Church Ground New Indoor Hall, Narsinghpur, featuring enthusiastic participation and spirited matches from teams representing Narsinghpur, Gadarwara, Kareli, Barman, and Gotegaon (Sarra).',
     highlightsHi: [
