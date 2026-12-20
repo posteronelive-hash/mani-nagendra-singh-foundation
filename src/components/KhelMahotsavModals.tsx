@@ -18,6 +18,7 @@ import { ORGANIZATION_INFO } from '../data/foundationData';
 import {
   DANGAL_OFFICIAL_POST,
   getEffectiveTournamentStatus,
+  KHOKHO_OFFICIAL_POST,
   KHEL_GALLERY_PHOTOS,
   KHEL_VENUE_INFO,
   LIVE_BROADCAST_SLOTS,
@@ -39,7 +40,7 @@ interface KhelMahotsavModalsProps {
   onOpenGalleryForEvent?: (eventId: string, titleHi: string, titleEn: string) => void;
 }
 
-type GalleryTabFilter = 'all' | 'dangal' | 'other';
+type GalleryTabFilter = 'all' | 'khokho' | 'dangal' | 'other';
 
 export function KhelMahotsavModals({
   modal,
@@ -51,13 +52,21 @@ export function KhelMahotsavModals({
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
   const [galleryTab, setGalleryTab] = useState<GalleryTabFilter>('all');
   const [copiedDangalPost, setCopiedDangalPost] = useState(false);
+  const [copiedKhokhoPost, setCopiedKhokhoPost] = useState(false);
 
   useEffect(() => {
     if (!modal) return;
     setActivePhotoId(null);
     setCopiedDangalPost(false);
+    setCopiedKhokhoPost(false);
     if (modal.type === 'gallery') {
-      setGalleryTab(modal.eventId === 'state-dangal' ? 'dangal' : 'all');
+      if (modal.eventId === 'district-khokho') {
+        setGalleryTab('khokho');
+      } else if (modal.eventId === 'state-dangal') {
+        setGalleryTab('dangal');
+      } else {
+        setGalleryTab('all');
+      }
     }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -232,13 +241,17 @@ export function KhelMahotsavModals({
                     >
                       <ImageIcon className="w-4 h-4" aria-hidden="true" />
                       <span>
-                        {modal.tournament.id === 'state-dangal'
+                        {modal.tournament.id === 'district-khokho'
                           ? isHi
-                            ? 'फोटो गैलरी (14)'
-                            : 'Photo Gallery (14)'
-                          : isHi
-                            ? 'फोटो गैलरी'
-                            : 'Photo Gallery'}
+                            ? 'फोटो गैलरी (9)'
+                            : 'Photo Gallery (9)'
+                          : modal.tournament.id === 'state-dangal'
+                            ? isHi
+                              ? 'फोटो गैलरी (14)'
+                              : 'Photo Gallery (14)'
+                            : isHi
+                              ? 'फोटो गैलरी'
+                              : 'Photo Gallery'}
                       </span>
                     </button>
                   )}
@@ -370,14 +383,57 @@ export function KhelMahotsavModals({
 
         {/* 3. HD PHOTO GALLERY MODAL */}
         {modal.type === 'gallery' && (() => {
+          const khokhoPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category === 'khokho');
           const dangalPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category === 'dangal');
-          const otherPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category !== 'dangal');
+          const otherPhotos = KHEL_GALLERY_PHOTOS.filter(
+            (p) => p.category !== 'dangal' && p.category !== 'khokho'
+          );
           const filteredPhotos =
-            galleryTab === 'dangal'
-              ? dangalPhotos
-              : galleryTab === 'other'
-                ? otherPhotos
-                : KHEL_GALLERY_PHOTOS;
+            galleryTab === 'khokho'
+              ? khokhoPhotos
+              : galleryTab === 'dangal'
+                ? dangalPhotos
+                : galleryTab === 'other'
+                  ? otherPhotos
+                  : KHEL_GALLERY_PHOTOS;
+
+          const khokhoShareText = isHi
+            ? [
+                KHOKHO_OFFICIAL_POST.openerHi,
+                KHOKHO_OFFICIAL_POST.introHi,
+                KHOKHO_OFFICIAL_POST.winnersHeadingHi,
+                ...KHOKHO_OFFICIAL_POST.winnersHi,
+                KHOKHO_OFFICIAL_POST.closingHi,
+                '',
+                KHOKHO_OFFICIAL_POST.hashtags,
+              ].join('\n')
+            : [
+                KHOKHO_OFFICIAL_POST.openerEn,
+                KHOKHO_OFFICIAL_POST.introEn,
+                KHOKHO_OFFICIAL_POST.winnersHeadingEn,
+                ...KHOKHO_OFFICIAL_POST.winnersEn,
+                KHOKHO_OFFICIAL_POST.closingEn,
+                '',
+                KHOKHO_OFFICIAL_POST.hashtags,
+              ].join('\n');
+
+          const handleCopyKhokhoPost = async () => {
+            try {
+              await navigator.clipboard.writeText(khokhoShareText);
+            } catch {
+              const el = document.createElement('textarea');
+              el.value = khokhoShareText;
+              el.setAttribute('readonly', '');
+              el.style.position = 'fixed';
+              el.style.opacity = '0';
+              document.body.appendChild(el);
+              el.select();
+              document.execCommand('copy');
+              document.body.removeChild(el);
+            }
+            setCopiedKhokhoPost(true);
+            window.setTimeout(() => setCopiedKhokhoPost(false), 2400);
+          };
 
           const dangalShareText = isHi
             ? [
@@ -425,13 +481,17 @@ export function KhelMahotsavModals({
             <>
               <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
                 <span className="text-xs font-bold tracking-wider text-[#1A237E]">
-                  {galleryTab === 'dangal'
+                  {galleryTab === 'khokho'
                     ? isHi
-                      ? 'विशाल ईनामी दंगल 2026 — पोस्ट एवं फोटो गैलरी (14)'
-                      : 'Vishal Inami Dangal 2026 — Official Post & Photo Gallery (14)'
-                    : isHi
-                      ? 'फोटो गैलरी — नरसिंह खेल महोत्सव 2026-27'
-                      : 'HD Photo Gallery — Narsingh Khel Mahotsav 2026-27'}
+                      ? 'विधायक कप खो-खो 2026-27 — विजेता एवं फोटो गैलरी (9)'
+                      : 'Vidhayak Cup Kho-Kho 2026-27 — Winners & Photo Gallery (9)'
+                    : galleryTab === 'dangal'
+                      ? isHi
+                        ? 'विशाल ईनामी दंगल 2026 — पोस्ट एवं फोटो गैलरी (14)'
+                        : 'Vishal Inami Dangal 2026 — Official Post & Photo Gallery (14)'
+                      : isHi
+                        ? 'फोटो गैलरी — नरसिंह खेल महोत्सव 2026-27'
+                        : 'HD Photo Gallery — Narsingh Khel Mahotsav 2026-27'}
                 </span>
                 <button
                   type="button"
@@ -447,6 +507,22 @@ export function KhelMahotsavModals({
                 {/* Category Tabs inside Photo Gallery */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-stone-100 border border-stone-200 rounded-lg">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setGalleryTab('khokho');
+                        setActivePhotoId(null);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                        galleryTab === 'khokho'
+                          ? 'bg-[#E65100] text-white'
+                          : 'text-stone-700 hover:text-[#1A237E]'
+                      }`}
+                    >
+                      {isHi
+                        ? `खो-खो प्रतियोगिता (${khokhoPhotos.length})`
+                        : `Kho-Kho (${khokhoPhotos.length})`}
+                    </button>
                     <button
                       type="button"
                       onClick={() => {
@@ -504,8 +580,117 @@ export function KhelMahotsavModals({
                   </p>
                 </div>
 
+                {/* Official Kho-Kho Post Card (Shown for Kho-Kho & All Views) */}
+                {(galleryTab === 'khokho' || galleryTab === 'all') && (
+                  <article className="bg-gradient-to-br from-[#F0FDF4] via-[#FFFDF9] to-white border border-[#2E7D32]/30 rounded-xl p-5 sm:p-6 space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-[#2E7D32]">
+                        {isHi ? KHOKHO_OFFICIAL_POST.taglineHi : KHOKHO_OFFICIAL_POST.taglineEn}
+                      </span>
+                      <span className="font-medium text-stone-500 tabular-nums">
+                        {isHi ? KHOKHO_OFFICIAL_POST.dateHi : KHOKHO_OFFICIAL_POST.dateEn}
+                      </span>
+                    </div>
+
+                    <h3
+                      className={`text-lg sm:text-xl font-extrabold text-[#1A237E] leading-snug ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi ? KHOKHO_OFFICIAL_POST.headlineHi : KHOKHO_OFFICIAL_POST.headlineEn}
+                    </h3>
+
+                    <p
+                      className={`text-sm sm:text-base font-bold text-[#1B5E20] leading-relaxed ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi ? KHOKHO_OFFICIAL_POST.openerHi : KHOKHO_OFFICIAL_POST.openerEn}
+                    </p>
+
+                    <p
+                      className={`text-xs sm:text-sm text-stone-700 leading-relaxed ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi ? KHOKHO_OFFICIAL_POST.introHi : KHOKHO_OFFICIAL_POST.introEn}
+                    </p>
+
+                    <div className="bg-white/90 border border-[#2E7D32]/20 rounded-lg p-3.5 sm:p-4 space-y-2">
+                      <p
+                        className={`text-xs sm:text-sm font-extrabold text-[#1A237E] ${
+                          isHi ? 'font-devanagari' : ''
+                        }`}
+                      >
+                        {isHi
+                          ? KHOKHO_OFFICIAL_POST.winnersHeadingHi
+                          : KHOKHO_OFFICIAL_POST.winnersHeadingEn}
+                      </p>
+                      <ul
+                        className={`grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm font-semibold text-stone-800 ${
+                          isHi ? 'font-devanagari' : ''
+                        }`}
+                      >
+                        {(isHi
+                          ? KHOKHO_OFFICIAL_POST.winnersHi
+                          : KHOKHO_OFFICIAL_POST.winnersEn
+                        ).map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span className="text-[#E65100] font-bold" aria-hidden="true">
+                              •
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <p
+                      className={`text-xs sm:text-sm text-stone-700 leading-relaxed ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi ? KHOKHO_OFFICIAL_POST.closingHi : KHOKHO_OFFICIAL_POST.closingEn}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#2E7D32]/15">
+                      <p className="text-xs font-semibold text-[#1A237E]">
+                        {KHOKHO_OFFICIAL_POST.hashtags}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleCopyKhokhoPost}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1A237E] bg-white hover:bg-stone-50 border border-stone-200 rounded-md transition-colors cursor-pointer"
+                        >
+                          {copiedKhokhoPost ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-[#2E7D32]" aria-hidden="true" />
+                              <span>{isHi ? 'पोस्ट कॉपी हुआ' : 'Post Copied'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{isHi ? 'पोस्ट कॉपी करें' : 'Copy Post'}</span>
+                            </>
+                          )}
+                        </button>
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(khokhoShareText)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors"
+                        >
+                          <span>{isHi ? 'व्हाट्सएप शेयर' : 'Share Post'}</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                )}
+
                 {/* Official Dangal Post Card (Shown for Dangal & All Views) */}
-                {galleryTab !== 'other' && (
+                {(galleryTab === 'dangal' || galleryTab === 'all') && (
                   <article className="bg-gradient-to-br from-[#FFF8F0] via-[#FFFDF9] to-white border border-[#E65100]/30 rounded-xl p-5 sm:p-6 space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-bold text-[#E65100]">

@@ -146,10 +146,9 @@ D. Associate Sports Body — Sahyog Kreeda Mandal, Gotegaon (सहयोग क
 - Maps Link: ${KHEL_VENUE_INFO.mapsUrl}
 - General Helplines: ${KHEL_VENUE_INFO.helplines.map((h) => `${h.labelEn}: ${h.phone}`).join(' | ')}
 - Poster-Verified Event Deadlines, Prizes & Contacts (CRITICAL — never mix tournament levels or invent unconfirmed prize figures):
-  1. District Level Boys & Girls Kho-Kho (Vidhayak Cup): 20 Dec 2026 (Sunday, Reporting 8:00 AM) at Assembly Hall, Unity Club (U-CLUB), Narsinghpur.
-     * Prizes: Boys Winner ₹11,000 + Trophy, Runner-up ₹9,000 + Trophy; Girls Winner ₹11,000 + Trophy, Runner-up ₹9,000 + Trophy; Special Trophies for Best Defender, Best Attacker & Man of the Series.
-     * Rules & Deadline: Mandatory entry deadline 18 Dec 2026 (no entries after deadline); full squad in proper sports kit/uniform mandatory.
-     * Contacts: Vivek Kahar (7000375573), Abhiraj Namdev (6263212716), Yashvardha Yadav (70242 82342), Jigar Yadav (78793 18973).
+  1. District Level Boys & Girls Kho-Kho (Vidhayak Cup) — COMPLETED on 20 Dec 2026 (Sunday) at Assembly Hall, Unity Club (U-CLUB), Narsinghpur:
+     * Winners & Runners-Up: Girls Division Winner – Shivaji Club Barman (शिवाजी क्लब बरमान), Girls Runner-Up – Unity Club (यूनिटी क्लब); Boys Division Winner – Senior Unity Club Narsinghpur (सीनियर यूनिटी क्लब नरसिंहपुर), Boys Runner-Up – Junior Unity Club Narsinghpur (जूनियर यूनिटी क्लब नरसिंहपुर).
+     * Prizes: Winner ₹11,000 + Trophy, Runner-up ₹9,000 + Trophy in both Boys & Girls divisions. 9 official closing ceremony & match photos are available in the website Photo Gallery.
   2. State Open Table Tennis Tournament (Season 02 — Vidhayak Cup): 20 Dec 2026 (Matches start 09:30 AM). State Level.
      * Categories: Men's Team (min & max 3 players), Men's Single, Men's 45+, Women's Singles.
      * Registration: Closes 18/12/2026 at 06:00 PM. Register via QR code on the official poster and send screenshot to 7089514340. Contacts: Prakash (7089514340), Krishna (9098188140). (Exact street venue and cash prize amounts were not specified on the poster—do not invent them.)
@@ -175,7 +174,7 @@ ${pillarsText}
 - Official Facebook Page: ${ORGANIZATION_INFO.facebookUrl} (Page handle: MANINAGENDRASINGHFOUNDATION).
 - How Live Facebook Updates Work on Website: Directly below the Priority Highlights section (#highlights), the live Facebook Feed widget (#facebook-feed) embeds and syncs recent and ongoing posts directly from https://www.facebook.com/monupatel999/.
 - Featured Highlights & Recent Dispatches:
-  1. Narsingh Khel Mahotsav 2026-27 (Theme: "युवाओं की शक्ति – नशामुक्ति", Dec 2026 – Jan 2027 at Narsinghpur HQ): ${liveTournaments.length} tournaments (${liveTournaments.filter((t) => t.status === 'completed').length} completed, ${liveTournaments.filter((t) => t.status === 'upcoming').length} upcoming).
+  1. Narsingh Khel Mahotsav 2026-27 (Theme: "युवाओं की शक्ति – नशामुक्ति", Dec 2026 – Jan 2027 at Narsinghpur HQ): ${liveTournaments.length} tournaments (${liveTournaments.filter((t) => t.status === 'completed').length} completed, ${liveTournaments.filter((t) => t.status === 'upcoming').length} upcoming). District Kho-Kho (20 Dec) is completed — Girls Winner: Shivaji Club Barman, Runner-up: Unity Club; Boys Winner: Senior Unity Club Narsinghpur, Runner-up: Junior Unity Club Narsinghpur.
   2. National Pro Kabaddi Tournament (20–23 January, Sahyog Kreeda Mandal, Gotegaon): 4-day floodlit championship with Pro Kabaddi star players.
   3. Vidhayak Cup Hockey Tournament (Recent Narsinghpur success).
   4. Past & Ongoing Facebook/Field Chronological Updates (2023 to 2026 — Complete 55-Work Archive):
