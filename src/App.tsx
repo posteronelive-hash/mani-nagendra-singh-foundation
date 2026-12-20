@@ -85,6 +85,10 @@ function AppContent() {
     category: PillarId;
     nonce: number;
   } | null>(null);
+  const [khelTournamentReq, setKhelTournamentReq] = useState<{
+    id: string;
+    nonce: number;
+  } | null>(null);
 
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -112,7 +116,9 @@ function AppContent() {
       const { page, subAnchor } = resolveHashRoute(window.location.hash);
       setCurrentPage(page);
 
-      if (subAnchor && !subAnchor.startsWith('donate-')) {
+      if (page === 'khel-mahotsav' && subAnchor) {
+        setKhelTournamentReq({ id: subAnchor, nonce: Date.now() });
+      } else if (subAnchor && !subAnchor.startsWith('donate-')) {
         window.clearTimeout(subScrollTimer);
         subScrollTimer = window.setTimeout(() => {
           document.getElementById(subAnchor)?.scrollIntoView({ behavior: 'smooth' });
@@ -223,6 +229,7 @@ function AppContent() {
             <NarsinghKhelMahotsavSection
               lang={lang}
               onVolunteerForEvent={handleVolunteerForEvent}
+              externalTournamentRequest={khelTournamentReq}
             />
           )}
 

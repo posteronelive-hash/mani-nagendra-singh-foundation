@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CalendarDays, MapPin, Trophy, X } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarDays,
+  CheckCircle2,
+  ChevronRight,
+  MapPin,
+  Trophy,
+  X,
+} from 'lucide-react';
 import { FOUNDATION_LOGO } from '../data/foundationData';
 import {
   getTournamentsWithEffectiveStatus,
@@ -78,9 +86,19 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
   const [isTouchPaused, setIsTouchPaused] = useState(false);
 
   const isPaused = isHoverPaused || isTouchPaused;
-  const featuredUpcoming = getTournamentsWithEffectiveStatus()
+  const allTournaments = getTournamentsWithEffectiveStatus();
+  const recentCompleted = [...allTournaments]
+    .filter((t) => t.status === 'completed')
+    .sort((a, b) => {
+      const dateDiff = b.endDate.localeCompare(a.endDate);
+      if (dateDiff !== 0) return dateDiff;
+      return a.serialNo - b.serialNo;
+    })
+    .slice(0, 2);
+  const upcomingLimit = recentCompleted.length > 0 ? 2 : 3;
+  const featuredUpcoming = allTournaments
     .filter((t) => t.status === 'upcoming')
-    .slice(0, 3);
+    .slice(0, upcomingLimit);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -127,6 +145,11 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
     navigateToHash('#khel-mahotsav');
   };
 
+  const handleGoToTournament = (tournamentId: string) => {
+    setIsOpen(false);
+    navigateToHash(`#khel-mahotsav/${tournamentId}`);
+  };
+
   return (
     <div
       role="dialog"
@@ -136,7 +159,7 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="relative w-full max-w-xl bg-white rounded-2xl border-2 border-[#FFB300]/80 shadow-2xl overflow-hidden"
+        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl border-2 border-[#FFB300]/80 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         onMouseEnter={() => setIsHoverPaused(true)}
         onMouseLeave={() => setIsHoverPaused(false)}
@@ -198,48 +221,106 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
           </p>
         </div>
 
-        {/* Highlighted Upcoming Tournaments Preview */}
-        <div className="px-5 sm:px-7 py-5 bg-[#FFFDF9]">
-          <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#E65100]">
-            <span className="inline-flex items-center gap-1.5">
-              <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>
-                {isHi
-                  ? 'प्रमुख आगामी प्रतियोगिताएं (दिसंबर 2026 – जनवरी 2027)'
-                  : 'Highlighted Upcoming Tournaments (Dec 2026 – Jan 2027)'}
-              </span>
-            </span>
-          </div>
-
-          <ul className="mt-3 space-y-2.5">
-            {featuredUpcoming.map((item) => (
-              <li
-                key={item.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-3.5 py-2.5 rounded-lg bg-[#FFF6EC] border border-[#E65100]/25"
-              >
-                <span
-                  className={`text-sm font-bold text-[#1A237E] ${
-                    isHi ? 'font-devanagari' : ''
-                  }`}
-                >
-                  {isHi ? item.titleHi : item.titleEn}
+        {/* Recently Completed & Highlighted Upcoming Tournaments Preview */}
+        <div className="px-5 sm:px-7 py-5 bg-[#FFFDF9] space-y-4">
+          {recentCompleted.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#2E7D32]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    {isHi
+                      ? 'हाल ही में संपन्न प्रतियोगिताएं (क्लिक कर परिणाम व फ़ोटो देखें)'
+                      : 'Recently Completed (Tap for Results & Photos)'}
+                  </span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#BF360C] whitespace-nowrap tabular-nums">
-                  <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{isHi ? item.dateHi : item.dateEn}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+              </div>
 
-          <p className="mt-3 text-xs text-stone-600">
+              <ul className="mt-2.5 space-y-2">
+                {recentCompleted.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleGoToTournament(item.id)}
+                      className="w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#2E7D32]/30 hover:border-[#2E7D32]/60 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className={`text-sm font-bold text-[#1A237E] leading-snug ${
+                            isHi ? 'font-devanagari' : ''
+                          }`}
+                        >
+                          {isHi ? item.titleHi : item.titleEn}
+                        </p>
+                        <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B5E20] tabular-nums">
+                          <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isHi ? item.dateHi : item.dateEn}</span>
+                        </p>
+                      </div>
+                      <ChevronRight
+                        className="w-4 h-4 text-[#2E7D32] shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {featuredUpcoming.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#E65100]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    {isHi
+                      ? 'प्रमुख आगामी प्रतियोगिताएं (दिसंबर 2026 – जनवरी 2027)'
+                      : 'Highlighted Upcoming Tournaments (Dec 2026 – Jan 2027)'}
+                  </span>
+                </span>
+              </div>
+
+              <ul className="mt-2.5 space-y-2">
+                {featuredUpcoming.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleGoToTournament(item.id)}
+                      className="w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#FFF6EC] hover:bg-[#FFEDD5] border border-[#E65100]/25 hover:border-[#E65100]/60 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65100]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className={`text-sm font-bold text-[#1A237E] leading-snug ${
+                            isHi ? 'font-devanagari' : ''
+                          }`}
+                        >
+                          {isHi ? item.titleHi : item.titleEn}
+                        </p>
+                        <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#BF360C] tabular-nums">
+                          <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isHi ? item.dateHi : item.dateEn}</span>
+                        </p>
+                      </div>
+                      <ChevronRight
+                        className="w-4 h-4 text-[#E65100] shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <p className="text-xs text-stone-600">
             {isHi
-              ? `इसके साथ वॉलीबॉल, क्रिकेट, महिला फुटबॉल, जूडो, शतरंज व कैरम सहित कुल ${KHEL_TOURNAMENTS.length} भव्य प्रतियोगिताएं — पंजीयन संपर्क, शेड्यूल व फोटो गैलरी उपलब्ध।`
-              : `Plus Volleyball, All-India Cricket, Women’s Football, Judo, Chess & Carrom — ${KHEL_TOURNAMENTS.length} grand tournaments with schedules, contacts & HD photo gallery.`}
+              ? `किसी भी प्रतियोगिता पर क्लिक कर सीधे उसके परिणाम, शेड्यूल व फोटो गैलरी पर पहुँचें — कुल ${KHEL_TOURNAMENTS.length} भव्य प्रतियोगिताएं।`
+              : `Tap any tournament to jump straight to its results, schedule & photo gallery — ${KHEL_TOURNAMENTS.length} grand tournaments in total.`}
           </p>
 
           {/* Footer CTA & Auto-Close Countdown */}
-          <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={handleGoToKhelMahotsav}

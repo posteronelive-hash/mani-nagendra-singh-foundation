@@ -34,6 +34,7 @@ import { ComicNewBadge } from './KhelMahotsavWelcomePopup';
 interface NarsinghKhelMahotsavSectionProps {
   lang: 'en' | 'hi';
   onVolunteerForEvent: (eventTitle: string) => void;
+  externalTournamentRequest?: { id: string; nonce: number } | null;
 }
 
 type FilterTab = 'upcoming' | 'all' | 'completed';
@@ -43,6 +44,7 @@ const POLL_STORAGE_KEY = 'mnsf_khel_mahotsav_poll_v1';
 export function NarsinghKhelMahotsavSection({
   lang,
   onVolunteerForEvent,
+  externalTournamentRequest,
 }: NarsinghKhelMahotsavSectionProps) {
   const isHi = lang === 'hi';
 
@@ -71,6 +73,34 @@ export function NarsinghKhelMahotsavSection({
   );
   const [activeModal, setActiveModal] = useState<ActiveKhelModal>(null);
   const [copiedScheduleLink, setCopiedScheduleLink] = useState(false);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!externalTournamentRequest?.id) return;
+    const target = effectiveTournaments.find(
+      (t) => t.id.toLowerCase() === externalTournamentRequest.id.toLowerCase()
+    );
+    if (!target) return;
+
+    setActiveTab(target.status);
+    setHighlightedId(target.id);
+    setActiveModal({ type: 'tournament', tournament: target });
+
+    const scrollTimer = window.setTimeout(() => {
+      document.getElementById(`khel-card-${target.id}`)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }, 100);
+    const clearHighlightTimer = window.setTimeout(() => {
+      setHighlightedId((prev) => (prev === target.id ? null : prev));
+    }, 3200);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearHighlightTimer);
+    };
+  }, [externalTournamentRequest, effectiveTournaments]);
 
   // Live Fan Poll state backed by Firestore + localStorage per-browser vote lock
   const [remoteVotes, setRemoteVotes] = useState<Record<string, number>>({});
@@ -437,14 +467,18 @@ export function NarsinghKhelMahotsavSection({
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleTournaments.map((event) => {
               const isCompleted = event.status === 'completed';
+              const isHighlighted = highlightedId === event.id;
 
               return (
                 <article
                   key={event.id}
-                  className={`rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-150 ${
-                    isCompleted
-                      ? 'bg-white border border-stone-200 hover:border-[#1A237E]/35'
-                      : 'bg-gradient-to-br from-[#FFF8F0] via-white to-[#FFFDF4] border-2 border-[#E65100]/45 ring-1 ring-[#FFB300]/30 shadow-[0_8px_24px_-12px_rgba(230,81,0,0.32)] hover:border-[#E65100] hover:shadow-[0_12px_28px_-12px_rgba(230,81,0,0.42)]'
+                  id={`khel-card-${event.id}`}
+                  className={`rounded-xl overflow-hidden flex flex-col justify-between scroll-mt-24 transition-all duration-300 ${
+                    isHighlighted
+                      ? 'bg-[#FFFDF4] border-2 border-[#FFB300] ring-4 ring-[#FFB300]/45 shadow-xl'
+                      : isCompleted
+                        ? 'bg-white border border-stone-200 hover:border-[#1A237E]/35'
+                        : 'bg-gradient-to-br from-[#FFF8F0] via-white to-[#FFFDF4] border-2 border-[#E65100]/45 ring-1 ring-[#FFB300]/30 shadow-[0_8px_24px_-12px_rgba(230,81,0,0.32)] hover:border-[#E65100] hover:shadow-[0_12px_28px_-12px_rgba(230,81,0,0.42)]'
                   }`}
                 >
                   {!isCompleted && (

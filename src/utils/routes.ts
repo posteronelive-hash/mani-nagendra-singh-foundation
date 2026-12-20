@@ -80,6 +80,11 @@ export function resolveHashRoute(rawHash: string): ResolvedHashRoute {
     return { page: 'home', subAnchor: null };
   }
 
+  if (cleaned.startsWith('khel-mahotsav/')) {
+    const tournamentId = cleaned.slice('khel-mahotsav/'.length).trim();
+    return { page: 'khel-mahotsav', subAnchor: tournamentId || null };
+  }
+
   const mappedPage = SUB_ANCHOR_TO_PAGE[cleaned];
   if (!mappedPage) {
     return { page: 'home', subAnchor: null };
