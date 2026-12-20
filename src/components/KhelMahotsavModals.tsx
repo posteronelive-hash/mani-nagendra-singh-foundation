@@ -18,6 +18,7 @@ import {
 import { FOUNDATION_LOGO, ORGANIZATION_INFO } from '../data/foundationData';
 import {
   DANGAL_OFFICIAL_POST,
+  getEffectiveTournamentStatus,
   KHEL_GALLERY_PHOTOS,
   KHEL_VENUE_INFO,
   LIVE_BROADCAST_SLOTS,
@@ -259,21 +260,20 @@ export function KhelMahotsavModals({
           <>
             <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span
-                  className={
-                    modal.tournament.status === 'completed'
-                      ? 'text-[#2E7D32]'
-                      : 'text-[#E65100]'
-                  }
-                >
-                  {modal.tournament.status === 'completed'
-                    ? isHi
-                      ? 'संपन्न प्रतियोगिता'
-                      : 'Completed Tournament'
-                    : isHi
-                      ? 'आगामी महामुकाबला'
-                      : 'Upcoming Tournament'}
-                </span>
+                {(() => {
+                  const isDone = getEffectiveTournamentStatus(modal.tournament) === 'completed';
+                  return (
+                    <span className={isDone ? 'text-[#2E7D32]' : 'text-[#E65100]'}>
+                      {isDone
+                        ? isHi
+                          ? 'संपन्न प्रतियोगिता'
+                          : 'Completed Tournament'
+                        : isHi
+                          ? 'आगामी महामुकाबला'
+                          : 'Upcoming Tournament'}
+                    </span>
+                  );
+                })()}
                 <span aria-hidden="true" className="text-stone-300">
                   ·
                 </span>

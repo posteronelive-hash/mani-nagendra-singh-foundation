@@ -15,7 +15,7 @@ import {
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { FOUNDATION_LOGO } from '../data/foundationData';
 import { useCms } from '../context/CmsContext';
-import { KHEL_TOURNAMENTS } from '../data/khelMahotsavData';
+import { getTournamentsWithEffectiveStatus } from '../data/khelMahotsavData';
 import { db } from '../firebase';
 import { OfficeLocationMap } from './OfficeLocationMap';
 import { VisitorCounter } from './VisitorCounter';
@@ -123,7 +123,9 @@ export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps
   const isHi = lang === 'hi';
 
   const upcomingEventOptions: SelectOption[] = useMemo(() => {
-    const khelUpcoming = KHEL_TOURNAMENTS.filter((t) => t.status === 'upcoming').map((t) => ({
+    const khelUpcoming = getTournamentsWithEffectiveStatus()
+      .filter((t) => t.status === 'upcoming')
+      .map((t) => ({
       id: `khel-${t.id}`,
       labelHi: `${t.titleHi} (${t.dateHi})`,
       labelEn: `${t.titleEn} (${t.dateEn})`,

@@ -13,8 +13,8 @@ import {
   type HierarchyNode,
 } from '../src/data/foundationData.ts';
 import {
+  getTournamentsWithEffectiveStatus,
   KHEL_FAN_POLL_OPTIONS,
-  KHEL_TOURNAMENTS,
   KHEL_VENUE_INFO,
 } from '../src/data/khelMahotsavData.ts';
 
@@ -59,7 +59,8 @@ export function buildRamjiSystemInstruction(customKnowledge?: string): string {
       `- ${c.monthLabelEn} (${c.dateWindow}) at ${c.location}: ${c.titleEn} (${c.titleHi}) — ${c.summaryEn} Schedule: ${c.scheduleItems.join('; ')}`
   ).join('\n');
 
-  const khelText = KHEL_TOURNAMENTS.map(
+  const liveTournaments = getTournamentsWithEffectiveStatus(new Date());
+  const khelText = liveTournaments.map(
     (t) =>
       `${t.serialNo}. [${t.status.toUpperCase()}] ${t.titleEn} (${t.titleHi}) | Date: ${t.dateEn} (${t.dateHi}) | Level: ${t.levelEn} | Participation: ${t.participationEn} | Venue: ${t.venueEn}`
   ).join('\n');
@@ -157,11 +158,11 @@ D. Associate Sports Body — Sahyog Kreeda Mandal, Gotegaon (सहयोग क
      * Entry & Prizes: Free Entry; Aadhaar Card mandatory. Winners receive Trophy & Certificate plus equal cash prizes in Women & Men divisions (exact cash figures not printed on poster—do not invent them).
      * Contacts: Harbhajan Singh Khanuja (9425168523), Ambrish Sharma (8770673736), Vinod Verma (9926409229).
 - Interactive Features on Website:
-  * 3 Filter Tabs (Upcoming Tournaments [${KHEL_TOURNAMENTS.filter((t) => t.status === 'upcoming').length}], All Tournaments [${KHEL_TOURNAMENTS.length}], Completed & Results [${KHEL_TOURNAMENTS.filter((t) => t.status === 'completed').length}]).
+  * 3 Filter Tabs (Upcoming Tournaments [${liveTournaments.filter((t) => t.status === 'upcoming').length}], All Tournaments [${liveTournaments.length}], Completed & Results [${liveTournaments.filter((t) => t.status === 'completed').length}]).
   * Digital E-Certificate Portal (instant downloadable PNG participation certificate).
   * Live Fan Poll (options: ${KHEL_FAN_POLL_OPTIONS.map((o) => o.labelEn).join(', ')}).
   * Official Facebook Live Hub & HD Photo Gallery download.
-- All ${KHEL_TOURNAMENTS.length} Tournaments:
+- All ${liveTournaments.length} Tournaments:
 ${khelText}
 
 ======================================================================
@@ -175,7 +176,7 @@ ${pillarsText}
 - Official Facebook Page: ${ORGANIZATION_INFO.facebookUrl} (Page handle: MANINAGENDRASINGHFOUNDATION).
 - How Live Facebook Updates Work on Website: Directly below the Priority Highlights section (#highlights), the live Facebook Feed widget (#facebook-feed) embeds and syncs recent and ongoing posts directly from https://www.facebook.com/monupatel999/.
 - Featured Highlights & Recent Dispatches:
-  1. Narsingh Khel Mahotsav 2026-27 (Theme: "युवाओं की शक्ति – नशामुक्ति", Dec 2026 – Jan 2027 at Narsinghpur HQ): ${KHEL_TOURNAMENTS.length} tournaments; State Dangal (7 Dec) & State Hockey (9–13 Dec) completed; District Kho-Kho (20 Dec), State Open Table Tennis Season 02 (20 Dec), Division Badminton (25–27 Dec), State Senior Volleyball (26–28 Dec), All-India Cricket (6–16 Jan), Women's Football, Judo, Chess, and Carrom upcoming.
+  1. Narsingh Khel Mahotsav 2026-27 (Theme: "युवाओं की शक्ति – नशामुक्ति", Dec 2026 – Jan 2027 at Narsinghpur HQ): ${liveTournaments.length} tournaments (${liveTournaments.filter((t) => t.status === 'completed').length} completed, ${liveTournaments.filter((t) => t.status === 'upcoming').length} upcoming).
   2. National Pro Kabaddi Tournament (20–23 January, Sahyog Kreeda Mandal, Gotegaon): 4-day floodlit championship with Pro Kabaddi star players.
   3. Vidhayak Cup Hockey Tournament (Recent Narsinghpur success).
   4. Past & Ongoing Facebook/Field Chronological Updates (2023 to 2026 — Complete 55-Work Archive):

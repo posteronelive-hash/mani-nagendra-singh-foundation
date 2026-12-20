@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, CalendarDays, MapPin, Trophy, X } from 'lucide-react';
 import { FOUNDATION_LOGO } from '../data/foundationData';
-import { KHEL_TOURNAMENTS, KHEL_VENUE_INFO } from '../data/khelMahotsavData';
+import {
+  getTournamentsWithEffectiveStatus,
+  KHEL_TOURNAMENTS,
+  KHEL_VENUE_INFO,
+} from '../data/khelMahotsavData';
 import { navigateToHash } from '../utils/routes';
 
 interface KhelMahotsavWelcomePopupProps {
@@ -74,7 +78,9 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
   const [isTouchPaused, setIsTouchPaused] = useState(false);
 
   const isPaused = isHoverPaused || isTouchPaused;
-  const featuredUpcoming = KHEL_TOURNAMENTS.filter((t) => t.status === 'upcoming').slice(0, 3);
+  const featuredUpcoming = getTournamentsWithEffectiveStatus()
+    .filter((t) => t.status === 'upcoming')
+    .slice(0, 3);
 
   useEffect(() => {
     if (!isOpen) return;

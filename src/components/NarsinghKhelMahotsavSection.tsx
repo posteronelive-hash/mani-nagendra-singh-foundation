@@ -22,8 +22,8 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import {
+  getTournamentsWithEffectiveStatus,
   KHEL_FAN_POLL_OPTIONS,
-  KHEL_TOURNAMENTS,
   KHEL_VENUE_INFO,
   type KhelTournament,
   type TournamentAction,
@@ -47,8 +47,29 @@ export function NarsinghKhelMahotsavSection({
 }: NarsinghKhelMahotsavSectionProps) {
   const isHi = lang === 'hi';
 
-  // Default active tab: "आगामी महामुकाबले (Upcoming)" since today is Dec 16, 2026
-  const [activeTab, setActiveTab] = useState<FilterTab>('upcoming');
+  const [nowTick, setNowTick] = useState(() => Date.now());
+
+  useEffect(() => {
+    const syncClock = () => setNowTick(Date.now());
+    const timer = window.setInterval(syncClock, 60_000);
+    window.addEventListener('focus', syncClock);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', syncClock);
+    };
+  }, []);
+
+  const effectiveTournaments = useMemo(
+    () => getTournamentsWithEffectiveStatus(new Date(nowTick)),
+    [nowTick]
+  );
+
+  // Default to Upcoming when upcoming events remain, otherwise fall back to Completed
+  const [activeTab, setActiveTab] = useState<FilterTab>(() =>
+    getTournamentsWithEffectiveStatus().some((t) => t.status === 'upcoming')
+      ? 'upcoming'
+      : 'completed'
+  );
   const [activeModal, setActiveModal] = useState<ActiveKhelModal>(null);
   const [copiedScheduleLink, setCopiedScheduleLink] = useState(false);
 
@@ -110,19 +131,19 @@ export function NarsinghKhelMahotsavSection({
   }, [remoteVotes]);
 
   const counts = useMemo(() => {
-    const completed = KHEL_TOURNAMENTS.filter((t) => t.status === 'completed').length;
-    const upcoming = KHEL_TOURNAMENTS.filter((t) => t.status === 'upcoming').length;
+    const completed = effectiveTournaments.filter((t) => t.status === 'completed').length;
+    const upcoming = effectiveTournaments.filter((t) => t.status === 'upcoming').length;
     return {
-      all: KHEL_TOURNAMENTS.length,
+      all: effectiveTournaments.length,
       upcoming,
       completed,
     };
-  }, []);
+  }, [effectiveTournaments]);
 
   const visibleTournaments = useMemo(() => {
-    if (activeTab === 'all') return KHEL_TOURNAMENTS;
-    return KHEL_TOURNAMENTS.filter((t) => t.status === activeTab);
-  }, [activeTab]);
+    if (activeTab === 'all') return effectiveTournaments;
+    return effectiveTournaments.filter((t) => t.status === activeTab);
+  }, [activeTab, effectiveTournaments]);
 
   const totalPollVotes = useMemo(
     () => Object.values(pollVotes).reduce((sum, n) => sum + n, 0),
@@ -206,7 +227,7 @@ export function NarsinghKhelMahotsavSection({
     }
     setCertError('');
     const chosen =
-      KHEL_TOURNAMENTS.find((t) => t.id === certSportId) ?? KHEL_TOURNAMENTS[1];
+      effectiveTournaments.find((t) => t.id === certSportId) ?? effectiveTournaments[1];
     setActiveModal({
       type: 'certificate',
       participant: certInput.trim(),
@@ -224,18 +245,24 @@ export function NarsinghKhelMahotsavSection({
 
   const buildFullWhatsAppScheduleUrl = () => {
     const shareUrl = getScheduleShareUrl();
+    const upcomingList = effectiveTournaments.filter((t) => t.status === 'upcoming');
+    const eventLinesHi =
+      upcomingList.length > 0
+        ? upcomingList.map((t) => `• ${t.titleHi}: ${t.dateHi} (${t.venueHi})`)
+        : ['• सभी प्रतियोगिताएं सफलतापूर्वक संपन्न हो चुकी हैं।'];
+    const eventLinesEn =
+      upcomingList.length > 0
+        ? upcomingList.map((t) => `• ${t.titleEn}: ${t.dateEn} (${t.venueEn})`)
+        : ['• All scheduled tournaments have concluded.'];
+
     const lines = isHi
       ? [
           'नरसिंह खेल महोत्सव 2026-27 (विधायक कप)',
           'मुख्य थीम: युवाओं की शक्ति – नशामुक्ति',
           'आयोजक: मणिनागेंद्र सिंह फाउंडेशन (मुख्य कार्यालय: गोटेगांव)',
           '',
-          'प्रमुख आगामी प्रतियोगिताएं:',
-          '• जिला स्तरीय खो-खो (बालक/बालिका): 20 दिसंबर 2026, यूनिटी क्लब नरसिंहपुर (एंट्री: 18 दि. तक)',
-          '• राज्य स्तरीय टेबल टेनिस (सीजन 02): 20 दिसंबर 2026, सुबह 9:30 (पंजीयन: 18 दि. शाम 6 बजे तक)',
-          '• संभाग स्तरीय बैडमिंटन (निःशुल्क): 25–27 दिसंबर 2026, चर्च ग्राउंड हॉल नरसिंहपुर',
-          '• राज्य स्तरीय सीनियर वॉलीबॉल: 26–28 दिसंबर 2026 (13 महिला + 13 पुरुष टीमें)',
-          '• अखिल भारतीय लेदर बॉल क्रिकेट: 6–16 जनवरी 2027 (4 महिला + 12 पुरुष टीमें)',
+          upcomingList.length > 0 ? 'प्रमुख आगामी प्रतियोगिताएं:' : 'आयोजन अपडेट:',
+          ...eventLinesHi,
           '',
           `पूरा शेड्यूल, संपर्क नंबर व ई-सर्टिफिकेट देखें:\n${shareUrl}`,
         ]
@@ -244,12 +271,8 @@ export function NarsinghKhelMahotsavSection({
           'Theme: Youth Power – Addiction-Free Society (Nasha Mukti)',
           'Organizer: Mani Nagendra Singh Foundation (Head Office: Gotegaon)',
           '',
-          'Key Upcoming Tournaments:',
-          '• District Level Kho-Kho (Boys/Girls): 20 Dec 2026, Unity Club Narsinghpur (Entries till 18 Dec)',
-          '• State Open Table Tennis (Season 02): 20 Dec 2026, 9:30 AM (Reg. till 18 Dec, 6 PM)',
-          '• Division Level Badminton (Free Entry): 25–27 Dec 2026, Church Ground Hall, Narsinghpur',
-          '• State Level Senior Volleyball: 26–28 Dec 2026 (13 Women + 13 Men Teams)',
-          '• All India Leather Ball Cricket: 6–16 Jan 2027 (4 Women + 12 Men Teams)',
+          upcomingList.length > 0 ? 'Key Upcoming Tournaments:' : 'Tournament Status:',
+          ...eventLinesEn,
           '',
           `View full schedule, contacts & E-Certificates:\n${shareUrl}`,
         ];
@@ -582,22 +605,40 @@ export function NarsinghKhelMahotsavSection({
                         isCompleted ? 'border-stone-100' : 'border-[#E65100]/15'
                       }`}
                     >
-                      {event.actions.map((action) => (
-                        <button
-                          key={action.labelHi}
-                          type="button"
-                          onClick={() => handleTournamentAction(event, action)}
-                          className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                            action.variant === 'primary'
-                              ? isCompleted
-                                ? 'bg-[#2E7D32] hover:bg-[#1B5E20] text-white'
-                                : 'bg-[#E65100] hover:bg-[#BF360C] text-white shadow-xs'
-                              : 'bg-stone-100 hover:bg-stone-200 text-[#1A237E]'
-                          }`}
-                        >
-                          <span>{isHi ? action.labelHi : action.labelEn}</span>
-                        </button>
-                      ))}
+                      {(() => {
+                        const hasCertOrGallery = event.actions.some(
+                          (a) => a.modalType === 'certificate' || a.modalType === 'gallery'
+                        );
+                        const displayActions: TournamentAction[] =
+                          isCompleted && !hasCertOrGallery
+                            ? [
+                                ...event.actions,
+                                {
+                                  labelHi: 'ई-सर्टिफिकेट डाउनलोड',
+                                  labelEn: 'Download E-Certificate',
+                                  modalType: 'certificate',
+                                  variant: 'secondary',
+                                },
+                              ]
+                            : event.actions;
+
+                        return displayActions.map((action) => (
+                          <button
+                            key={action.labelHi}
+                            type="button"
+                            onClick={() => handleTournamentAction(event, action)}
+                            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                              action.variant === 'primary'
+                                ? isCompleted
+                                  ? 'bg-[#2E7D32] hover:bg-[#1B5E20] text-white'
+                                  : 'bg-[#E65100] hover:bg-[#BF360C] text-white shadow-xs'
+                                : 'bg-stone-100 hover:bg-stone-200 text-[#1A237E]'
+                            }`}
+                          >
+                            <span>{isHi ? action.labelHi : action.labelEn}</span>
+                          </button>
+                        ));
+                      })()}
                     </div>
                   </div>
                 </article>
@@ -669,7 +710,7 @@ export function NarsinghKhelMahotsavSection({
                         onChange={(e) => setCertSportId(e.target.value)}
                         className="w-full px-3 py-2 text-xs sm:text-sm bg-[#FAFAFA] border border-stone-300 rounded-md text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#1A237E]"
                       >
-                        {KHEL_TOURNAMENTS.map((t) => (
+                        {effectiveTournaments.map((t) => (
                           <option key={t.id} value={t.id}>
                             {isHi ? t.titleHi : t.titleEn}
                           </option>

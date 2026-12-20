@@ -36,6 +36,10 @@ export interface KhelTournament {
   participationEn: string;
   venueHi: string;
   venueEn: string;
+  /** ISO calendar date (YYYY-MM-DD, IST) when this tournament concludes */
+  endDate: string;
+  /** Hour in 24h IST (0-23) on endDate after which it auto-moves to completed (default 18 = 6 PM) */
+  endHourIst?: number;
   status: TournamentStatus;
   actions: TournamentAction[];
   modalHeadingHi: string;
@@ -160,6 +164,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '87 Wrestler Bouts (Mathura, Delhi, Jabalpur, Katni, Balaghat, Seoni, Sehore)',
     venueHi: 'शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर (म.प्र.)',
     venueEn: 'Shivaji Ground (Church Ground), Narsinghpur (M.P.)',
+    endDate: '2026-12-07',
     status: 'completed',
     actions: [
       { labelHi: 'संपूर्ण विवरण व पोस्ट', labelEn: 'Full Post & Details', modalType: 'winners', variant: 'primary' },
@@ -209,6 +214,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '8 Women & 12 Men Teams',
     venueHi: 'स्टेडियम ग्राउंड, जिला मुख्यालय नरसिंहपुर',
     venueEn: 'Stadium Ground, District HQ Narsinghpur',
+    endDate: '2026-12-13',
     status: 'completed',
     actions: [
       { labelHi: 'परिणाम एवं स्कोर', labelEn: 'Results & Scores', modalType: 'results', variant: 'primary' },
@@ -258,6 +264,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'Boys & Girls Divisions · Entry Deadline: 18 Dec 2026',
     venueHi: 'असेंबली हॉल, यूनिटी क्लब (U-CLUB), नरसिंहपुर (म.प्र.)',
     venueEn: 'Assembly Hall, Unity Club (U-CLUB), Narsinghpur (M.P.)',
+    endDate: '2026-12-20',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       {
@@ -313,6 +321,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'Men’s Team (3), Single, 45+, Women’s Singles · Reg. till 18 Dec, 6 PM',
     venueHi: 'नरसिंहपुर, मध्य प्रदेश (संपर्क: 7089514340 / 9098188140)',
     venueEn: 'Narsinghpur, M.P. (Contacts: 7089514340 / 9098188140)',
+    endDate: '2026-12-20',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       {
@@ -368,6 +378,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'U-15, U-17, U-19, Open & Veterans (40+–55+) · Free Entry',
     venueHi: 'खेल एवं युवा कल्याण क्रीडांगन हॉल (चर्च ग्राउंड), नरसिंहपुर',
     venueEn: 'Sports & Youth Welfare Kreedangan Hall (Church Ground), Narsinghpur',
+    endDate: '2026-12-27',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       {
@@ -425,6 +437,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '13 Women & 13 Men Teams',
     venueHi: 'वॉलीबॉल कोर्ट, स्टेडियम ग्राउंड नरसिंहपुर',
     venueEn: 'Volleyball Courts, Stadium Ground Narsinghpur',
+    endDate: '2026-12-28',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       { labelHi: 'मैच शेड्यूल / लाइव स्कोर', labelEn: 'Match Schedule / Live Score', modalType: 'schedule', variant: 'primary' },
@@ -473,6 +487,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '4 Women & 12 Men Teams',
     venueHi: 'मुख्य क्रिकेट ग्राउंड, जिला मुख्यालय नरसिंहपुर',
     venueEn: 'Main Cricket Ground, District HQ Narsinghpur',
+    endDate: '2027-01-16',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       { labelHi: 'लाइव स्कोरबोर्ड', labelEn: 'Live Scoreboard', modalType: 'scoreboard', variant: 'primary' },
@@ -521,6 +537,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '8 Women Teams',
     venueHi: 'फुटबॉल मैदान, जिला मुख्यालय नरसिंहपुर',
     venueEn: 'Football Ground, District HQ Narsinghpur',
+    endDate: '2027-01-31',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       { labelHi: 'फिक्सचर देखें', labelEn: 'View Fixtures', modalType: 'fixture', variant: 'primary' },
@@ -569,6 +587,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'Approx. 30 Boys & 50 Girls Players',
     venueHi: 'इनडोर मैट एरीना, नरसिंहपुर',
     venueEn: 'Indoor Mat Arena, Narsinghpur',
+    endDate: '2027-01-31',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       { labelHi: 'नियम व विवरण', labelEn: 'Rules & Details', modalType: 'rules', variant: 'primary' },
@@ -613,6 +633,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'Approx. 50 Boys & 50 Girls Players',
     venueHi: 'सभागार कक्ष, जिला मुख्यालय नरसिंहपुर',
     venueEn: 'Main Auditorium Hall, District HQ Narsinghpur',
+    endDate: '2027-01-31',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       { labelHi: 'राउंड लिस्ट', labelEn: 'Round List', modalType: 'rounds', variant: 'primary' },
@@ -659,6 +681,8 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'Approx. 30 Women & 30 Men Players',
     venueHi: 'इनडोर खेल कक्ष, जिला मुख्यालय नरसिंहपुर',
     venueEn: 'Indoor Games Hall, District HQ Narsinghpur',
+    endDate: '2027-01-31',
+    endHourIst: 18,
     status: 'upcoming',
     actions: [
       { labelHi: 'विवरण देखें', labelEn: 'View Details', modalType: 'details', variant: 'primary' },
@@ -952,3 +976,64 @@ export const LIVE_BROADCAST_SLOTS: LiveBroadcastSlot[] = [
     youtubeUrl: KHEL_VENUE_INFO.youtubeChannelUrl,
   },
 ];
+
+export function getCurrentIstDateTime(now: Date = new Date()): { dateStr: string; hour: number } {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      hour12: false,
+    }).formatToParts(now);
+
+    const map: Record<string, string> = {};
+    for (const part of parts) {
+      map[part.type] = part.value;
+    }
+    const dateStr = `${map.year}-${map.month}-${map.day}`;
+    const rawHour = Number(map.hour);
+    const hour = Number.isFinite(rawHour) ? rawHour % 24 : 0;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+      return { dateStr, hour };
+    }
+  } catch {
+    // Fallback below if Intl timeZone is unavailable
+  }
+
+  const istDate = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+  return {
+    dateStr: istDate.toISOString().slice(0, 10),
+    hour: istDate.getUTCHours(),
+  };
+}
+
+export function getEffectiveTournamentStatus(
+  tournament: KhelTournament,
+  now: Date = new Date()
+): TournamentStatus {
+  if (tournament.status === 'completed') {
+    return 'completed';
+  }
+  const { dateStr, hour } = getCurrentIstDateTime(now);
+  if (dateStr > tournament.endDate) {
+    return 'completed';
+  }
+  const cutoffHour = tournament.endHourIst ?? 18;
+  if (dateStr === tournament.endDate && hour >= cutoffHour) {
+    return 'completed';
+  }
+  return 'upcoming';
+}
+
+export function getTournamentsWithEffectiveStatus(now: Date = new Date()): KhelTournament[] {
+  return KHEL_TOURNAMENTS.map((tournament) => {
+    const effectiveStatus = getEffectiveTournamentStatus(tournament, now);
+    if (effectiveStatus === tournament.status) return tournament;
+    return {
+      ...tournament,
+      status: effectiveStatus,
+    };
+  });
+}
