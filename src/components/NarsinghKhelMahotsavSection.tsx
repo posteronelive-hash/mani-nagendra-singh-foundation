@@ -88,10 +88,10 @@ export function NarsinghKhelMahotsavSection({
 
     const scrollTimer = window.setTimeout(() => {
       document.getElementById(`khel-card-${target.id}`)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
+        behavior: 'instant' as ScrollBehavior,
+        block: 'start',
       });
-    }, 100);
+    }, 60);
     const clearHighlightTimer = window.setTimeout(() => {
       setHighlightedId((prev) => (prev === target.id ? null : prev));
     }, 3200);

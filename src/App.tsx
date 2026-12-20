@@ -105,7 +105,19 @@ function AppContent() {
 
   // Sync active page and sub-anchors with URL hash (#home, #about, #khel-mahotsav, #projects, #donate, #contact)
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
     let subScrollTimer: number | undefined;
+    const navEntry = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const isBrowserReload = navEntry?.type === 'reload';
+
+    const scrollToTopInstant = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    };
 
     const applyHashRoute = (isInitialLoad: boolean) => {
       const cleanedHash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
@@ -113,6 +125,18 @@ function AppContent() {
         setVisualBuilderOpen(true);
         return;
       }
+
+      // On browser refresh (F5/Reload), always start fresh on the Home page at top (after popup)
+      if (isInitialLoad && isBrowserReload) {
+        if (window.location.hash) {
+          window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+        }
+        setCurrentPage('home');
+        setKhelTournamentReq(null);
+        scrollToTopInstant();
+        return;
+      }
+
       const { page, subAnchor } = resolveHashRoute(window.location.hash);
       setCurrentPage(page);
 
@@ -121,10 +145,15 @@ function AppContent() {
       } else if (subAnchor && !subAnchor.startsWith('donate-')) {
         window.clearTimeout(subScrollTimer);
         subScrollTimer = window.setTimeout(() => {
-          document.getElementById(subAnchor)?.scrollIntoView({ behavior: 'smooth' });
-        }, 70);
-      } else if (!isInitialLoad && !subAnchor) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+          const el = document.getElementById(subAnchor);
+          if (el) {
+            el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+          } else {
+            scrollToTopInstant();
+          }
+        }, 50);
+      } else {
+        scrollToTopInstant();
       }
     };
 

@@ -25,7 +25,7 @@ export function DonationSection({ lang, onOpenReceiptModal }: DonationSectionPro
         scrollTimer = window.setTimeout(() => {
           const el = document.getElementById(`donate-${matched.id}`);
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
           }
         }, 60);
         window.clearTimeout(clearTimer);

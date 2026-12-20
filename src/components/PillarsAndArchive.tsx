@@ -56,8 +56,8 @@ export function PillarsAndArchive({
     const timer = window.setTimeout(() => {
       document
         .getElementById('initiatives-archive')
-        ?.scrollIntoView({ behavior: 'smooth' });
-    }, 80);
+        ?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+    }, 60);
     return () => window.clearTimeout(timer);
   }, [externalCategoryRequest]);
 
@@ -223,7 +223,10 @@ export function PillarsAndArchive({
                     onClick={() => {
                       setSelectedCategory(activePillar.id);
                       setSelectedYear('all');
-                      document.getElementById('initiatives-archive')?.scrollIntoView({ behavior: 'smooth' });
+                      document.getElementById('initiatives-archive')?.scrollIntoView({
+                      behavior: 'instant' as ScrollBehavior,
+                      block: 'start',
+                    });
                     }}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E65100] hover:text-[#BF360C] cursor-pointer whitespace-nowrap"
                   >
