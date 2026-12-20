@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   CalendarCheck2,
   CheckCircle2,
+  Clock,
   Globe,
   Info,
   Lock,
@@ -674,6 +675,63 @@ export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps
   );
 }
 
+function FooterLiveClock({ lang }: { lang: 'en' | 'hi' }) {
+  const isHi = lang === 'hi';
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const dateText = useMemo(
+    () =>
+      new Intl.DateTimeFormat(isHi ? 'hi-IN' : 'en-IN', {
+        timeZone: 'Asia/Kolkata',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(now),
+    [isHi, now]
+  );
+
+  const timeText = useMemo(
+    () =>
+      new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      }).format(now).toUpperCase(),
+    [now]
+  );
+
+  return (
+    <div className="mt-4 rounded-xl bg-white/[0.06] border border-white/15 px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div className="flex items-center gap-2 text-xs text-white/85">
+        <span className="inline-flex h-2 w-2 rounded-full bg-[#4ADE80] animate-pulse shrink-0" aria-hidden="true" />
+        <span className="font-bold uppercase tracking-wider text-[#FFB300]">
+          {isHi ? 'लाइव तिथि एवं समय' : 'Live Date & Time'}
+        </span>
+        <span className="text-white/40" aria-hidden="true">·</span>
+        <span className={`font-medium text-white ${isHi ? 'font-devanagari' : ''}`}>
+          {dateText}
+        </span>
+      </div>
+
+      <div className="inline-flex items-center gap-2 self-start sm:self-auto px-3 py-1 rounded-lg bg-[#0D1347]/70 border border-white/15">
+        <Clock className="w-3.5 h-3.5 text-[#FFB300] shrink-0" aria-hidden="true" />
+        <span className="font-mono text-xs sm:text-sm font-bold text-white tabular-nums tracking-wide">
+          {timeText}
+        </span>
+        <span className="text-[10px] font-bold text-[#FFE082] tracking-wider">IST</span>
+      </div>
+    </div>
+  );
+}
+
 export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
   const { orgInfo: ORGANIZATION_INFO } = useCms();
   const isHi = lang === 'hi';
@@ -875,6 +933,8 @@ export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
           </div>
 
           <VisitorCounter lang={lang} />
+
+          <FooterLiveClock lang={lang} />
 
           <div className="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
             <p>
