@@ -5,7 +5,6 @@ import {
   Clock,
   Globe,
   Info,
-  Lock,
   Mail,
   MapPin,
   MessageCircle,
@@ -32,7 +31,7 @@ interface ContactSectionProps {
 
 interface SiteFooterProps {
   lang: 'en' | 'hi';
-  onOpenAdminModal: () => void;
+  onOpenAdminModal?: () => void;
 }
 
 interface ContactAndFooterProps {
@@ -732,7 +731,7 @@ function FooterLiveClock({ lang }: { lang: 'en' | 'hi' }) {
   );
 }
 
-export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
+export function SiteFooter({ lang }: SiteFooterProps) {
   const { orgInfo: ORGANIZATION_INFO } = useCms();
   const isHi = lang === 'hi';
   const footerWhatsAppUrl = `https://wa.me/${ORGANIZATION_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -954,15 +953,6 @@ export function SiteFooter({ lang, onOpenAdminModal }: SiteFooterProps) {
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <span>{ORGANIZATION_INFO.domain}</span>
-              <span aria-hidden="true" className="text-white/40">·</span>
-              <button
-                type="button"
-                onClick={onOpenAdminModal}
-                className="inline-flex items-center gap-1.5 text-white/75 hover:text-[#FFB300] underline decoration-white/30 transition-colors cursor-pointer"
-              >
-                <Lock className="w-3 h-3" aria-hidden="true" />
-                <span>{isHi ? 'कार्यालय एडमिन पोर्टल' : 'Office Admin Portal'}</span>
-              </button>
             </div>
           </div>
         </div>
