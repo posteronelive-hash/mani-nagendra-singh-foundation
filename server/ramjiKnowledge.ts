@@ -174,10 +174,12 @@ ${pillarsText}
 - Official Facebook Page: ${ORGANIZATION_INFO.facebookUrl} (Page handle: MANINAGENDRASINGHFOUNDATION).
 - How Live Facebook Updates Work on Website: Directly below the Priority Highlights section (#highlights), the live Facebook Feed widget (#facebook-feed) embeds and syncs recent and ongoing posts directly from https://www.facebook.com/monupatel999/.
 - Featured Highlights & Recent Dispatches:
-  1. Narsingh Khel Mahotsav 2026-27 (Theme: "युवाओं की शक्ति – नशामुक्ति", Dec 2026 – Jan 2027 at Narsinghpur HQ): ${liveTournaments.length} tournaments (${liveTournaments.filter((t) => t.status === 'completed').length} completed, ${liveTournaments.filter((t) => t.status === 'upcoming').length} upcoming). District Kho-Kho (20 Dec) is completed — Girls Winner: Shivaji Club Barman, Runner-up: Unity Club; Boys Winner: Senior Unity Club Narsinghpur, Runner-up: Junior Unity Club Narsinghpur.
-  2. National Pro Kabaddi Tournament (20–23 January, Sahyog Kreeda Mandal, Gotegaon): 4-day floodlit championship with Pro Kabaddi star players.
-  3. Vidhayak Cup Hockey Tournament (Recent Narsinghpur success).
-  4. Past & Ongoing Facebook/Field Chronological Updates (2023 to 2026 — Complete 55-Work Archive):
+  1. Akhil Bhartiya Virat Kavi Sammelan (Atal Bihari Vajpayee Ji Birth Anniversary): 25 Dec 2026 (Friday) from 8:00 PM at Atal Path, Narsinghpur (M.P.), organized under Mani Nagendra Singh Foundation. Invited poets: Shri Mukesh Molwa Ji (Ojas), Shri Rahul Sharma Ji (Veer Ras), Shri Jayant Singh Bundela Ji (Geetkar), Priyanka Mishra Ji (Shringar), Shri Sumit Singh Ji (Veer Ras), Shri Vikas Bairagi Guru (Convener), Shri Guru Saxena Ji / Santh Narsinghpuri (Hasya Samrat).
+  2. Monu Bhaiya Birth Anniversary — Blood Donation Camp & Free Physiotherapy Consultation Camp: 28 Dec 2026 (Monday) from 10:00 AM at Govt. Community Health Center (Govt. Hospital), Gotegaon, Dist. Narsinghpur. Jointly organized by Mani Nagendra Singh Foundation, Monu Bhaiya Mitra Mandal, and Om Physiotherapy Clinic, Gotegaon.
+  3. Narsingh Khel Mahotsav 2026-27 (Theme: "युवाओं की शक्ति – नशामुक्ति", Dec 2026 – Jan 2027 at Narsinghpur HQ): ${liveTournaments.length} tournaments (${liveTournaments.filter((t) => t.status === 'completed').length} completed, ${liveTournaments.filter((t) => t.status === 'upcoming').length} upcoming). District Kho-Kho (20 Dec) is completed — Girls Winner: Shivaji Club Barman, Runner-up: Unity Club; Boys Winner: Senior Unity Club Narsinghpur, Runner-up: Junior Unity Club Narsinghpur.
+  4. National Pro Kabaddi Tournament (20–23 January, Sahyog Kreeda Mandal, Gotegaon): 4-day floodlit championship with Pro Kabaddi star players.
+  5. Vidhayak Cup Hockey Tournament (Recent Narsinghpur success).
+  6. Past & Ongoing Facebook/Field Chronological Updates (2023 to 2026 — Complete 55-Work Archive):
 ${archiveText}
 
 Ongoing Continuous Initiatives:
