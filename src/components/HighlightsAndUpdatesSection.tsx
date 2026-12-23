@@ -4,6 +4,7 @@ import {
   CalendarDays,
   ChevronRight,
   Clock,
+  Droplets,
   ExternalLink,
   HeartHandshake,
   MapPin,
@@ -16,6 +17,7 @@ import {
 import { FOUNDATION_IMAGES, ORGANIZATION_INFO } from '../data/foundationData';
 import { useCms } from '../context/CmsContext';
 import { FacebookFeedWidget } from './FacebookFeedWidget';
+import { BloodDonationModal } from './BloodDonationModal';
 
 interface HighlightsAndUpdatesSectionProps {
   lang: 'en' | 'hi';
@@ -37,6 +39,7 @@ export function HighlightsAndUpdatesSection({
 }: HighlightsAndUpdatesSectionProps) {
   const { activeNotices } = useCms();
   const [activeModal, setActiveModal] = useState<HighlightModalKey>(null);
+  const [bloodRegOpen, setBloodRegOpen] = useState(false);
   const [kabaddiImgFailed, setKabaddiImgFailed] = useState(false);
   const [hockeyImgFailed, setHockeyImgFailed] = useState(false);
 
@@ -426,17 +429,25 @@ export function HighlightsAndUpdatesSection({
               <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
+                  onClick={() => setBloodRegOpen(true)}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                >
+                  <Droplets className="w-4 h-4" aria-hidden="true" />
+                  <span>{lang === 'hi' ? 'रक्तदान हेतु रजिस्ट्रेशन करें' : 'Register to Donate Blood'}</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => setActiveModal('blood-physio')}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1A237E] bg-white hover:bg-stone-50 border border-stone-300 rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <CalendarDays className="w-4 h-4" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'पोस्टर व पूरा संदेश देखें' : 'View Poster & Tribute'}</span>
+                  <span>{lang === 'hi' ? 'पोस्टर व पूरा संदेश' : 'Poster & Tribute'}</span>
                 </button>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(bloodPhysioShareText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
                 >
                   <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{lang === 'hi' ? 'व्हाट्सएप शेयर' : 'Share'}</span>
@@ -1103,6 +1114,20 @@ export function HighlightsAndUpdatesSection({
                     >
                       {lang === 'hi' ? 'सभी खेल आयोजन देखें' : 'Explore All Sports Events'}
                     </button>
+                  ) : activeModal === 'blood-physio' ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveModal(null);
+                        setBloodRegOpen(true);
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-md cursor-pointer"
+                    >
+                      <Droplets className="w-4 h-4" aria-hidden="true" />
+                      <span>
+                        {lang === 'hi' ? 'रक्तदान हेतु रजिस्ट्रेशन करें' : 'Register to Donate Blood'}
+                      </span>
+                    </button>
                   ) : (
                     <button
                       type="button"
@@ -1112,29 +1137,17 @@ export function HighlightsAndUpdatesSection({
                             ? lang === 'hi'
                               ? 'अखिल भारतीय विराट कवि सम्मेलन (25 दिसंबर 2026, अटल पथ नरसिंहपुर)'
                               : 'Akhil Bhartiya Virat Kavi Sammelan (25 Dec 2026, Atal Path Narsinghpur)'
-                            : activeModal === 'blood-physio'
-                              ? lang === 'hi'
-                                ? 'मोनू भैया जन्मजयंती रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर (28 दिसंबर 2026, गोटेगांव)'
-                                : 'Monu Bhaiya Blood Donation & Free Physiotherapy Camp (28 Dec 2026, Gotegaon)'
-                              : lang === 'hi'
-                                ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट (20 से 23 जनवरी)'
-                                : 'National Pro Kabaddi Tournament (20th – 23rd January)';
+                            : lang === 'hi'
+                              ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट (20 से 23 जनवरी)'
+                              : 'National Pro Kabaddi Tournament (20th – 23rd January)';
                         setActiveModal(null);
                         onVolunteerForEvent(title);
                       }}
-                      className={`px-5 py-2.5 text-sm font-semibold text-white rounded-md cursor-pointer ${
-                        activeModal === 'blood-physio'
-                          ? 'bg-[#B91C1C] hover:bg-[#991B1B]'
-                          : 'bg-[#E65100] hover:bg-[#BF360C]'
-                      }`}
+                      className="px-5 py-2.5 text-sm font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] rounded-md cursor-pointer"
                     >
-                      {activeModal === 'blood-physio'
-                        ? lang === 'hi'
-                          ? 'रक्तदान / स्वयंसेवक पंजीयन'
-                          : 'Register / Volunteer'
-                        : lang === 'hi'
-                          ? 'आयोजन हेतु स्वयंसेवक / संपर्क करें'
-                          : 'Volunteer / Event Inquiry'}
+                      {lang === 'hi'
+                        ? 'आयोजन हेतु स्वयंसेवक / संपर्क करें'
+                        : 'Volunteer / Event Inquiry'}
                     </button>
                   )}
                 </div>
@@ -1143,6 +1156,12 @@ export function HighlightsAndUpdatesSection({
           </div>
         </div>
       )}
+
+      <BloodDonationModal
+        isOpen={bloodRegOpen}
+        lang={lang}
+        onClose={() => setBloodRegOpen(false)}
+      />
     </>
   );
 }
