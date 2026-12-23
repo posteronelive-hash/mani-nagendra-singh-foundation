@@ -21,6 +21,7 @@ interface HighlightsAndUpdatesSectionProps {
   lang: 'en' | 'hi';
   onVolunteerForEvent: (eventTitle: string) => void;
   onExploreSports: () => void;
+  externalEventRequest?: { id: 'kavi-sammelan' | 'blood-physio'; nonce: number } | null;
 }
 
 type HighlightModalKey = 'kavi-sammelan' | 'blood-physio' | 'kabaddi' | 'hockey' | null;
@@ -32,11 +33,17 @@ export function HighlightsAndUpdatesSection({
   lang,
   onVolunteerForEvent,
   onExploreSports,
+  externalEventRequest,
 }: HighlightsAndUpdatesSectionProps) {
   const { activeNotices } = useCms();
   const [activeModal, setActiveModal] = useState<HighlightModalKey>(null);
   const [kabaddiImgFailed, setKabaddiImgFailed] = useState(false);
   const [hockeyImgFailed, setHockeyImgFailed] = useState(false);
+
+  useEffect(() => {
+    if (!externalEventRequest?.id) return;
+    setActiveModal(externalEventRequest.id);
+  }, [externalEventRequest]);
 
   useEffect(() => {
     if (!activeModal) return;
@@ -218,9 +225,38 @@ export function HighlightsAndUpdatesSection({
             </div>
           )}
 
-          {/* NEW FEATURED DECEMBER 2026 EVENTS: KAVI SAMMELAN (25 DEC) & MONU BHAIYA BLOOD/PHYSIO CAMP (28 DEC) */}
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-            {/* EVENT 1: AKHIL BHARTIYA VIRAT KAVI SAMMELAN - 25 DEC 2026 */}
+          {/* MONU BHAIYA JANM JAYANTI SEWA SAPTAH (22–28 DECEMBER 2026) */}
+          <div
+            id="monu-bhaiya-sewa-saptah"
+            className="mt-8 scroll-mt-24 rounded-2xl border-2 border-[#FFB300]/60 bg-gradient-to-br from-[#FFFBEB] via-[#FFFDF9] to-[#FEF2F2]/70 p-4 sm:p-6 shadow-sm"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E65100]/20">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#B91C1C]">
+                  <HeartHandshake className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    {lang === 'hi'
+                      ? 'मोनू भैया की पावन स्मृति · 22 से 28 दिसंबर 2026'
+                      : 'In Sacred Memory of Monu Bhaiya · 22–28 December 2026'}
+                  </span>
+                </p>
+                <h3
+                  className={`mt-1 text-xl sm:text-2xl font-extrabold text-[#1A237E] tracking-tight ${
+                    lang === 'hi' ? 'font-devanagari' : ''
+                  }`}
+                >
+                  {lang === 'hi'
+                    ? 'मोनू भैया जन्मजयंती सेवा सप्ताह'
+                    : 'Monu Bhaiya Janm Jayanti Sewa Saptah'}
+                </h3>
+              </div>
+              <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#1A237E] text-[#FFE082] text-xs font-bold whitespace-nowrap">
+                {lang === 'hi' ? '2 प्रमुख आगामी कार्यक्रम' : '2 Featured Upcoming Programs'}
+              </span>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {/* EVENT 1: AKHIL BHARTIYA VIRAT KAVI SAMMELAN - 25 DEC 2026 */}
             <article className="bg-gradient-to-br from-[#FFFBEB] via-white to-[#FFF7ED] border-2 border-[#FFB300]/70 ring-1 ring-[#E65100]/20 shadow-[0_8px_24px_-12px_rgba(230,81,0,0.3)] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-150 hover:border-[#E65100]">
               <div>
                 <div className="h-1.5 w-full bg-gradient-to-r from-[#E65100] via-[#FFB300] to-[#1A237E]" />
@@ -407,6 +443,7 @@ export function HighlightsAndUpdatesSection({
                 </a>
               </div>
             </article>
+            </div>
           </div>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">

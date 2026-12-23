@@ -4,7 +4,9 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronRight,
+  HeartHandshake,
   MapPin,
+  Mic,
   Trophy,
   X,
 } from 'lucide-react';
@@ -150,6 +152,36 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
     navigateToHash(`#khel-mahotsav/${tournamentId}`);
   };
 
+  const handleGoToSewaSaptahEvent = (eventId: 'kavi-sammelan' | 'blood-physio') => {
+    setIsOpen(false);
+    navigateToHash(`#${eventId}`);
+  };
+
+  const sewaSaptahEvents: {
+    id: 'kavi-sammelan' | 'blood-physio';
+    titleHi: string;
+    titleEn: string;
+    dateHi: string;
+    dateEn: string;
+    isTribute?: boolean;
+  }[] = [
+    {
+      id: 'kavi-sammelan',
+      titleHi: 'अखिल भारतीय विराट कवि सम्मेलन (अटल पथ, नरसिंहपुर)',
+      titleEn: 'Akhil Bhartiya Virat Kavi Sammelan (Atal Path, Narsinghpur)',
+      dateHi: '25 दिसंबर 2026 · रात्रि 08:00 बजे से',
+      dateEn: '25 Dec 2026 · 8:00 PM onwards',
+    },
+    {
+      id: 'blood-physio',
+      titleHi: 'रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर (शासकीय अस्पताल, गोटेगांव)',
+      titleEn: 'Blood Donation & Free Physiotherapy Camp (Govt. Hospital, Gotegaon)',
+      dateHi: '28 दिसंबर 2026 · सुबह 10:00 बजे से',
+      dateEn: '28 Dec 2026 · 10:00 AM onwards',
+      isTribute: true,
+    },
+  ];
+
   return (
     <div
       role="dialog"
@@ -221,8 +253,73 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
           </p>
         </div>
 
-        {/* Recently Completed & Highlighted Upcoming Tournaments Preview */}
+        {/* Monu Bhaiya Janm Jayanti Sewa Saptah + Khel Mahotsav Preview */}
         <div className="px-5 sm:px-7 py-5 bg-[#FFFDF9] space-y-4">
+          {/* MONU BHAIYA JANM JAYANTI SEWA SAPTAH */}
+          <div className="rounded-xl bg-gradient-to-br from-[#FFFBEB] via-white to-[#FEF2F2] border border-[#FFB300]/70 p-3.5 sm:p-4">
+            <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-[#B91C1C]">
+              <span className="inline-flex items-center gap-1.5">
+                <HeartHandshake className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className={isHi ? 'font-devanagari' : ''}>
+                  {isHi
+                    ? 'मोनू भैया जन्मजयंती सेवा सप्ताह (22–28 दिसंबर 2026)'
+                    : 'Monu Bhaiya Janm Jayanti Sewa Saptah (22–28 Dec 2026)'}
+                </span>
+              </span>
+            </div>
+
+            <ul className="mt-2.5 space-y-2">
+              {sewaSaptahEvents.map((ev) => (
+                <li key={ev.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleGoToSewaSaptahEvent(ev.id)}
+                    className={`w-full text-left flex items-center justify-between gap-3 px-3 py-2 rounded-lg border transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 ${
+                      ev.isTribute
+                        ? 'bg-[#FEF2F2] hover:bg-[#FEE2E2] border-[#DC2626]/30 hover:border-[#B91C1C]/60 focus-visible:ring-[#B91C1C]'
+                        : 'bg-[#FFFBEB] hover:bg-[#FEF3C7] border-[#FFB300]/50 hover:border-[#E65100]/70 focus-visible:ring-[#E65100]'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p
+                        className={`text-xs sm:text-sm font-bold text-[#1A237E] leading-snug flex items-start gap-1.5 ${
+                          isHi ? 'font-devanagari' : ''
+                        }`}
+                      >
+                        {ev.isTribute ? (
+                          <HeartHandshake
+                            className="w-3.5 h-3.5 text-[#B91C1C] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Mic
+                            className="w-3.5 h-3.5 text-[#E65100] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span>{isHi ? ev.titleHi : ev.titleEn}</span>
+                      </p>
+                      <p
+                        className={`mt-0.5 pl-5 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold tabular-nums ${
+                          ev.isTribute ? 'text-[#991B1B]' : 'text-[#BF360C]'
+                        }`}
+                      >
+                        <CalendarDays className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>{isHi ? ev.dateHi : ev.dateEn}</span>
+                      </p>
+                    </div>
+                    <ChevronRight
+                      className={`w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${
+                        ev.isTribute ? 'text-[#B91C1C]' : 'text-[#E65100]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {recentCompleted.length > 0 && (
             <div>
               <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#2E7D32]">

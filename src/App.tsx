@@ -89,6 +89,10 @@ function AppContent() {
     id: string;
     nonce: number;
   } | null>(null);
+  const [highlightEventReq, setHighlightEventReq] = useState<{
+    id: 'kavi-sammelan' | 'blood-physio';
+    nonce: number;
+  } | null>(null);
 
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -142,6 +146,15 @@ function AppContent() {
 
       if (page === 'khel-mahotsav' && subAnchor) {
         setKhelTournamentReq({ id: subAnchor, nonce: Date.now() });
+      } else if (subAnchor === 'kavi-sammelan' || subAnchor === 'blood-physio') {
+        setHighlightEventReq({ id: subAnchor, nonce: Date.now() });
+        window.clearTimeout(subScrollTimer);
+        subScrollTimer = window.setTimeout(() => {
+          document.getElementById('monu-bhaiya-sewa-saptah')?.scrollIntoView({
+            behavior: 'instant' as ScrollBehavior,
+            block: 'start',
+          });
+        }, 50);
       } else if (subAnchor && !subAnchor.startsWith('donate-')) {
         window.clearTimeout(subScrollTimer);
         subScrollTimer = window.setTimeout(() => {
@@ -224,6 +237,7 @@ function AppContent() {
                 lang={lang}
                 onVolunteerForEvent={handleVolunteerForEvent}
                 onExploreSports={handleExploreSports}
+                externalEventRequest={highlightEventReq}
               />
               <section
                 id="hierarchy"
