@@ -11,6 +11,7 @@ import {
   MapPin,
   Phone,
   PlayCircle,
+  Share2,
   Users,
   X,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ import {
   LIVE_BROADCAST_SLOTS,
   type KhelTournament,
 } from '../data/khelMahotsavData';
+import { shareEventWithImage } from '../utils/shareWithImage';
 
 export type ActiveKhelModal =
   | { type: 'tournament'; tournament: KhelTournament }
@@ -55,6 +57,48 @@ export function KhelMahotsavModals({
   const [copiedDangalPost, setCopiedDangalPost] = useState(false);
   const [copiedKhokhoPost, setCopiedKhokhoPost] = useState(false);
   const [copiedTtPost, setCopiedTtPost] = useState(false);
+  const [shareBusyKey, setShareBusyKey] = useState<string | null>(null);
+  const [shareNotice, setShareNotice] = useState('');
+
+  const getTournamentLeadImage = (tournamentId: string): string | undefined => {
+    if (tournamentId === 'district-khokho') return '/assets/khokho/khokho-01-winners-trophy.jpg';
+    if (tournamentId === 'state-table-tennis') return '/assets/table-tennis/tt-01-hall-banner.jpg';
+    if (tournamentId === 'state-dangal')
+      return '/assets/aistudio/FB_IMG_1797449974810_b6b047e0.jpg';
+    if (tournamentId === 'state-hockey')
+      return '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg';
+    return undefined;
+  };
+
+  const triggerKhelShare = async (
+    key: string,
+    title: string,
+    text: string,
+    imageUrl?: string,
+    fileName?: string,
+    pageHash?: string
+  ) => {
+    setShareBusyKey(key);
+    try {
+      const result = await shareEventWithImage({
+        title,
+        text,
+        imageUrl,
+        fileName,
+        pageHash,
+      });
+      if (result === 'fallback') {
+        setShareNotice(
+          lang === 'hi'
+            ? 'इमेज डाउनलोड हो गई है — खुले हुए WhatsApp में अटैच करके भेज दें।'
+            : 'Image downloaded — attach it inside the opened WhatsApp chat.'
+        );
+        window.setTimeout(() => setShareNotice(''), 5500);
+      }
+    } finally {
+      setShareBusyKey(null);
+    }
+  };
 
   useEffect(() => {
     if (!modal) return;
@@ -218,18 +262,35 @@ export function KhelMahotsavModals({
               </div>
 
               <div className="pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(
-                    isHi
+                <button
+                  type="button"
+                  disabled={shareBusyKey === modal.tournament.id}
+                  onClick={() => {
+                    const text = isHi
                       ? `नरसिंह खेल महोत्सव 2026-27 (मणिनागेंद्र सिंह फाउंडेशन)\n${modal.tournament.titleHi}\nतिथि: ${modal.tournament.dateHi}\nस्तर: ${modal.tournament.levelHi}\nसहभागिता: ${modal.tournament.participationHi}\nआयोजन स्थल: ${modal.tournament.venueHi}`
-                      : `Narsingh Khel Mahotsav 2026-27 (Mani Nagendra Singh Foundation)\n${modal.tournament.titleEn}\nDate: ${modal.tournament.dateEn}\nLevel: ${modal.tournament.levelEn}\nParticipation: ${modal.tournament.participationEn}\nVenue: ${modal.tournament.venueEn}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
+                      : `Narsingh Khel Mahotsav 2026-27 (Mani Nagendra Singh Foundation)\n${modal.tournament.titleEn}\nDate: ${modal.tournament.dateEn}\nLevel: ${modal.tournament.levelEn}\nParticipation: ${modal.tournament.participationEn}\nVenue: ${modal.tournament.venueEn}`;
+                    void triggerKhelShare(
+                      modal.tournament.id,
+                      isHi ? modal.tournament.titleHi : modal.tournament.titleEn,
+                      text,
+                      getTournamentLeadImage(modal.tournament.id),
+                      `${modal.tournament.id}.jpg`,
+                      `khel-mahotsav/${modal.tournament.id}`
+                    );
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span>{isHi ? 'व्हाट्सएप पर शेयर करें' : 'Share on WhatsApp'}</span>
-                </a>
+                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>
+                    {shareBusyKey === modal.tournament.id
+                      ? isHi
+                        ? 'तैयार हो रहा...'
+                        : 'Preparing...'
+                      : isHi
+                        ? 'फ़ोटो सहित व्हाट्सएप शेयर'
+                        : 'Share w/ Image'}
+                  </span>
+                </button>
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   {onOpenGalleryForEvent && (
@@ -740,14 +801,32 @@ export function KhelMahotsavModals({
                             </>
                           )}
                         </button>
-                        <a
-                          href={`https://wa.me/?text=${encodeURIComponent(ttShareText)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors"
+                        <button
+                          type="button"
+                          disabled={shareBusyKey === 'tt-post'}
+                          onClick={() =>
+                            void triggerKhelShare(
+                              'tt-post',
+                              'विधायक कप टेबल टेनिस प्रतियोगिता (सीजन 02)',
+                              ttShareText,
+                              '/assets/table-tennis/tt-01-hall-banner.jpg',
+                              'table-tennis-2026.jpg',
+                              'khel-mahotsav/state-table-tennis'
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
                         >
-                          <span>{isHi ? 'व्हाट्सएप शेयर' : 'Share Post'}</span>
-                        </a>
+                          <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {shareBusyKey === 'tt-post'
+                              ? isHi
+                                ? 'तैयार हो रहा...'
+                                : 'Preparing...'
+                              : isHi
+                                ? 'फ़ोटो सहित शेयर'
+                                : 'Share w/ Image'}
+                          </span>
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -849,14 +928,32 @@ export function KhelMahotsavModals({
                             </>
                           )}
                         </button>
-                        <a
-                          href={`https://wa.me/?text=${encodeURIComponent(khokhoShareText)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors"
+                        <button
+                          type="button"
+                          disabled={shareBusyKey === 'khokho-post'}
+                          onClick={() =>
+                            void triggerKhelShare(
+                              'khokho-post',
+                              'विधायक कप खो-खो प्रतियोगिता 2026-27',
+                              khokhoShareText,
+                              '/assets/khokho/khokho-01-winners-trophy.jpg',
+                              'khokho-2026.jpg',
+                              'khel-mahotsav/district-khokho'
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
                         >
-                          <span>{isHi ? 'व्हाट्सएप शेयर' : 'Share Post'}</span>
-                        </a>
+                          <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {shareBusyKey === 'khokho-post'
+                              ? isHi
+                                ? 'तैयार हो रहा...'
+                                : 'Preparing...'
+                              : isHi
+                                ? 'फ़ोटो सहित शेयर'
+                                : 'Share w/ Image'}
+                          </span>
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -934,14 +1031,32 @@ export function KhelMahotsavModals({
                             </>
                           )}
                         </button>
-                        <a
-                          href={`https://wa.me/?text=${encodeURIComponent(dangalShareText)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors"
+                        <button
+                          type="button"
+                          disabled={shareBusyKey === 'dangal-post'}
+                          onClick={() =>
+                            void triggerKhelShare(
+                              'dangal-post',
+                              'विशाल ईनामी दंगल 2026',
+                              dangalShareText,
+                              '/assets/aistudio/FB_IMG_1797449974810_b6b047e0.jpg',
+                              'dangal-2026.jpg',
+                              'khel-mahotsav/state-dangal'
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
                         >
-                          <span>{isHi ? 'व्हाट्सएप शेयर' : 'Share Post'}</span>
-                        </a>
+                          <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {shareBusyKey === 'dangal-post'
+                              ? isHi
+                                ? 'तैयार हो रहा...'
+                                : 'Preparing...'
+                              : isHi
+                                ? 'फ़ोटो सहित शेयर'
+                                : 'Share w/ Image'}
+                          </span>
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -1165,6 +1280,15 @@ export function KhelMahotsavModals({
           </>
         )}
       </div>
+      {shareNotice && (
+        <div
+          role="status"
+          onClick={(e) => e.stopPropagation()}
+          className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[70] max-w-md w-[92vw] px-4 py-3 rounded-xl bg-[#1A237E] text-white text-xs sm:text-sm font-semibold shadow-xl text-center border border-[#FFB300]/50"
+        >
+          {shareNotice}
+        </div>
+      )}
     </div>
   );
 }

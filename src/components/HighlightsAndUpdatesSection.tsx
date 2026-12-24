@@ -19,6 +19,7 @@ import { FOUNDATION_IMAGES, ORGANIZATION_INFO } from '../data/foundationData';
 import { useCms } from '../context/CmsContext';
 import { FacebookFeedWidget } from './FacebookFeedWidget';
 import { BloodDonationModal } from './BloodDonationModal';
+import { shareEventWithImage } from '../utils/shareWithImage';
 
 interface HighlightsAndUpdatesSectionProps {
   lang: 'en' | 'hi';
@@ -52,6 +53,8 @@ export function HighlightsAndUpdatesSection({
   const { activeNotices } = useCms();
   const [activeModal, setActiveModal] = useState<HighlightModalKey>(null);
   const [bloodRegOpen, setBloodRegOpen] = useState(false);
+  const [shareBusyKey, setShareBusyKey] = useState<string | null>(null);
+  const [shareNotice, setShareNotice] = useState<string>('');
   const [kabaddiImgFailed, setKabaddiImgFailed] = useState(false);
   const [hockeyImgFailed, setHockeyImgFailed] = useState(false);
 
@@ -145,6 +148,49 @@ export function HighlightsAndUpdatesSection({
 
   const tennisCricketShareText =
     '🏏 विशाल टेनिस बॉल क्रिकेट टूर्नामेंट — आप सभी का हार्दिक स्वागत है! 🏏\n\nकीर्तिशेष मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर\n*16 टीमों का महा मुकाबला*\n\n🏆 विजेता: ₹2,00,000/- नगद पुरस्कार एवं ट्रॉफी\n🥈 उपविजेता: ₹1,00,000/- नगद पुरस्कार एवं ट्रॉफी\n\n🗓️ शुभारंभ: 28 दिसंबर 2026 (सोमवार), सुबह 11:00 बजे\n📍 स्थान: नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)\n👕 नोट: सभी खिलाड़ियों को किट में आना अनिवार्य है\n📞 संपर्क: 8770863566, 8103707790, 9131976900\n\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन, सहयोग क्रीड़ा मंडल गोटेगांव एवं मोनू भैया मित्र मंडल';
+
+  const triggerShare = async (
+    key: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket'
+  ) => {
+    setShareBusyKey(key);
+    try {
+      const payload =
+        key === 'kavi-sammelan'
+          ? {
+              title: 'अटल जी जन्म जयंती समारोह — 25 दिसंबर 2026',
+              text: kaviShareText,
+              imageUrl: ATAL_JAYANTI_POSTER,
+              fileName: 'atal-jayanti-25-dec-2026.jpg',
+              pageHash: 'kavi-sammelan',
+            }
+          : key === 'blood-physio'
+            ? {
+                title: 'मोनू भैया जन्मजयंती — रक्तदान एवं फिजियोथेरेपी शिविर',
+                text: bloodPhysioShareText,
+                imageUrl: BLOOD_PHYSIO_POSTER,
+                fileName: 'monu-bhaiya-blood-donation-28-dec-2026.jpg',
+                pageHash: 'blood-physio',
+              }
+            : {
+                title: 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट — 28 दिसंबर 2026',
+                text: tennisCricketShareText,
+                imageUrl: TENNIS_CRICKET_POSTER,
+                fileName: 'monu-bhaiya-cricket-28-dec-2026.jpg',
+                pageHash: 'tennis-cricket',
+              };
+      const result = await shareEventWithImage(payload);
+      if (result === 'fallback') {
+        setShareNotice(
+          lang === 'hi'
+            ? 'पोस्टर डाउनलोड हो गया है — खुले हुए WhatsApp में अटैच करके भेज दें।'
+            : 'Poster downloaded — attach it inside the opened WhatsApp chat.'
+        );
+        window.setTimeout(() => setShareNotice(''), 5500);
+      }
+    } finally {
+      setShareBusyKey(null);
+    }
+  };
 
   const kabaddiSchedule =
     lang === 'hi'
@@ -393,15 +439,23 @@ export function HighlightsAndUpdatesSection({
                   <CalendarDays className="w-4 h-4" aria-hidden="true" />
                   <span>{lang === 'hi' ? 'पोस्टर व कविगण देखें' : 'View Poster & Poets'}</span>
                 </button>
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(kaviShareText)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
+                <button
+                  type="button"
+                  disabled={shareBusyKey === 'kavi-sammelan'}
+                  onClick={() => void triggerShare('kavi-sammelan')}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'व्हाट्सएप शेयर' : 'Share'}</span>
-                </a>
+                  <span>
+                    {shareBusyKey === 'kavi-sammelan'
+                      ? lang === 'hi'
+                        ? 'तैयार हो रहा...'
+                        : 'Preparing...'
+                      : lang === 'hi'
+                        ? 'पोस्टर सहित शेयर'
+                        : 'Share w/ Image'}
+                  </span>
+                </button>
               </div>
             </article>
 
@@ -496,15 +550,23 @@ export function HighlightsAndUpdatesSection({
                   <CalendarDays className="w-4 h-4" aria-hidden="true" />
                   <span>{lang === 'hi' ? 'पोस्टर व पूरा संदेश' : 'Poster & Tribute'}</span>
                 </button>
-                <a
-                  href={`https://wa.me/?text=${encodeURIComponent(bloodPhysioShareText)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
+                <button
+                  type="button"
+                  disabled={shareBusyKey === 'blood-physio'}
+                  onClick={() => void triggerShare('blood-physio')}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'व्हाट्सएप शेयर' : 'Share'}</span>
-                </a>
+                  <span>
+                    {shareBusyKey === 'blood-physio'
+                      ? lang === 'hi'
+                        ? 'तैयार हो रहा...'
+                        : 'Preparing...'
+                      : lang === 'hi'
+                        ? 'पोस्टर सहित शेयर'
+                        : 'Share w/ Image'}
+                  </span>
+                </button>
               </div>
             </article>
 
@@ -618,15 +680,23 @@ export function HighlightsAndUpdatesSection({
                       <Trophy className="w-4 h-4" aria-hidden="true" />
                       <span>{lang === 'hi' ? 'पोस्टर व पूरा विवरण देखें' : 'View Poster & Details'}</span>
                     </button>
-                    <a
-                      href={`https://wa.me/?text=${encodeURIComponent(tennisCricketShareText)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
+                    <button
+                      type="button"
+                      disabled={shareBusyKey === 'tennis-cricket'}
+                      onClick={() => void triggerShare('tennis-cricket')}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{lang === 'hi' ? 'व्हाट्सएप शेयर' : 'Share'}</span>
-                    </a>
+                      <span>
+                        {shareBusyKey === 'tennis-cricket'
+                          ? lang === 'hi'
+                            ? 'तैयार हो रहा...'
+                            : 'Preparing...'
+                          : lang === 'hi'
+                            ? 'पोस्टर सहित शेयर'
+                            : 'Share w/ Image'}
+                      </span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1374,21 +1444,23 @@ export function HighlightsAndUpdatesSection({
                 {(activeModal === 'kavi-sammelan' ||
                   activeModal === 'blood-physio' ||
                   activeModal === 'tennis-cricket') ? (
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(
-                      activeModal === 'kavi-sammelan'
-                        ? kaviShareText
-                        : activeModal === 'blood-physio'
-                          ? bloodPhysioShareText
-                          : tennisCricketShareText
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
+                  <button
+                    type="button"
+                    disabled={shareBusyKey === activeModal}
+                    onClick={() => void triggerShare(activeModal)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <Share2 className="w-4 h-4" aria-hidden="true" />
-                    <span>{lang === 'hi' ? 'व्हाट्सएप पर शेयर करें' : 'Share on WhatsApp'}</span>
-                  </a>
+                    <span>
+                      {shareBusyKey === activeModal
+                        ? lang === 'hi'
+                          ? 'तैयार हो रहा...'
+                          : 'Preparing...'
+                        : lang === 'hi'
+                          ? 'पोस्टर सहित व्हाट्सएप शेयर'
+                          : 'Share Image on WhatsApp'}
+                    </span>
+                  </button>
                 ) : (
                   <span />
                 )}
@@ -1478,6 +1550,15 @@ export function HighlightsAndUpdatesSection({
         lang={lang}
         onClose={() => setBloodRegOpen(false)}
       />
+
+      {shareNotice && (
+        <div
+          role="status"
+          className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[70] max-w-md w-[92vw] px-4 py-3 rounded-xl bg-[#1A237E] text-white text-xs sm:text-sm font-semibold shadow-xl text-center border border-[#FFB300]/50"
+        >
+          {shareNotice}
+        </div>
+      )}
     </>
   );
 }
