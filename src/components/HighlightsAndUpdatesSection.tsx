@@ -39,6 +39,7 @@ type HighlightModalKey =
   | null;
 
 const KAVI_SAMMELAN_POSTER = '/assets/events/kavi-sammelan-2026.jpg';
+const ATAL_JAYANTI_POSTER = '/assets/events/atal-jayanti-schedule-2026.jpg';
 const BLOOD_PHYSIO_POSTER = '/assets/events/monu-bhaiya-blood-physio-2026.jpg';
 const TENNIS_CRICKET_POSTER = '/assets/events/monu-bhaiya-cricket-2026.jpg';
 
@@ -104,8 +105,23 @@ export function HighlightsAndUpdatesSection({
           'Date: 28 December 2026 (Monday) · Time: 10:00 AM onwards · Govt. Community Health Center, Gotegaon',
         ];
 
+  const atalDaySchedule =
+    lang === 'hi'
+      ? [
+          { time: 'दोपहर 3:00 बजे', title: 'युवा संवाद', venue: 'अटल पथ, नरसिंहपुर' },
+          { time: 'सायं 6:00 बजे', title: 'अटल पार्क लोकार्पण', venue: 'सदर मंदिर के पीछे, नरसिंहपुर' },
+          { time: 'सायं 6:30 बजे', title: 'अटल पथ लोकार्पण', venue: 'अटल पथ, नरसिंहपुर' },
+          { time: 'सायं 7:00 बजे', title: 'भव्य कवि सम्मेलन', venue: 'अटल पथ, नरसिंहपुर' },
+        ]
+      : [
+          { time: '3:00 PM', title: 'Yuva Samvad', venue: 'Atal Path, Narsinghpur' },
+          { time: '6:00 PM', title: 'Atal Park Inauguration', venue: 'Behind Sadar Mandir, Narsinghpur' },
+          { time: '6:30 PM', title: 'Atal Path Inauguration', venue: 'Atal Path, Narsinghpur' },
+          { time: '7:00 PM', title: 'Grand Kavi Sammelan', venue: 'Atal Path, Narsinghpur' },
+        ];
+
   const kaviShareText =
-    'सभी सादर आमंत्रित हैं!\n\nभारत रत्न, पूर्व प्रधानमंत्री श्रद्धेय अटल बिहारी वाजपेयी जी की जन्म-जयंती के पावन अवसर पर\n*अखिल भारतीय विराट कवि सम्मेलन*\n\nदिनांक: 25 दिसम्बर 2026 (शुक्रवार)\nसमय: रात्रि 08:00 बजे से\nस्थान: अटल पथ, नरसिंहपुर (म.प्र.)\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन\n\n#नरसिंहपुर #कविसम्मेलन #कविता #अटलजी';
+    'भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती पर विभिन्न लोकार्पण एवं कवि सम्मेलन में सादर आमंत्रण!\n\nदिनांक: 25 दिसंबर 2026 (शुक्रवार)\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन\n\nकार्यक्रम की रूपरेखा:\n• दोपहर 3:00 बजे – युवा संवाद, अटल पथ नरसिंहपुर\n• सायं 6:00 बजे – अटल पार्क लोकार्पण, सदर मंदिर के पीछे नरसिंहपुर\n• सायं 6:30 बजे – अटल पथ लोकार्पण, नरसिंहपुर\n• सायं 7:00 बजे – भव्य कवि सम्मेलन, अटल पथ नरसिंहपुर\n\nआप सभी से कार्यक्रम में सहभागिता कर आयोजन की गरिमा बढ़ाने की अपील है।\n#नरसिंहपुर #कविसम्मेलन #कविता #अटलजी';
 
   const bloodPhysioShareText =
     '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏\n\nमोनू भैया हमेशा कहते थे - "जीवन का असली मतलब दूसरों के काम आना है।"\nउनकी पुण्य स्मृति में *रक्तदान शिविर एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर* का आयोजन (ओम फिजियोथेरेपी क्लिनिक एवं मोनू भैया मित्र मंडल के सहयोग से):\n\n📍 स्थान: शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव\n🗓️ दिनांक: 28 दिसंबर 2026 (सोमवार)\n⏰ समय: सुबह 10:00 बजे से\n📌 जिला: नरसिंहपुर\n\nरक्तदान महादान — रक्तदान करें, जीवन बचाएं।\nMiss U भैया... आप हमेशा हमारे दिलों में रहोगे ❤️🕊️';
@@ -300,11 +316,11 @@ export function HighlightsAndUpdatesSection({
                   className="block w-full aspect-[16/10] bg-[#FEF3C7] relative overflow-hidden border-b border-[#FFB300]/30 cursor-pointer"
                 >
                   <img
-                    src={KAVI_SAMMELAN_POSTER}
+                    src={ATAL_JAYANTI_POSTER}
                     alt={
                       lang === 'hi'
-                        ? 'अखिल भारतीय विराट कवि सम्मेलन — 25 दिसंबर 2026, अटल पथ नरसिंहपुर'
-                        : 'Akhil Bhartiya Virat Kavi Sammelan — 25 December 2026, Atal Path Narsinghpur'
+                        ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह — विभिन्न लोकार्पण एवं भव्य कवि सम्मेलन, 25 दिसंबर 2026, नरसिंहपुर'
+                        : 'Atal Bihari Vajpayee Ji Birth Anniversary — Inaugurations & Grand Kavi Sammelan, 25 December 2026, Narsinghpur'
                     }
                     className="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-200"
                   />
@@ -319,7 +335,7 @@ export function HighlightsAndUpdatesSection({
                     <span aria-hidden="true" className="text-stone-400">·</span>
                     <span className="inline-flex items-center gap-1 text-stone-600 font-semibold">
                       <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
-                      {lang === 'hi' ? 'रात्रि 08:00 बजे से' : '8:00 PM onwards'}
+                      {lang === 'hi' ? 'दोपहर 3:00 से सायं 7:00 बजे तक' : '3:00 PM – 7:00 PM onwards'}
                     </span>
                   </div>
 
@@ -329,8 +345,8 @@ export function HighlightsAndUpdatesSection({
                     }`}
                   >
                     {lang === 'hi'
-                      ? 'अखिल भारतीय विराट कवि सम्मेलन'
-                      : 'Akhil Bhartiya Virat Kavi Sammelan'}
+                      ? 'अटल जी जन्म जयंती: विभिन्न लोकार्पण एवं भव्य कवि सम्मेलन'
+                      : 'Atal Jayanti: Inaugurations & Grand Kavi Sammelan'}
                   </h3>
 
                   <p
@@ -341,22 +357,28 @@ export function HighlightsAndUpdatesSection({
                     <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>
                       {lang === 'hi'
-                        ? 'अटल पथ, नरसिंहपुर (म.प्र.) · श्रद्धेय अटल बिहारी वाजपेयी जी की जन्म-जयंती'
-                        : 'Atal Path, Narsinghpur (M.P.) · Atal Bihari Vajpayee Ji Birth Anniversary'}
+                        ? 'अटल पथ एवं सदर मंदिर के पीछे (अटल पार्क), नरसिंहपुर (म.प्र.)'
+                        : 'Atal Path & Atal Park (Behind Sadar Mandir), Narsinghpur (M.P.)'}
                     </span>
                   </p>
 
-                  <p
-                    className={`mt-2.5 text-sm text-stone-700 leading-relaxed ${
+                  <ul
+                    className={`mt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs ${
                       lang === 'hi' ? 'font-devanagari' : ''
                     }`}
                   >
-                    {lang === 'hi'
-                      ? 'सभी सादर आमंत्रित हैं। 25 दिसम्बर 2026 को अटल पथ, नरसिंहपुर में रात्रि 08 बजे से होने वाले इस विराट कवि सम्मेलन में पधारकर काव्य संध्या का आनंद लें।'
-                      : 'All are cordially invited to attend this grand Akhil Bhartiya Virat Kavi Sammelan on 25 December 2026 from 8:00 PM at Atal Path, Narsinghpur.'}
-                  </p>
+                    {atalDaySchedule.map((slot) => (
+                      <li
+                        key={slot.time}
+                        className="rounded-lg bg-white/90 border border-[#FFB300]/45 px-2.5 py-1.5"
+                      >
+                        <p className="font-extrabold text-[#B91C1C] tabular-nums">{slot.time}</p>
+                        <p className="font-bold text-[#1A237E] leading-snug">{slot.title}</p>
+                      </li>
+                    ))}
+                  </ul>
 
-                  <p className="mt-2 text-xs font-semibold text-[#1A237E]">
+                  <p className="mt-2.5 text-xs font-semibold text-[#1A237E]">
                     #नरसिंहपुर #कविसम्मेलन #कविता #अटलजी
                   </p>
                 </div>
@@ -1046,8 +1068,8 @@ export function HighlightsAndUpdatesSection({
               >
                 {activeModal === 'kavi-sammelan'
                   ? lang === 'hi'
-                    ? 'सादर आमंत्रण · 25 दिसंबर 2026, रात्रि 08:00 बजे'
-                    : 'UPCOMING EVENT · 25 Dec 2026, 8:00 PM'
+                    ? 'अटल जी जन्म जयंती · 25 दिसंबर 2026 (दोपहर 3:00 से सायं 7:00 बजे)'
+                    : 'ATAL JAYANTI · 25 Dec 2026 (3:00 PM – 7:00 PM onwards)'
                   : activeModal === 'blood-physio'
                     ? lang === 'hi'
                       ? 'मोनू भैया की जन्मजयंती · 28 दिसंबर 2026, सुबह 10:00 बजे'
@@ -1087,7 +1109,7 @@ export function HighlightsAndUpdatesSection({
                 <img
                   src={
                     activeModal === 'kavi-sammelan'
-                      ? KAVI_SAMMELAN_POSTER
+                      ? ATAL_JAYANTI_POSTER
                       : activeModal === 'blood-physio'
                         ? BLOOD_PHYSIO_POSTER
                         : activeModal === 'tennis-cricket'
@@ -1099,8 +1121,8 @@ export function HighlightsAndUpdatesSection({
                   alt={
                     activeModal === 'kavi-sammelan'
                       ? lang === 'hi'
-                        ? 'अखिल भारतीय विराट कवि सम्मेलन पोस्टर'
-                        : 'Akhil Bhartiya Virat Kavi Sammelan Poster'
+                        ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह पोस्टर'
+                        : 'Atal Bihari Vajpayee Ji Birth Anniversary Schedule Poster'
                       : activeModal === 'blood-physio'
                         ? lang === 'hi'
                           ? 'मोनू भैया जन्मजयंती रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
@@ -1128,6 +1150,20 @@ export function HighlightsAndUpdatesSection({
                 />
               </div>
 
+              {activeModal === 'kavi-sammelan' && (
+                <div className="rounded-lg overflow-hidden border border-stone-200 mb-5 bg-stone-950/5">
+                  <img
+                    src={KAVI_SAMMELAN_POSTER}
+                    alt={
+                      lang === 'hi'
+                        ? 'अखिल भारतीय विराट कवि सम्मेलन — आमंत्रित कविगण पोस्टर'
+                        : 'Akhil Bhartiya Virat Kavi Sammelan — Invited Poets Poster'
+                    }
+                    className="w-full max-h-[55vh] object-contain mx-auto"
+                  />
+                </div>
+              )}
+
               <h3
                 id="highlight-modal-title"
                 className={`text-xl font-bold text-[#1A237E] ${
@@ -1136,8 +1172,8 @@ export function HighlightsAndUpdatesSection({
               >
                 {activeModal === 'kavi-sammelan'
                   ? lang === 'hi'
-                    ? 'अखिल भारतीय विराट कवि सम्मेलन (श्रद्धेय अटल बिहारी वाजपेयी जी जन्म-जयंती)'
-                    : 'Akhil Bhartiya Virat Kavi Sammelan (Atal Bihari Vajpayee Ji Birth Anniversary)'
+                    ? 'भारत रत्न अटल बिहारी वाजपेयी जी की जन्म जयंती: विभिन्न लोकार्पण एवं कवि सम्मेलन'
+                    : 'Atal Bihari Vajpayee Ji Birth Anniversary: Inaugurations & Grand Kavi Sammelan'
                   : activeModal === 'blood-physio'
                     ? lang === 'hi'
                       ? '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏'
@@ -1188,8 +1224,8 @@ export function HighlightsAndUpdatesSection({
                     <span>
                       {activeModal === 'kavi-sammelan'
                         ? lang === 'hi'
-                          ? '25 दिसम्बर 2026 (शुक्रवार) · रात्रि 08:00 बजे से'
-                          : '25 December 2026 (Friday) · 8:00 PM onwards'
+                          ? '25 दिसम्बर 2026 (शुक्रवार) · दोपहर 3:00 से सायं 7:00 बजे तक'
+                          : '25 December 2026 (Friday) · 3:00 PM – 7:00 PM onwards'
                         : activeModal === 'blood-physio'
                           ? lang === 'hi'
                             ? '28 दिसम्बर 2026 (सोमवार) · सुबह 10:00 बजे से'
@@ -1250,8 +1286,8 @@ export function HighlightsAndUpdatesSection({
                 <p className="mt-4 text-sm text-stone-700 leading-relaxed">
                   {activeModal === 'kavi-sammelan'
                     ? lang === 'hi'
-                      ? 'मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में भारत रत्न, पूर्व प्रधानमंत्री श्रद्धेय अटल बिहारी वाजपेयी जी की जन्म-जयंती के पावन अवसर पर सभी सादर आमंत्रित हैं। 25 दिसम्बर 2026 को अटल पथ, नरसिंहपुर में रात्रि 08 बजे से इस विराट कवि सम्मेलन में पधारें। #नरसिंहपुर #कविसम्मेलन #कविता #अटलजी'
-                      : 'Organized under the aegis of Mani Nagendra Singh Foundation marking the birth anniversary of Bharat Ratna, former Prime Minister Shri Atal Bihari Vajpayee Ji. All are cordially invited on 25 December 2026 from 8:00 PM at Atal Path, Narsinghpur.'
+                      ? 'दिनांक 25 दिसंबर 2026 को भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती के अवसर पर नरसिंहपुर में विभिन्न विकास कार्यों के लोकार्पण एवं मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में भव्य कवि सम्मेलन का आयोजन किया जा रहा है। आप सभी से कार्यक्रम में सहभागिता कर आयोजन की गरिमा बढ़ाने की अपील है।'
+                      : 'On 25 December 2026, marking the birth anniversary of Bharat Ratna, former Prime Minister Late Shri Atal Bihari Vajpayee Ji, various development inaugurals and a Grand Kavi Sammelan under Mani Nagendra Singh Foundation are being held in Narsinghpur. All are cordially invited.'
                     : activeModal === 'tennis-cricket'
                       ? lang === 'hi'
                         ? 'कीर्तिशेष मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव में 16 टीमों का विशाल टेनिस बॉल क्रिकेट टूर्नामेंट आयोजित किया जा रहा है। आप सभी का हार्दिक स्वागत है!'
@@ -1266,12 +1302,37 @@ export function HighlightsAndUpdatesSection({
                 </p>
               )}
 
+              {activeModal === 'kavi-sammelan' && (
+                <div className="mt-5 pt-5 border-t border-stone-200">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                    {lang === 'hi' ? 'कार्यक्रम की रूपरेखा (25 दिसंबर 2026)' : 'Program Schedule (25 December 2026)'}
+                  </h4>
+                  <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                    {atalDaySchedule.map((slot) => (
+                      <li
+                        key={slot.time}
+                        className="rounded-lg bg-[#FFFBEB] border border-[#FFB300]/50 px-3.5 py-2.5"
+                      >
+                        <p className="text-xs font-extrabold text-[#B91C1C] tabular-nums">
+                          {slot.time}
+                        </p>
+                        <p className="font-bold text-[#1A237E] leading-snug">{slot.title}</p>
+                        <p className="text-xs text-stone-600 flex items-center gap-1 mt-0.5">
+                          <MapPin className="w-3 h-3 text-[#E65100] shrink-0" aria-hidden="true" />
+                          <span>{slot.venue}</span>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="mt-5 pt-5 border-t border-stone-200">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
                   {activeModal === 'kavi-sammelan'
                     ? lang === 'hi'
-                      ? 'आमंत्रित कविगण'
-                      : 'Invited Poets'
+                      ? 'आमंत्रित कविगण (सायं 7:00 बजे से)'
+                      : 'Invited Poets (7:00 PM onwards)'
                     : activeModal === 'blood-physio'
                       ? lang === 'hi'
                         ? 'शिविर विवरण एवं सहयोग'

@@ -1614,7 +1614,7 @@ export const ANNUAL_CALENDAR: CalendarMilestone[] = [
     scheduleItems: [
       '22 Dec: Unity Cup Men’s & Women’s Cricket Tournament',
       '23–24 Dec: Free Multi-Specialty Medical & Eye Screening Camps',
-      '25 Dec: Akhil Bhartiya Virat Kavi Sammelan (Atal Bihari Vajpayee Ji Birth Anniversary) — 8:00 PM at Atal Path, Narsinghpur',
+      '25 Dec: Atal Bihari Vajpayee Ji Birth Anniversary — 3:00 PM Yuva Samvad (Atal Path), 6:00 PM Atal Park Inauguration (behind Sadar Mandir), 6:30 PM Atal Path Inauguration, 7:00 PM Grand Kavi Sammelan (Atal Path, Narsinghpur)',
       '26 Dec: Gau Sanrakshak Seminar & De-addiction Awareness Rally',
       '27 Dec: Inter-School Painting Competition & Community Service',
       '28 Dec: Monu Bhaiya Birth Anniversary — Blood Donation Camp & Free Physiotherapy Consultation Camp (10:00 AM, Govt. Hospital Gotegaon) & Grand 16-Team Tennis Ball Cricket Tournament (11:00 AM, Netaji Subhash Chandra Bose Mini Stadium, Gotegaon; Winner ₹2,00,000, Runner-Up ₹1,00,000)',
@@ -1622,7 +1622,7 @@ export const ANNUAL_CALENDAR: CalendarMilestone[] = [
     scheduleItemsHi: [
       '22 दिसंबर: यूनिटी कप पुरुष एवं महिला क्रिकेट प्रतियोगिता',
       '23–24 दिसंबर: निःशुल्क बहु-विशेषज्ञ चिकित्सा एवं नेत्र परीक्षण शिविर',
-      '25 दिसंबर: अखिल भारतीय विराट कवि सम्मेलन (अटल जी जन्म-जयंती) — रात्रि 08:00 बजे, अटल पथ, नरसिंहपुर',
+      '25 दिसंबर: अटल जी जन्म जयंती — दोपहर 3:00 युवा संवाद (अटल पथ), सायं 6:00 अटल पार्क लोकार्पण (सदर मंदिर के पीछे), सायं 6:30 अटल पथ लोकार्पण, सायं 7:00 भव्य कवि सम्मेलन (अटल पथ, नरसिंहपुर)',
       '26 दिसंबर: गौ-संरक्षक संगोष्ठी एवं नशामुक्ति जागरूकता रैली',
       '27 दिसंबर: अंतर-विद्यालयीन चित्रकला प्रतियोगिता एवं जनसेवा कार्यक्रम',
       '28 दिसंबर: मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर (सुबह 10:00 बजे, शासकीय अस्पताल गोटेगांव) एवं विशाल 16-टीम टेनिस बॉल क्रिकेट टूर्नामेंट (सुबह 11:00 बजे, नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव; विजेता ₹2,00,000, उपविजेता ₹1,00,000)',
