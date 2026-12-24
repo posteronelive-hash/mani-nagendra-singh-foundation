@@ -1617,7 +1617,7 @@ export const ANNUAL_CALENDAR: CalendarMilestone[] = [
       '25 Dec: Akhil Bhartiya Virat Kavi Sammelan (Atal Bihari Vajpayee Ji Birth Anniversary) — 8:00 PM at Atal Path, Narsinghpur',
       '26 Dec: Gau Sanrakshak Seminar & De-addiction Awareness Rally',
       '27 Dec: Inter-School Painting Competition & Community Service',
-      '28 Dec: Monu Bhaiya Birth Anniversary — Blood Donation Camp & Free Physiotherapy Consultation Camp (Om Physiotherapy Clinic & Monu Bhaiya Mitra Mandal), 10:00 AM at Govt. Community Health Center, Gotegaon',
+      '28 Dec: Monu Bhaiya Birth Anniversary — Blood Donation Camp & Free Physiotherapy Consultation Camp (10:00 AM, Govt. Hospital Gotegaon) & Grand 16-Team Tennis Ball Cricket Tournament (11:00 AM, Netaji Subhash Chandra Bose Mini Stadium, Gotegaon; Winner ₹2,00,000, Runner-Up ₹1,00,000)',
     ],
     scheduleItemsHi: [
       '22 दिसंबर: यूनिटी कप पुरुष एवं महिला क्रिकेट प्रतियोगिता',
@@ -1625,7 +1625,7 @@ export const ANNUAL_CALENDAR: CalendarMilestone[] = [
       '25 दिसंबर: अखिल भारतीय विराट कवि सम्मेलन (अटल जी जन्म-जयंती) — रात्रि 08:00 बजे, अटल पथ, नरसिंहपुर',
       '26 दिसंबर: गौ-संरक्षक संगोष्ठी एवं नशामुक्ति जागरूकता रैली',
       '27 दिसंबर: अंतर-विद्यालयीन चित्रकला प्रतियोगिता एवं जनसेवा कार्यक्रम',
-      '28 दिसंबर: मोनू भैया जन्मजयंती — रक्तदान शिविर एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर (ओम फिजियोथेरेपी क्लिनिक व मोनू भैया मित्र मंडल), सुबह 10:00 बजे, शासकीय सामुदायिक स्वास्थ्य केंद्र, गोटेगांव',
+      '28 दिसंबर: मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर (सुबह 10:00 बजे, शासकीय अस्पताल गोटेगांव) एवं विशाल 16-टीम टेनिस बॉल क्रिकेट टूर्नामेंट (सुबह 11:00 बजे, नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव; विजेता ₹2,00,000, उपविजेता ₹1,00,000)',
     ],
   },
 ];

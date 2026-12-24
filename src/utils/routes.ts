@@ -44,6 +44,7 @@ const SUB_ANCHOR_TO_PAGE: Record<string, PageId> = {
   'monu-bhaiya-sewa-saptah': 'home',
   'kavi-sammelan': 'home',
   'blood-physio': 'home',
+  'tennis-cricket': 'home',
   hierarchy: 'home',
   // About Us
   about: 'about',

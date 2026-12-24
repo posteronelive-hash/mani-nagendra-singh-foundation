@@ -9,6 +9,7 @@ import {
   HeartHandshake,
   MapPin,
   Mic,
+  Phone,
   Share2,
   Trophy,
   Users,
@@ -23,13 +24,23 @@ interface HighlightsAndUpdatesSectionProps {
   lang: 'en' | 'hi';
   onVolunteerForEvent: (eventTitle: string) => void;
   onExploreSports: () => void;
-  externalEventRequest?: { id: 'kavi-sammelan' | 'blood-physio'; nonce: number } | null;
+  externalEventRequest?: {
+    id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
+    nonce: number;
+  } | null;
 }
 
-type HighlightModalKey = 'kavi-sammelan' | 'blood-physio' | 'kabaddi' | 'hockey' | null;
+type HighlightModalKey =
+  | 'kavi-sammelan'
+  | 'blood-physio'
+  | 'tennis-cricket'
+  | 'kabaddi'
+  | 'hockey'
+  | null;
 
 const KAVI_SAMMELAN_POSTER = '/assets/events/kavi-sammelan-2026.jpg';
 const BLOOD_PHYSIO_POSTER = '/assets/events/monu-bhaiya-blood-physio-2026.jpg';
+const TENNIS_CRICKET_POSTER = '/assets/events/monu-bhaiya-cricket-2026.jpg';
 
 export function HighlightsAndUpdatesSection({
   lang,
@@ -98,6 +109,26 @@ export function HighlightsAndUpdatesSection({
 
   const bloodPhysioShareText =
     '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏\n\nमोनू भैया हमेशा कहते थे - "जीवन का असली मतलब दूसरों के काम आना है।"\nउनकी पुण्य स्मृति में *रक्तदान शिविर एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर* का आयोजन (ओम फिजियोथेरेपी क्लिनिक एवं मोनू भैया मित्र मंडल के सहयोग से):\n\n📍 स्थान: शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव\n🗓️ दिनांक: 28 दिसंबर 2026 (सोमवार)\n⏰ समय: सुबह 10:00 बजे से\n📌 जिला: नरसिंहपुर\n\nरक्तदान महादान — रक्तदान करें, जीवन बचाएं।\nMiss U भैया... आप हमेशा हमारे दिलों में रहोगे ❤️🕊️';
+
+  const tennisCricketHighlights =
+    lang === 'hi'
+      ? [
+          '16 टीमों का महा मुकाबला — विजेता: ₹2,00,000/- नगद पुरस्कार एवं ट्रॉफी · उपविजेता: ₹1,00,000/- नगद पुरस्कार एवं ट्रॉफी',
+          'शुभारंभ: 28 दिसंबर 2026 (सोमवार), सुबह 11:00 बजे · स्थान: नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)',
+          'अनिवार्य नियम: सभी खिलाड़ियों को निर्धारित खेल किट में आना अनिवार्य है',
+          'संपर्क सूत्र: 8770863566, 8103707790, 9131976900 · आयोजक: मणिनागेंद्र सिंह फाउंडेशन, सहयोग क्रीड़ा मंडल गोटेगांव एवं मोनू भैया मित्र मंडल',
+          'इसी दिन प्रातः 10:00 बजे से नई शासकीय अस्पताल गोटेगांव में एक दिवसीय फिजियोथेरेपी शिविर (डॉ. नसरिन खान साहू, डॉ. ओमनारायण साहू) एवं विशाल रक्तदान शिविर भी आयोजित है',
+        ]
+      : [
+          '16-Team Grand Championship — Winner: ₹2,00,000 Cash Prize & Trophy · Runner-Up: ₹1,00,000 Cash Prize & Trophy',
+          'Inauguration: 28 December 2026 (Monday), 11:00 AM · Venue: Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Dist. Narsinghpur (M.P.)',
+          'Mandatory Rule: All players must arrive in proper sports kit',
+          'Contacts: 8770863566, 8103707790, 9131976900 · Organizers: Mani Nagendra Singh Foundation, Sahyog Kreeda Mandal Gotegaon & Monu Bhaiya Mitra Mandal',
+          'Jointly on the same day from 10:00 AM at New Govt. Hospital Gotegaon: One-day Physiotherapy Camp (Dr. Nasreen Khan Sahu, Dr. Omnarayan Sahu) & Mega Blood Donation Camp',
+        ];
+
+  const tennisCricketShareText =
+    '🏏 विशाल टेनिस बॉल क्रिकेट टूर्नामेंट — आप सभी का हार्दिक स्वागत है! 🏏\n\nकीर्तिशेष मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर\n*16 टीमों का महा मुकाबला*\n\n🏆 विजेता: ₹2,00,000/- नगद पुरस्कार एवं ट्रॉफी\n🥈 उपविजेता: ₹1,00,000/- नगद पुरस्कार एवं ट्रॉफी\n\n🗓️ शुभारंभ: 28 दिसंबर 2026 (सोमवार), सुबह 11:00 बजे\n📍 स्थान: नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)\n👕 नोट: सभी खिलाड़ियों को किट में आना अनिवार्य है\n📞 संपर्क: 8770863566, 8103707790, 9131976900\n\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन, सहयोग क्रीड़ा मंडल गोटेगांव एवं मोनू भैया मित्र मंडल';
 
   const kabaddiSchedule =
     lang === 'hi'
@@ -254,7 +285,7 @@ export function HighlightsAndUpdatesSection({
                 </h3>
               </div>
               <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#1A237E] text-[#FFE082] text-xs font-bold whitespace-nowrap">
-                {lang === 'hi' ? '2 प्रमुख आगामी कार्यक्रम' : '2 Featured Upcoming Programs'}
+                {lang === 'hi' ? '3 प्रमुख आगामी कार्यक्रम' : '3 Featured Upcoming Programs'}
               </span>
             </div>
 
@@ -454,6 +485,130 @@ export function HighlightsAndUpdatesSection({
                 </a>
               </div>
             </article>
+
+            {/* EVENT 3: GRAND TENNIS BALL CRICKET TOURNAMENT - 28 DEC 2026 */}
+            <article className="lg:col-span-2 bg-gradient-to-br from-[#F0FDF4] via-white to-[#FFFBEB] border-2 border-[#15803D]/40 ring-1 ring-[#FFB300]/25 shadow-[0_8px_24px_-12px_rgba(21,128,61,0.28)] rounded-xl overflow-hidden transition-all duration-150 hover:border-[#15803D]">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#15803D] via-[#FFB300] to-[#1A237E]" />
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                <button
+                  type="button"
+                  onClick={() => setActiveModal('tennis-cricket')}
+                  className="lg:col-span-5 block w-full bg-[#0F3D2E] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-[#15803D]/25 cursor-pointer flex items-center justify-center"
+                >
+                  <img
+                    src={TENNIS_CRICKET_POSTER}
+                    alt={
+                      lang === 'hi'
+                        ? 'मोनू भैया जन्मजयंती — विशाल टेनिस बॉल क्रिकेट टूर्नामेंट, 28 दिसंबर 2026, गोटेगांव'
+                        : 'Monu Bhaiya Birth Anniversary — Grand Tennis Ball Cricket Tournament, 28 Dec 2026, Gotegaon'
+                    }
+                    className="w-full h-full max-h-[340px] object-contain hover:scale-[1.02] transition-transform duration-200"
+                  />
+                </button>
+
+                <div className="lg:col-span-7 p-6 flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                      <span className="inline-flex items-center gap-1 font-bold tracking-wider text-[#15803D]">
+                        <Trophy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        {lang === 'hi'
+                          ? 'विशाल क्रिकेट महामुकाबला · 28 दिसंबर 2026'
+                          : 'MEGA CRICKET TOURNAMENT · 28 DEC 2026'}
+                      </span>
+                      <span aria-hidden="true" className="text-stone-400">·</span>
+                      <span className="inline-flex items-center gap-1 text-stone-600 font-semibold">
+                        <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
+                        {lang === 'hi' ? 'सुबह 11:00 बजे से (शुभारंभ)' : '11:00 AM onwards'}
+                      </span>
+                    </div>
+
+                    <h3
+                      className={`mt-2 text-xl sm:text-2xl font-extrabold text-[#1A237E] leading-snug ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {lang === 'hi'
+                        ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (16 टीमों का महा मुकाबला)'
+                        : 'Grand Tennis Ball Cricket Tournament (16-Team Championship)'}
+                    </h3>
+
+                    <p
+                      className={`mt-1.5 text-xs font-semibold text-[#166534] flex items-center gap-1.5 ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>
+                        {lang === 'hi'
+                          ? 'नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)'
+                          : 'Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Dist. Narsinghpur (M.P.)'}
+                      </span>
+                    </p>
+
+                    <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="rounded-lg bg-[#FFFBEB] border border-[#FFB300]/60 px-3.5 py-2.5">
+                        <p className="text-[11px] font-bold text-[#9A3412]">
+                          {lang === 'hi' ? '🏆 विजेता पुरस्कार' : '🏆 Winner Prize'}
+                        </p>
+                        <p className="text-base sm:text-lg font-extrabold text-[#1A237E] tabular-nums">
+                          {lang === 'hi' ? '₹2,00,000/- व ट्रॉफी' : '₹2,00,000/- & Trophy'}
+                        </p>
+                      </div>
+                      <div className="rounded-lg bg-[#EEF2FF] border border-[#1A237E]/25 px-3.5 py-2.5">
+                        <p className="text-[11px] font-bold text-[#1A237E]">
+                          {lang === 'hi' ? '🥈 उपविजेता पुरस्कार' : '🥈 Runner-Up Prize'}
+                        </p>
+                        <p className="text-base sm:text-lg font-extrabold text-[#1A237E] tabular-nums">
+                          {lang === 'hi' ? '₹1,00,000/- व ट्रॉफी' : '₹1,00,000/- & Trophy'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <p
+                      className={`mt-3 text-sm text-stone-700 leading-relaxed ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {lang === 'hi'
+                        ? 'कीर्तिशेष मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर आयोजित इस विशाल टूर्नामेंट में आप सभी का हार्दिक स्वागत है। सभी खिलाड़ियों को किट में आना अनिवार्य है।'
+                        : 'A warm welcome to all at this grand tournament marking the birth anniversary of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya). Proper sports kit is mandatory for all players.'}
+                    </p>
+
+                    <p className="mt-2 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-stone-700">
+                      <span className="inline-flex items-center gap-1 text-[#15803D]">
+                        <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                        {lang === 'hi' ? 'संपर्क सूत्र:' : 'Contacts:'}
+                      </span>
+                      <a href="tel:+918770863566" className="font-mono hover:text-[#1A237E] underline decoration-stone-300">8770863566</a>
+                      <span className="text-stone-400">·</span>
+                      <a href="tel:+918103707790" className="font-mono hover:text-[#1A237E] underline decoration-stone-300">8103707790</a>
+                      <span className="text-stone-400">·</span>
+                      <a href="tel:+919131976900" className="font-mono hover:text-[#1A237E] underline decoration-stone-300">9131976900</a>
+                    </p>
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal('tennis-cricket')}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                    >
+                      <Trophy className="w-4 h-4" aria-hidden="true" />
+                      <span>{lang === 'hi' ? 'पोस्टर व पूरा विवरण देखें' : 'View Poster & Details'}</span>
+                    </button>
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(tennisCricketShareText)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] rounded-md transition-colors whitespace-nowrap"
+                    >
+                      <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{lang === 'hi' ? 'व्हाट्सएप शेयर' : 'Share'}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
             </div>
           </div>
 
@@ -475,6 +630,24 @@ export function HighlightsAndUpdatesSection({
                       onError={() => setKabaddiImgFailed(true)}
                       className="w-full h-full object-cover object-top transition-transform duration-200 hover:scale-[1.02]"
                     />
+                  ) : activeModal === 'tennis-cricket' ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveModal(null);
+                        onVolunteerForEvent(
+                          lang === 'hi'
+                            ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (28 दिसंबर 2026, गोटेगांव)'
+                            : 'Grand Tennis Ball Cricket Tournament (28 Dec 2026, Gotegaon)'
+                        );
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-md cursor-pointer"
+                    >
+                      <Trophy className="w-4 h-4" aria-hidden="true" />
+                      <span>
+                        {lang === 'hi' ? 'टीम / स्वयंसेवक संपर्क' : 'Team / Event Inquiry'}
+                      </span>
+                    </button>
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-[#1A237E] to-[#E65100]">
                       <Trophy className="w-8 h-8 text-[#FFB300] mb-2" aria-hidden="true" />
@@ -556,6 +729,24 @@ export function HighlightsAndUpdatesSection({
                       onError={() => setHockeyImgFailed(true)}
                       className="w-full h-full object-cover object-center transition-transform duration-200 hover:scale-[1.02]"
                     />
+                  ) : activeModal === 'tennis-cricket' ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveModal(null);
+                        onVolunteerForEvent(
+                          lang === 'hi'
+                            ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (28 दिसंबर 2026, गोटेगांव)'
+                            : 'Grand Tennis Ball Cricket Tournament (28 Dec 2026, Gotegaon)'
+                        );
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-md cursor-pointer"
+                    >
+                      <Trophy className="w-4 h-4" aria-hidden="true" />
+                      <span>
+                        {lang === 'hi' ? 'टीम / स्वयंसेवक संपर्क' : 'Team / Event Inquiry'}
+                      </span>
+                    </button>
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-[#1A237E] to-[#2E7D32]">
                       <Trophy className="w-8 h-8 text-[#FFB300] mb-2" aria-hidden="true" />
@@ -846,9 +1037,11 @@ export function HighlightsAndUpdatesSection({
                 className={`text-xs font-bold tracking-wider ${
                   activeModal === 'blood-physio'
                     ? 'text-[#B91C1C]'
-                    : activeModal === 'hockey'
-                      ? 'text-[#2E7D32]'
-                      : 'text-[#E65100]'
+                    : activeModal === 'tennis-cricket'
+                      ? 'text-[#15803D]'
+                      : activeModal === 'hockey'
+                        ? 'text-[#2E7D32]'
+                        : 'text-[#E65100]'
                 }`}
               >
                 {activeModal === 'kavi-sammelan'
@@ -859,13 +1052,17 @@ export function HighlightsAndUpdatesSection({
                     ? lang === 'hi'
                       ? 'मोनू भैया की जन्मजयंती · 28 दिसंबर 2026, सुबह 10:00 बजे'
                       : 'MEMORIAL CAMP · 28 Dec 2026, 10:00 AM'
-                    : activeModal === 'kabaddi'
+                    : activeModal === 'tennis-cricket'
                       ? lang === 'hi'
-                        ? 'आगामी भव्य आयोजन · 20 से 23 जनवरी'
-                        : 'UPCOMING MEGA EVENT · 20th – 23rd January'
-                      : lang === 'hi'
-                        ? 'हालिया सफल आयोजन · नरसिंहपुर'
-                        : 'RECENTLY CONCLUDED · Narsinghpur'}
+                        ? 'मोनू भैया की जन्मजयंती · 28 दिसंबर 2026, सुबह 11:00 बजे'
+                        : 'MEGA TOURNAMENT · 28 Dec 2026, 11:00 AM'
+                      : activeModal === 'kabaddi'
+                        ? lang === 'hi'
+                          ? 'आगामी भव्य आयोजन · 20 से 23 जनवरी'
+                          : 'UPCOMING MEGA EVENT · 20th – 23rd January'
+                        : lang === 'hi'
+                          ? 'हालिया सफल आयोजन · नरसिंहपुर'
+                          : 'RECENTLY CONCLUDED · Narsinghpur'}
               </span>
               <button
                 type="button"
@@ -880,7 +1077,9 @@ export function HighlightsAndUpdatesSection({
             <div className="p-6">
               <div
                 className={`rounded-lg overflow-hidden border border-stone-200 mb-5 ${
-                  activeModal === 'kavi-sammelan' || activeModal === 'blood-physio'
+                  activeModal === 'kavi-sammelan' ||
+                  activeModal === 'blood-physio' ||
+                  activeModal === 'tennis-cricket'
                     ? 'bg-stone-950/5'
                     : 'aspect-[16/9] bg-stone-100'
                 }`}
@@ -891,9 +1090,11 @@ export function HighlightsAndUpdatesSection({
                       ? KAVI_SAMMELAN_POSTER
                       : activeModal === 'blood-physio'
                         ? BLOOD_PHYSIO_POSTER
-                        : activeModal === 'kabaddi'
-                          ? FOUNDATION_IMAGES.proKabaddi
-                          : '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg'
+                        : activeModal === 'tennis-cricket'
+                          ? TENNIS_CRICKET_POSTER
+                          : activeModal === 'kabaddi'
+                            ? FOUNDATION_IMAGES.proKabaddi
+                            : '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg'
                   }
                   alt={
                     activeModal === 'kavi-sammelan'
@@ -904,17 +1105,23 @@ export function HighlightsAndUpdatesSection({
                         ? lang === 'hi'
                           ? 'मोनू भैया जन्मजयंती रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
                           : 'Monu Bhaiya Blood Donation & Free Physiotherapy Camp Poster'
-                        : activeModal === 'kabaddi'
+                        : activeModal === 'tennis-cricket'
                           ? lang === 'hi'
-                            ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट'
-                            : 'National Pro Kabaddi Tournament'
-                          : lang === 'hi'
-                            ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
-                            : 'Vidhayak Cup State Level Hockey Tournament'
+                            ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर'
+                            : 'Grand Tennis Ball Cricket Tournament Poster'
+                          : activeModal === 'kabaddi'
+                            ? lang === 'hi'
+                              ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट'
+                              : 'National Pro Kabaddi Tournament'
+                            : lang === 'hi'
+                              ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
+                              : 'Vidhayak Cup State Level Hockey Tournament'
                   }
                   referrerPolicy="no-referrer"
                   className={
-                    activeModal === 'kavi-sammelan' || activeModal === 'blood-physio'
+                    activeModal === 'kavi-sammelan' ||
+                    activeModal === 'blood-physio' ||
+                    activeModal === 'tennis-cricket'
                       ? 'w-full max-h-[65vh] object-contain mx-auto'
                       : 'w-full h-full object-cover object-top'
                   }
@@ -935,13 +1142,17 @@ export function HighlightsAndUpdatesSection({
                     ? lang === 'hi'
                       ? '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏'
                       : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp'
-                    : activeModal === 'kabaddi'
+                    : activeModal === 'tennis-cricket'
                       ? lang === 'hi'
-                        ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट (20 से 23 जनवरी)'
-                        : 'National Pro Kabaddi Tournament (20th – 23rd January)'
-                      : lang === 'hi'
-                        ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
-                        : 'Vidhayak Cup State Level Hockey Tournament'}
+                        ? '🏏 विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (मोनू भैया जन्मजयंती)'
+                        : 'Grand Tennis Ball Cricket Tournament (Monu Bhaiya Birth Anniversary)'
+                      : activeModal === 'kabaddi'
+                        ? lang === 'hi'
+                          ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट (20 से 23 जनवरी)'
+                          : 'National Pro Kabaddi Tournament (20th – 23rd January)'
+                        : lang === 'hi'
+                          ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
+                          : 'Vidhayak Cup State Level Hockey Tournament'}
               </h3>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-600">
@@ -956,16 +1167,22 @@ export function HighlightsAndUpdatesSection({
                         ? lang === 'hi'
                           ? 'शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव, जिला नरसिंहपुर'
                           : 'Govt. Community Health Center (Govt. Hospital), Gotegaon, Dist. Narsinghpur'
-                        : activeModal === 'kabaddi'
+                        : activeModal === 'tennis-cricket'
                           ? lang === 'hi'
-                            ? 'सहयोग क्रीड़ा मंडल, गोटेगांव (जिला नरसिंहपुर)'
-                            : 'Sahyog Kreeda Mandal, Gotegaon (Dist. Narsinghpur)'
-                          : lang === 'hi'
-                            ? 'जिला मुख्यालय, नरसिंहपुर, मध्य प्रदेश'
-                            : 'District HQ, Narsinghpur, Madhya Pradesh'}
+                            ? 'नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)'
+                            : 'Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Dist. Narsinghpur (M.P.)'
+                          : activeModal === 'kabaddi'
+                            ? lang === 'hi'
+                              ? 'सहयोग क्रीड़ा मंडल, गोटेगांव (जिला नरसिंहपुर)'
+                              : 'Sahyog Kreeda Mandal, Gotegaon (Dist. Narsinghpur)'
+                            : lang === 'hi'
+                              ? 'जिला मुख्यालय, नरसिंहपुर, मध्य प्रदेश'
+                              : 'District HQ, Narsinghpur, Madhya Pradesh'}
                   </span>
                 </span>
-                {(activeModal === 'kavi-sammelan' || activeModal === 'blood-physio') && (
+                {(activeModal === 'kavi-sammelan' ||
+                  activeModal === 'blood-physio' ||
+                  activeModal === 'tennis-cricket') && (
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
                     <span>
@@ -973,9 +1190,13 @@ export function HighlightsAndUpdatesSection({
                         ? lang === 'hi'
                           ? '25 दिसम्बर 2026 (शुक्रवार) · रात्रि 08:00 बजे से'
                           : '25 December 2026 (Friday) · 8:00 PM onwards'
-                        : lang === 'hi'
-                          ? '28 दिसम्बर 2026 (सोमवार) · सुबह 10:00 बजे से'
-                          : '28 December 2026 (Monday) · 10:00 AM onwards'}
+                        : activeModal === 'blood-physio'
+                          ? lang === 'hi'
+                            ? '28 दिसम्बर 2026 (सोमवार) · सुबह 10:00 बजे से'
+                            : '28 December 2026 (Monday) · 10:00 AM onwards'
+                          : lang === 'hi'
+                            ? '28 दिसम्बर 2026 (सोमवार) · सुबह 11:00 बजे से'
+                            : '28 December 2026 (Monday) · 11:00 AM onwards'}
                     </span>
                   </span>
                 )}
@@ -1031,13 +1252,17 @@ export function HighlightsAndUpdatesSection({
                     ? lang === 'hi'
                       ? 'मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में भारत रत्न, पूर्व प्रधानमंत्री श्रद्धेय अटल बिहारी वाजपेयी जी की जन्म-जयंती के पावन अवसर पर सभी सादर आमंत्रित हैं। 25 दिसम्बर 2026 को अटल पथ, नरसिंहपुर में रात्रि 08 बजे से इस विराट कवि सम्मेलन में पधारें। #नरसिंहपुर #कविसम्मेलन #कविता #अटलजी'
                       : 'Organized under the aegis of Mani Nagendra Singh Foundation marking the birth anniversary of Bharat Ratna, former Prime Minister Shri Atal Bihari Vajpayee Ji. All are cordially invited on 25 December 2026 from 8:00 PM at Atal Path, Narsinghpur.'
-                    : activeModal === 'kabaddi'
+                    : activeModal === 'tennis-cricket'
                       ? lang === 'hi'
-                        ? 'सहयोग क्रीड़ा मंडल, गोटेगांव द्वारा आयोजित। देशभर की शीर्ष टीमों और प्रो कबड्डी के स्टार खिलाड़ियों का रोमांचक महामुकाबला।'
-                        : 'Organized by Sahyog Kreeda Mandal, Gotegaon. Witness thrilling action as Pro Kabaddi star players and top teams from across India compete on one grand stage.'
-                      : lang === 'hi'
-                        ? 'नरसिंहपुर में खेल भावना और क्षेत्रीय प्रतिभा का भव्य उत्सव, जिसमें प्रदेश की प्रमुख हॉकी टीमों और खेल प्रेमियों ने उत्साहपूर्वक भाग लिया।'
-                        : 'A grand celebration of sportsmanship and regional talent, bringing together premier hockey teams and enthusiastic spectators in Narsinghpur.'}
+                        ? 'कीर्तिशेष मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव में 16 टीमों का विशाल टेनिस बॉल क्रिकेट टूर्नामेंट आयोजित किया जा रहा है। आप सभी का हार्दिक स्वागत है!'
+                        : 'A grand 16-team Tennis Ball Cricket Tournament is being organized at Netaji Subhash Chandra Bose Mini Stadium, Gotegaon marking the birth anniversary of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya). Everyone is warmly invited!'
+                      : activeModal === 'kabaddi'
+                        ? lang === 'hi'
+                          ? 'सहयोग क्रीड़ा मंडल, गोटेगांव द्वारा आयोजित। देशभर की शीर्ष टीमों और प्रो कबड्डी के स्टार खिलाड़ियों का रोमांचक महामुकाबला।'
+                          : 'Organized by Sahyog Kreeda Mandal, Gotegaon. Witness thrilling action as Pro Kabaddi star players and top teams from across India compete on one grand stage.'
+                        : lang === 'hi'
+                          ? 'नरसिंहपुर में खेल भावना और क्षेत्रीय प्रतिभा का भव्य उत्सव, जिसमें प्रदेश की प्रमुख हॉकी टीमों और खेल प्रेमियों ने उत्साहपूर्वक भाग लिया।'
+                          : 'A grand celebration of sportsmanship and regional talent, bringing together premier hockey teams and enthusiastic spectators in Narsinghpur.'}
                 </p>
               )}
 
@@ -1051,22 +1276,28 @@ export function HighlightsAndUpdatesSection({
                       ? lang === 'hi'
                         ? 'शिविर विवरण एवं सहयोग'
                         : 'Camp Details & Collaboration'
-                      : activeModal === 'kabaddi'
+                      : activeModal === 'tennis-cricket'
                         ? lang === 'hi'
-                          ? 'प्रस्तावित कार्यक्रम रूपरेखा'
-                          : 'Tournament Schedule Overview'
-                        : lang === 'hi'
-                          ? 'प्रतियोगिता की प्रमुख झलकियाँ'
-                          : 'Key Tournament Highlights'}
+                          ? 'पुरस्कार, नियम, संपर्क व सह-आयोजन'
+                          : 'Prizes, Rules, Contacts & Joint Camps'
+                        : activeModal === 'kabaddi'
+                          ? lang === 'hi'
+                            ? 'प्रस्तावित कार्यक्रम रूपरेखा'
+                            : 'Tournament Schedule Overview'
+                          : lang === 'hi'
+                            ? 'प्रतियोगिता की प्रमुख झलकियाँ'
+                            : 'Key Tournament Highlights'}
                 </h4>
                 <ul className="mt-3 space-y-2.5 text-sm text-stone-800">
                   {(activeModal === 'kavi-sammelan'
                     ? kaviPoets
                     : activeModal === 'blood-physio'
                       ? bloodPhysioHighlights
-                      : activeModal === 'kabaddi'
-                        ? kabaddiSchedule
-                        : hockeyHighlights
+                      : activeModal === 'tennis-cricket'
+                        ? tennisCricketHighlights
+                        : activeModal === 'kabaddi'
+                          ? kabaddiSchedule
+                          : hockeyHighlights
                   ).map((point, idx) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <span className="font-mono text-xs font-semibold text-[#E65100] mt-0.5 tabular-nums">
@@ -1079,10 +1310,16 @@ export function HighlightsAndUpdatesSection({
               </div>
 
               <div className="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                {(activeModal === 'kavi-sammelan' || activeModal === 'blood-physio') ? (
+                {(activeModal === 'kavi-sammelan' ||
+                  activeModal === 'blood-physio' ||
+                  activeModal === 'tennis-cricket') ? (
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(
-                      activeModal === 'kavi-sammelan' ? kaviShareText : bloodPhysioShareText
+                      activeModal === 'kavi-sammelan'
+                        ? kaviShareText
+                        : activeModal === 'blood-physio'
+                          ? bloodPhysioShareText
+                          : tennisCricketShareText
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -1126,6 +1363,24 @@ export function HighlightsAndUpdatesSection({
                       <Droplets className="w-4 h-4" aria-hidden="true" />
                       <span>
                         {lang === 'hi' ? 'रक्तदान हेतु रजिस्ट्रेशन करें' : 'Register to Donate Blood'}
+                      </span>
+                    </button>
+                  ) : activeModal === 'tennis-cricket' ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveModal(null);
+                        onVolunteerForEvent(
+                          lang === 'hi'
+                            ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (28 दिसंबर 2026, गोटेगांव)'
+                            : 'Grand Tennis Ball Cricket Tournament (28 Dec 2026, Gotegaon)'
+                        );
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-md cursor-pointer"
+                    >
+                      <Trophy className="w-4 h-4" aria-hidden="true" />
+                      <span>
+                        {lang === 'hi' ? 'टीम / स्वयंसेवक संपर्क' : 'Team / Event Inquiry'}
                       </span>
                     </button>
                   ) : (

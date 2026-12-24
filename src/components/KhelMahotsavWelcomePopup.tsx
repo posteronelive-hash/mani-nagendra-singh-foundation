@@ -152,18 +152,20 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
     navigateToHash(`#khel-mahotsav/${tournamentId}`);
   };
 
-  const handleGoToSewaSaptahEvent = (eventId: 'kavi-sammelan' | 'blood-physio') => {
+  const handleGoToSewaSaptahEvent = (
+    eventId: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket'
+  ) => {
     setIsOpen(false);
     navigateToHash(`#${eventId}`);
   };
 
   const sewaSaptahEvents: {
-    id: 'kavi-sammelan' | 'blood-physio';
+    id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     titleHi: string;
     titleEn: string;
     dateHi: string;
     dateEn: string;
-    isTribute?: boolean;
+    tone: 'saffron' | 'crimson' | 'emerald';
   }[] = [
     {
       id: 'kavi-sammelan',
@@ -171,6 +173,7 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
       titleEn: 'Akhil Bhartiya Virat Kavi Sammelan (Atal Path, Narsinghpur)',
       dateHi: '25 दिसंबर 2026 · रात्रि 08:00 बजे से',
       dateEn: '25 Dec 2026 · 8:00 PM onwards',
+      tone: 'saffron',
     },
     {
       id: 'blood-physio',
@@ -178,7 +181,15 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
       titleEn: 'Blood Donation & Free Physiotherapy Camp (Govt. Hospital, Gotegaon)',
       dateHi: '28 दिसंबर 2026 · सुबह 10:00 बजे से',
       dateEn: '28 Dec 2026 · 10:00 AM onwards',
-      isTribute: true,
+      tone: 'crimson',
+    },
+    {
+      id: 'tennis-cricket',
+      titleHi: 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (₹2 लाख विजेता · मिनी स्टेडियम, गोटेगांव)',
+      titleEn: 'Grand Tennis Ball Cricket Tournament (₹2 Lakh Winner · Gotegaon)',
+      dateHi: '28 दिसंबर 2026 · सुबह 11:00 बजे से (16 टीमें)',
+      dateEn: '28 Dec 2026 · 11:00 AM onwards (16 Teams)',
+      tone: 'emerald',
     },
   ];
 
@@ -275,9 +286,11 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                     type="button"
                     onClick={() => handleGoToSewaSaptahEvent(ev.id)}
                     className={`w-full text-left flex items-center justify-between gap-3 px-3 py-2 rounded-lg border transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 ${
-                      ev.isTribute
+                      ev.tone === 'crimson'
                         ? 'bg-[#FEF2F2] hover:bg-[#FEE2E2] border-[#DC2626]/30 hover:border-[#B91C1C]/60 focus-visible:ring-[#B91C1C]'
-                        : 'bg-[#FFFBEB] hover:bg-[#FEF3C7] border-[#FFB300]/50 hover:border-[#E65100]/70 focus-visible:ring-[#E65100]'
+                        : ev.tone === 'emerald'
+                          ? 'bg-[#F0FDF4] hover:bg-[#DCFCE7] border-[#15803D]/30 hover:border-[#15803D]/60 focus-visible:ring-[#15803D]'
+                          : 'bg-[#FFFBEB] hover:bg-[#FEF3C7] border-[#FFB300]/50 hover:border-[#E65100]/70 focus-visible:ring-[#E65100]'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
@@ -286,9 +299,14 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                           isHi ? 'font-devanagari' : ''
                         }`}
                       >
-                        {ev.isTribute ? (
+                        {ev.tone === 'crimson' ? (
                           <HeartHandshake
                             className="w-3.5 h-3.5 text-[#B91C1C] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                        ) : ev.tone === 'emerald' ? (
+                          <Trophy
+                            className="w-3.5 h-3.5 text-[#15803D] shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
                         ) : (
@@ -301,7 +319,11 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                       </p>
                       <p
                         className={`mt-0.5 pl-5 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold tabular-nums ${
-                          ev.isTribute ? 'text-[#991B1B]' : 'text-[#BF360C]'
+                          ev.tone === 'crimson'
+                            ? 'text-[#991B1B]'
+                            : ev.tone === 'emerald'
+                              ? 'text-[#166534]'
+                              : 'text-[#BF360C]'
                         }`}
                       >
                         <CalendarDays className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -310,7 +332,11 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                     </div>
                     <ChevronRight
                       className={`w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                        ev.isTribute ? 'text-[#B91C1C]' : 'text-[#E65100]'
+                        ev.tone === 'crimson'
+                          ? 'text-[#B91C1C]'
+                          : ev.tone === 'emerald'
+                            ? 'text-[#15803D]'
+                            : 'text-[#E65100]'
                       }`}
                       aria-hidden="true"
                     />
