@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowUp, Check, Link2, PlayCircle } from 'lucide-react';
+import { ArrowUp, PlayCircle, Share2 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { HeroAndStats } from './components/HeroAndStats';
@@ -26,6 +26,7 @@ import { OrganizationHierarchyTree } from './components/OrganizationHierarchyTre
 import { CmsProvider } from './context/CmsContext';
 import type { PillarId } from './data/foundationData';
 import { navigateToHash, resolveHashRoute, type PageId } from './utils/routes';
+import { shareEventWithImage } from './utils/shareWithImage';
 
 function AppContent() {
   const [lang, setLang] = useState<'en' | 'hi'>('hi');
@@ -93,28 +94,21 @@ function AppContent() {
     id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     nonce: number;
   } | null>(null);
-  const [copiedTopLiveLink, setCopiedTopLiveLink] = useState(false);
+  const [shareTopLiveBusy, setShareTopLiveBusy] = useState(false);
 
-  const handleCopyTopLiveLink = async () => {
-    const url =
-      typeof window !== 'undefined' && window.location?.origin
-        ? `${window.location.origin}${window.location.pathname}#kavi-sammelan`
-        : 'https://maninagendrasinghfoundation.in/#kavi-sammelan';
+  const handleShareTopLive = async () => {
+    setShareTopLiveBusy(true);
     try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      const el = document.createElement('textarea');
-      el.value = url;
-      el.setAttribute('readonly', '');
-      el.style.position = 'fixed';
-      el.style.opacity = '0';
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
+      await shareEventWithImage({
+        title: 'LIVE भव्य कवि सम्मेलन — अटल पथ, नरसिंहपुर',
+        text: 'भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती पर भव्य कवि सम्मेलन का सीधा प्रसारण!\n\nदिनांक: 25 दिसंबर 2026 (शुक्रवार)\nस्थान: अटल पथ, नरसिंहपुर (म.प्र.)\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन\n\nसीधा प्रसारण देखने के लिए वेबसाइट खोलें:',
+        imageUrl: '/assets/events/kavi-sammelan-2026.jpg',
+        fileName: 'kavi-sammelan-live-25-dec-2026.jpg',
+        pageHash: 'kavi-sammelan',
+      });
+    } finally {
+      setShareTopLiveBusy(false);
     }
-    setCopiedTopLiveLink(true);
-    window.setTimeout(() => setCopiedTopLiveLink(false), 2400);
   };
 
   useEffect(() => {
@@ -285,20 +279,20 @@ function AppContent() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => void handleCopyTopLiveLink()}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                      disabled={shareTopLiveBusy}
+                      onClick={() => void handleShareTopLive()}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#16A34A] hover:bg-[#15803D] disabled:opacity-60 text-white text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      {copiedTopLiveLink ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-[#86EFAC]" aria-hidden="true" />
-                          <span>{lang === 'hi' ? 'कॉपी हुआ!' : 'Copied!'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{lang === 'hi' ? 'लिंक कॉपी' : 'Copy Link'}</span>
-                        </>
-                      )}
+                      <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>
+                        {shareTopLiveBusy
+                          ? lang === 'hi'
+                            ? 'तैयार हो रहा...'
+                            : 'Preparing...'
+                          : lang === 'hi'
+                            ? 'शेयर करें'
+                            : 'Share'}
+                      </span>
                     </button>
                   </div>
                 </div>
