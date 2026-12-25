@@ -169,10 +169,10 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
   }[] = [
     {
       id: 'kavi-sammelan',
-      titleHi: 'अटल जी जन्म जयंती: लोकार्पण एवं भव्य कवि सम्मेलन (अटल पथ, नरसिंहपुर)',
-      titleEn: 'Atal Jayanti: Inaugurations & Grand Kavi Sammelan (Narsinghpur)',
-      dateHi: '25 दिसंबर 2026 · 3:00 युवा संवाद · 6:00 अटल पार्क · 6:30 अटल पथ · 7:00 कवि सम्मेलन',
-      dateEn: '25 Dec 2026 · 3 PM Yuva Samvad · 6 PM Park · 6:30 PM Path · 7 PM Kavi Sammelan',
+      titleHi: '🔴 LIVE कवि सम्मेलन एवं अटल जी जन्म जयंती समारोह (नरसिंहपुर)',
+      titleEn: '🔴 LIVE Kavi Sammelan & Atal Jayanti (Narsinghpur)',
+      dateHi: '25 दिसंबर 2026 · अभी लाइव देखने के लिए क्लिक करें (फेसबुक लाइव)',
+      dateEn: '25 Dec 2026 · Tap to watch Facebook Live',
       tone: 'saffron',
     },
     {

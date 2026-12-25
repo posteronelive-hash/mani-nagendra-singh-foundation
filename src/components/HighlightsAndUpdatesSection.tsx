@@ -10,6 +10,7 @@ import {
   MapPin,
   Mic,
   Phone,
+  PlayCircle,
   Share2,
   Trophy,
   Users,
@@ -41,6 +42,7 @@ type HighlightModalKey =
 
 const KAVI_SAMMELAN_POSTER = '/assets/events/kavi-sammelan-2026.jpg';
 const ATAL_JAYANTI_POSTER = '/assets/events/atal-jayanti-schedule-2026.jpg';
+const KAVI_SAMMELAN_LIVE_URL = 'https://www.facebook.com/share/1EspesL2Fi/';
 const BLOOD_PHYSIO_POSTER = '/assets/events/monu-bhaiya-blood-physio-2026.jpg';
 const TENNIS_CRICKET_POSTER = '/assets/events/monu-bhaiya-cricket-2026.jpg';
 
@@ -431,13 +433,23 @@ export function HighlightsAndUpdatesSection({
               </div>
 
               <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={KAVI_SAMMELAN_LIVE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md transition-colors whitespace-nowrap shadow-xs"
+                >
+                  <span className="inline-flex h-2 w-2 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
+                  <span>{lang === 'hi' ? 'फेसबुक लाइव देखें' : 'Watch Live'}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   onClick={() => setActiveModal('kavi-sammelan')}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <CalendarDays className="w-4 h-4" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'पोस्टर व कविगण देखें' : 'View Poster & Poets'}</span>
+                  <span>{lang === 'hi' ? 'पोस्टर व कविगण' : 'Poster & Poets'}</span>
                 </button>
                 <button
                   type="button"
@@ -1167,6 +1179,32 @@ export function HighlightsAndUpdatesSection({
             </div>
 
             <div className="p-6">
+              {activeModal === 'kavi-sammelan' && (
+                <div className="mb-5 rounded-xl bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#DC2626] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-md border border-red-300/30">
+                  <div className="min-w-0">
+                    <p className="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-[#FFE082]">
+                      <span className="inline-flex h-2.5 w-2.5 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
+                      <span>{lang === 'hi' ? 'LIVE कवि सम्मेलन · फेसबुक लाइव' : 'LIVE KAVI SAMMELAN · FACEBOOK LIVE'}</span>
+                    </p>
+                    <p className="mt-1 text-xs sm:text-sm text-white/95 leading-snug">
+                      {lang === 'hi'
+                        ? 'सीधा प्रसारण देखने के लिए नीचे दिए बटन पर क्लिक करें — पूरा HD लाइव वीडियो फेसबुक पेज पर खुलेगा।'
+                        : 'Tap the button to watch the live broadcast directly on Facebook in full HD.'}
+                    </p>
+                  </div>
+                  <a
+                    href={KAVI_SAMMELAN_LIVE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-[#B91C1C] hover:bg-[#FEF2F2] text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 shadow-xs"
+                  >
+                    <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{lang === 'hi' ? 'अभी लाइव देखें' : 'Watch Live Now'}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+
               <div
                 className={`rounded-lg overflow-hidden border border-stone-200 mb-5 ${
                   activeModal === 'kavi-sammelan' ||
