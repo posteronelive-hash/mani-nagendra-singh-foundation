@@ -263,8 +263,8 @@ function AppContent() {
                       }`}
                     >
                       {lang === 'hi'
-                        ? 'भव्य कवि सम्मेलन (अटल जी जन्म जयंती · 25 दिसंबर 2026, अटल पथ नरसिंहपुर) — प्रारंभ होने वाला है!'
-                        : 'Grand Kavi Sammelan (Atal Jayanti · 25 Dec 2026, Atal Path Narsinghpur) — Starting Shortly!'}
+                        ? 'भव्य कवि सम्मेलन (अटल जी जन्म जयंती · 25 दिसंबर 2026, अटल पथ नरसिंहपुर) — अभी सीधा प्रसारण जारी है!'
+                        : 'Grand Kavi Sammelan (Atal Jayanti · 25 Dec 2026, Atal Path Narsinghpur) — LIVE NOW!'}
                     </p>
                   </div>
 

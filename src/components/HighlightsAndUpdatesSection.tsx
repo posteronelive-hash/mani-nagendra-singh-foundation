@@ -42,8 +42,9 @@ type HighlightModalKey =
 
 const KAVI_SAMMELAN_POSTER = '/assets/events/kavi-sammelan-2026.jpg';
 const ATAL_JAYANTI_POSTER = '/assets/events/atal-jayanti-schedule-2026.jpg';
-/** Paste the actual Facebook Live video URL (or YouTube Live URL) here when broadcast goes live */
-const KAVI_SAMMELAN_LIVE_VIDEO_URL = '';
+/** Active Facebook Live video URL embedded directly inside the website */
+const KAVI_SAMMELAN_LIVE_VIDEO_URL =
+  'https://www.facebook.com/PatelJalamSingh/videos/1908881733585361/';
 const BLOOD_PHYSIO_POSTER = '/assets/events/monu-bhaiya-blood-physio-2026.jpg';
 const TENNIS_CRICKET_POSTER = '/assets/events/monu-bhaiya-cricket-2026.jpg';
 
