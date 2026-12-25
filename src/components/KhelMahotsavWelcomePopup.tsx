@@ -82,7 +82,24 @@ export function ComicNewBadge({
 
 export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps) {
   const isHi = lang === 'hi';
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const navEntry = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navEntry?.type === 'reload') return true;
+    const hash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+    // Skip the welcome popup when a visitor arrives directly via a shared event deep-link
+    if (
+      hash === 'kavi-sammelan' ||
+      hash === 'blood-physio' ||
+      hash === 'tennis-cricket' ||
+      hash.startsWith('khel-mahotsav/')
+    ) {
+      return false;
+    }
+    return true;
+  });
   const [remainingMs, setRemainingMs] = useState(AUTO_CLOSE_MS);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isTouchPaused, setIsTouchPaused] = useState(false);

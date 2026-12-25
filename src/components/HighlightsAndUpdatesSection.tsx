@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CalendarDays,
+  Check,
   ChevronRight,
   Clock,
   Droplets,
   ExternalLink,
   HeartHandshake,
+  Link2,
   MapPin,
   Mic,
   Phone,
@@ -71,6 +73,30 @@ export function HighlightsAndUpdatesSection({
   const [bloodRegOpen, setBloodRegOpen] = useState(false);
   const [shareBusyKey, setShareBusyKey] = useState<string | null>(null);
   const [shareNotice, setShareNotice] = useState<string>('');
+  const [copiedLiveLink, setCopiedLiveLink] = useState(false);
+
+  const kaviLiveShareUrl =
+    typeof window !== 'undefined' && window.location?.origin
+      ? `${window.location.origin}${window.location.pathname}#kavi-sammelan`
+      : 'https://maninagendrasinghfoundation.in/#kavi-sammelan';
+
+  const handleCopyKaviLiveLink = async () => {
+    try {
+      await navigator.clipboard.writeText(kaviLiveShareUrl);
+    } catch {
+      const el = document.createElement('textarea');
+      el.value = kaviLiveShareUrl;
+      el.setAttribute('readonly', '');
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+    }
+    setCopiedLiveLink(true);
+    window.setTimeout(() => setCopiedLiveLink(false), 2600);
+  };
   const [kabaddiImgFailed, setKabaddiImgFailed] = useState(false);
   const [hockeyImgFailed, setHockeyImgFailed] = useState(false);
 
@@ -1197,14 +1223,28 @@ export function HighlightsAndUpdatesSection({
                 if (liveEmbedSrc) {
                   return (
                     <div className="mb-5 rounded-xl overflow-hidden border-2 border-[#DC2626] bg-black shadow-lg">
-                      <div className="px-4 py-2 bg-[#B91C1C] text-white flex items-center justify-between text-xs font-extrabold tracking-wider">
+                      <div className="px-4 py-2 bg-[#B91C1C] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold tracking-wider">
                         <span className="inline-flex items-center gap-2">
                           <span className="inline-flex h-2.5 w-2.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
                           {lang === 'hi' ? 'LIVE प्रसारण जारी है · कवि सम्मेलन' : 'LIVE NOW · KAVI SAMMELAN'}
                         </span>
-                        <span className="text-[#FFE082]">
-                          {lang === 'hi' ? 'अटल पथ, नरसिंहपुर' : 'Atal Path, Narsinghpur'}
-                        </span>
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyKaviLiveLink()}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white cursor-pointer"
+                        >
+                          {copiedLiveLink ? (
+                            <>
+                              <Check className="w-3 h-3 text-[#86EFAC]" aria-hidden="true" />
+                              <span>{lang === 'hi' ? 'कॉपी हुआ!' : 'Copied!'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Link2 className="w-3 h-3" aria-hidden="true" />
+                              <span>{lang === 'hi' ? 'लाइव लिंक कॉपी' : 'Copy Link'}</span>
+                            </>
+                          )}
+                        </button>
                       </div>
                       <div className="aspect-video w-full bg-black">
                         <iframe
@@ -1247,17 +1287,49 @@ export function HighlightsAndUpdatesSection({
                         className="w-full max-h-[55vh] object-contain mx-auto opacity-95"
                       />
                     </div>
-                    <div className="px-5 py-4 bg-gradient-to-r from-[#1A237E] to-[#111859] text-center text-white">
-                      <p className="text-base sm:text-lg font-extrabold text-[#FFE082] font-devanagari">
-                        {lang === 'hi'
-                          ? 'कवि सम्मेलन प्रारंभ होने वाला है...'
-                          : 'Kavi Sammelan is about to begin...'}
-                      </p>
-                      <p className="mt-1 text-xs sm:text-sm text-white/90 font-devanagari">
-                        {lang === 'hi'
-                          ? 'थोड़ी ही देर में सीधा प्रसारण इसी वेबसाइट पर शुरू होगा। कृपया प्रतीक्षा करें!'
-                          : 'The live broadcast will start right here on this website shortly. Please stay tuned!'}
-                      </p>
+                    <div className="px-5 py-4 bg-gradient-to-r from-[#1A237E] to-[#111859] text-center text-white space-y-3">
+                      <div>
+                        <p className="text-base sm:text-lg font-extrabold text-[#FFE082] font-devanagari">
+                          {lang === 'hi'
+                            ? 'कवि सम्मेलन प्रारंभ होने वाला है...'
+                            : 'Kavi Sammelan is about to begin...'}
+                        </p>
+                        <p className="mt-1 text-xs sm:text-sm text-white/90 font-devanagari">
+                          {lang === 'hi'
+                            ? 'थोड़ी ही देर में सीधा प्रसारण इसी वेबसाइट पर शुरू होगा। कृपया प्रतीक्षा करें!'
+                            : 'The live broadcast will start right here on this website shortly. Please stay tuned!'}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyKaviLiveLink()}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 text-xs font-bold text-white cursor-pointer transition-colors"
+                        >
+                          {copiedLiveLink ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-[#86EFAC]" aria-hidden="true" />
+                              <span>{lang === 'hi' ? 'लिंक कॉपी हुआ!' : 'Link Copied!'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Link2 className="w-3.5 h-3.5 text-[#FFE082]" aria-hidden="true" />
+                              <span>{lang === 'hi' ? 'लाइव लिंक कॉपी करें' : 'Copy Live Link'}</span>
+                            </>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={shareBusyKey === 'kavi-sammelan'}
+                          onClick={() => void triggerShare('kavi-sammelan')}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-xs font-bold text-white cursor-pointer transition-colors disabled:opacity-60"
+                        >
+                          <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {lang === 'hi' ? 'पोस्टर व लिंक शेयर करें' : 'Share Poster & Link'}
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );
