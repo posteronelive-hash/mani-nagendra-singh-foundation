@@ -171,8 +171,8 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
       id: 'kavi-sammelan',
       titleHi: '🔴 LIVE कवि सम्मेलन एवं अटल जी जन्म जयंती समारोह (नरसिंहपुर)',
       titleEn: '🔴 LIVE Kavi Sammelan & Atal Jayanti (Narsinghpur)',
-      dateHi: '25 दिसंबर 2026 · अभी लाइव देखने के लिए क्लिक करें (फेसबुक लाइव)',
-      dateEn: '25 Dec 2026 · Tap to watch Facebook Live',
+      dateHi: '25 दिसंबर 2026 · शीघ्र लाइव प्रारंभ होने वाला है — यहीं देखें',
+      dateEn: '25 Dec 2026 · Live starting shortly — watch here',
       tone: 'saffron',
     },
     {

@@ -42,9 +42,23 @@ type HighlightModalKey =
 
 const KAVI_SAMMELAN_POSTER = '/assets/events/kavi-sammelan-2026.jpg';
 const ATAL_JAYANTI_POSTER = '/assets/events/atal-jayanti-schedule-2026.jpg';
-const KAVI_SAMMELAN_LIVE_URL = 'https://www.facebook.com/share/1EspesL2Fi/';
+/** Paste the actual Facebook Live video URL (or YouTube Live URL) here when broadcast goes live */
+const KAVI_SAMMELAN_LIVE_VIDEO_URL = '';
 const BLOOD_PHYSIO_POSTER = '/assets/events/monu-bhaiya-blood-physio-2026.jpg';
 const TENNIS_CRICKET_POSTER = '/assets/events/monu-bhaiya-cricket-2026.jpg';
+
+function buildLiveEmbedUrl(rawUrl: string): string | null {
+  const url = rawUrl.trim();
+  if (!url) return null;
+  if (/facebook\.com|fb\.watch/i.test(url)) {
+    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true`;
+  }
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  if (ytMatch?.[1]) {
+    return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+  }
+  return null;
+}
 
 export function HighlightsAndUpdatesSection({
   lang,
@@ -433,16 +447,15 @@ export function HighlightsAndUpdatesSection({
               </div>
 
               <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-2.5">
-                <a
-                  href={KAVI_SAMMELAN_LIVE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md transition-colors whitespace-nowrap shadow-xs"
+                <button
+                  type="button"
+                  onClick={() => setActiveModal('kavi-sammelan')}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
                 >
                   <span className="inline-flex h-2 w-2 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'फेसबुक लाइव देखें' : 'Watch Live'}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                  <span>{lang === 'hi' ? 'लाइव देखें' : 'Watch Live'}</span>
+                  <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </button>
                 <button
                   type="button"
                   onClick={() => setActiveModal('kavi-sammelan')}
@@ -1179,31 +1192,76 @@ export function HighlightsAndUpdatesSection({
             </div>
 
             <div className="p-6">
-              {activeModal === 'kavi-sammelan' && (
-                <div className="mb-5 rounded-xl bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#DC2626] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-md border border-red-300/30">
-                  <div className="min-w-0">
-                    <p className="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-[#FFE082]">
-                      <span className="inline-flex h-2.5 w-2.5 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
-                      <span>{lang === 'hi' ? 'LIVE कवि सम्मेलन · फेसबुक लाइव' : 'LIVE KAVI SAMMELAN · FACEBOOK LIVE'}</span>
-                    </p>
-                    <p className="mt-1 text-xs sm:text-sm text-white/95 leading-snug">
-                      {lang === 'hi'
-                        ? 'सीधा प्रसारण देखने के लिए नीचे दिए बटन पर क्लिक करें — पूरा HD लाइव वीडियो फेसबुक पेज पर खुलेगा।'
-                        : 'Tap the button to watch the live broadcast directly on Facebook in full HD.'}
-                    </p>
+              {activeModal === 'kavi-sammelan' && (() => {
+                const liveEmbedSrc = buildLiveEmbedUrl(KAVI_SAMMELAN_LIVE_VIDEO_URL);
+                if (liveEmbedSrc) {
+                  return (
+                    <div className="mb-5 rounded-xl overflow-hidden border-2 border-[#DC2626] bg-black shadow-lg">
+                      <div className="px-4 py-2 bg-[#B91C1C] text-white flex items-center justify-between text-xs font-extrabold tracking-wider">
+                        <span className="inline-flex items-center gap-2">
+                          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
+                          {lang === 'hi' ? 'LIVE प्रसारण जारी है · कवि सम्मेलन' : 'LIVE NOW · KAVI SAMMELAN'}
+                        </span>
+                        <span className="text-[#FFE082]">
+                          {lang === 'hi' ? 'अटल पथ, नरसिंहपुर' : 'Atal Path, Narsinghpur'}
+                        </span>
+                      </div>
+                      <div className="aspect-video w-full bg-black">
+                        <iframe
+                          src={liveEmbedSrc}
+                          title={
+                            lang === 'hi'
+                              ? 'कवि सम्मेलन सीधा प्रसारण'
+                              : 'Kavi Sammelan Live Broadcast'
+                          }
+                          className="w-full h-full border-0"
+                          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen"
+                          allowFullScreen
+                        />
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="mb-5 rounded-xl overflow-hidden border-2 border-[#DC2626]/60 bg-stone-950 shadow-lg">
+                    <div className="px-4 py-2.5 bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#E65100] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold tracking-wide">
+                      <span className="inline-flex items-center gap-2">
+                        <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#FFE082] animate-pulse" aria-hidden="true" />
+                        {lang === 'hi'
+                          ? 'लाइव प्रसारण · शीघ्र प्रारंभ होने वाला है'
+                          : 'LIVE STREAM · STARTING SHORTLY'}
+                      </span>
+                      <span className="text-[#FFE082]">
+                        {lang === 'hi' ? 'अटल पथ, नरसिंहपुर' : 'Atal Path, Narsinghpur'}
+                      </span>
+                    </div>
+                    <div className="relative bg-stone-950">
+                      <img
+                        src={KAVI_SAMMELAN_POSTER}
+                        alt={
+                          lang === 'hi'
+                            ? 'कवि सम्मेलन प्रारंभ होने वाला है — पोस्टर'
+                            : 'Kavi Sammelan Starting Shortly — Poster'
+                        }
+                        className="w-full max-h-[55vh] object-contain mx-auto opacity-95"
+                      />
+                    </div>
+                    <div className="px-5 py-4 bg-gradient-to-r from-[#1A237E] to-[#111859] text-center text-white">
+                      <p className="text-base sm:text-lg font-extrabold text-[#FFE082] font-devanagari">
+                        {lang === 'hi'
+                          ? 'कवि सम्मेलन प्रारंभ होने वाला है...'
+                          : 'Kavi Sammelan is about to begin...'}
+                      </p>
+                      <p className="mt-1 text-xs sm:text-sm text-white/90 font-devanagari">
+                        {lang === 'hi'
+                          ? 'थोड़ी ही देर में सीधा प्रसारण इसी वेबसाइट पर शुरू होगा। कृपया प्रतीक्षा करें!'
+                          : 'The live broadcast will start right here on this website shortly. Please stay tuned!'}
+                      </p>
+                    </div>
                   </div>
-                  <a
-                    href={KAVI_SAMMELAN_LIVE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white text-[#B91C1C] hover:bg-[#FEF2F2] text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 shadow-xs"
-                  >
-                    <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{lang === 'hi' ? 'अभी लाइव देखें' : 'Watch Live Now'}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </a>
-                </div>
-              )}
+                );
+              })()}
 
               <div
                 className={`rounded-lg overflow-hidden border border-stone-200 mb-5 ${
@@ -1258,7 +1316,8 @@ export function HighlightsAndUpdatesSection({
                 />
               </div>
 
-              {activeModal === 'kavi-sammelan' && (
+              {activeModal === 'kavi-sammelan' &&
+                Boolean(buildLiveEmbedUrl(KAVI_SAMMELAN_LIVE_VIDEO_URL)) && (
                 <div className="rounded-lg overflow-hidden border border-stone-200 mb-5 bg-stone-950/5">
                   <img
                     src={KAVI_SAMMELAN_POSTER}
