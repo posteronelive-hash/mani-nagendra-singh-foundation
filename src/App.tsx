@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Check, Link2, PlayCircle } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { HeroAndStats } from './components/HeroAndStats';
@@ -93,6 +93,29 @@ function AppContent() {
     id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     nonce: number;
   } | null>(null);
+  const [copiedTopLiveLink, setCopiedTopLiveLink] = useState(false);
+
+  const handleCopyTopLiveLink = async () => {
+    const url =
+      typeof window !== 'undefined' && window.location?.origin
+        ? `${window.location.origin}${window.location.pathname}#kavi-sammelan`
+        : 'https://maninagendrasinghfoundation.in/#kavi-sammelan';
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const el = document.createElement('textarea');
+      el.value = url;
+      el.setAttribute('readonly', '');
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+    }
+    setCopiedTopLiveLink(true);
+    window.setTimeout(() => setCopiedTopLiveLink(false), 2400);
+  };
 
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -233,6 +256,54 @@ function AppContent() {
         <div key={currentPage} className="page-transition-enter">
           {currentPage === 'home' && (
             <>
+              <div className="bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#1A237E] text-white border-b-2 border-[#FFB300] shadow-md">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+                  <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold tracking-wider shrink-0">
+                      <span className="inline-flex h-2 w-2 rounded-full bg-[#DC2626] animate-pulse" aria-hidden="true" />
+                      LIVE
+                    </span>
+                    <p
+                      className={`text-xs sm:text-sm font-bold text-white leading-snug ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {lang === 'hi'
+                        ? 'भव्य कवि सम्मेलन (अटल जी जन्म जयंती · 25 दिसंबर 2026, अटल पथ नरसिंहपुर) — प्रारंभ होने वाला है!'
+                        : 'Grand Kavi Sammelan (Atal Jayanti · 25 Dec 2026, Atal Path Narsinghpur) — Starting Shortly!'}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => navigateToHash('#kavi-sammelan')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#FFB300] hover:bg-[#FFA000] text-[#1A237E] text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{lang === 'hi' ? 'यहीं लाइव देखें' : 'Watch Live Here'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyTopLiveLink()}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      {copiedTopLiveLink ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#86EFAC]" aria-hidden="true" />
+                          <span>{lang === 'hi' ? 'कॉपी हुआ!' : 'Copied!'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{lang === 'hi' ? 'लिंक कॉपी' : 'Copy Link'}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               <HeroAndStats
                 lang={lang}
                 onOpenDonateModal={() => openDonationModal('general-fund')}
