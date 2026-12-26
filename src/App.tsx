@@ -90,7 +90,7 @@ function AppContent() {
     nonce: number;
   } | null>(null);
   const [highlightEventReq, setHighlightEventReq] = useState<{
-    id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
+    id: 'monu-bhaiya-jayanti' | 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     nonce: number;
   } | null>(null);
 
@@ -147,6 +147,7 @@ function AppContent() {
       if (page === 'khel-mahotsav' && subAnchor) {
         setKhelTournamentReq({ id: subAnchor, nonce: Date.now() });
       } else if (
+        subAnchor === 'monu-bhaiya-jayanti' ||
         subAnchor === 'kavi-sammelan' ||
         subAnchor === 'blood-physio' ||
         subAnchor === 'tennis-cricket'

@@ -91,6 +91,7 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
     const hash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
     // Skip the welcome popup when a visitor arrives directly via a shared event deep-link
     if (
+      hash === 'monu-bhaiya-jayanti' ||
       hash === 'kavi-sammelan' ||
       hash === 'blood-physio' ||
       hash === 'tennis-cricket' ||
@@ -171,14 +172,14 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
   };
 
   const handleGoToSewaSaptahEvent = (
-    eventId: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket'
+    eventId: 'monu-bhaiya-jayanti' | 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket'
   ) => {
     setIsOpen(false);
     navigateToHash(`#${eventId}`);
   };
 
   const sewaSaptahEvents: {
-    id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
+    id: 'monu-bhaiya-jayanti' | 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     titleHi: string;
     titleEn: string;
     dateHi: string;
@@ -186,19 +187,27 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
     tone: 'saffron' | 'crimson' | 'emerald';
   }[] = [
     {
+      id: 'monu-bhaiya-jayanti',
+      titleHi: 'मोनू भैया जन्म जयंती समारोह — संपूर्ण कार्यक्रम रूपरेखा (मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी)',
+      titleEn: 'Monu Bhaiya Birth Anniversary — Full Schedule (Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji)',
+      dateHi: '28 दिसंबर 2026 (सोमवार) · प्रातः 9:00 से दोपहर 1:00 बजे तक',
+      dateEn: '28 Dec 2026 (Monday) · 9:00 AM – 1:00 PM',
+      tone: 'saffron',
+    },
+    {
       id: 'blood-physio',
       titleHi: 'रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर (शासकीय अस्पताल, गोटेगांव)',
       titleEn: 'Blood Donation & Free Physiotherapy Camp (Govt. Hospital, Gotegaon)',
-      dateHi: '28 दिसंबर 2026 · सुबह 10:00 बजे से',
-      dateEn: '28 Dec 2026 · 10:00 AM onwards',
+      dateHi: '28 दिसंबर 2026 · सुबह 10:00 बजे से (मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी)',
+      dateEn: '28 Dec 2026 · 10:00 AM (Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji)',
       tone: 'crimson',
     },
     {
       id: 'tennis-cricket',
       titleHi: 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (₹2 लाख विजेता · मिनी स्टेडियम, गोटेगांव)',
       titleEn: 'Grand Tennis Ball Cricket Tournament (₹2 Lakh Winner · Gotegaon)',
-      dateHi: '28 दिसंबर 2026 · सुबह 11:00 बजे से (16 टीमें)',
-      dateEn: '28 Dec 2026 · 11:00 AM onwards (16 Teams)',
+      dateHi: '28 दिसंबर 2026 · दोपहर 1:00 बजे से शुभारंभ (16 टीमें)',
+      dateEn: '28 Dec 2026 · 1:00 PM Inauguration (16 Teams)',
       tone: 'emerald',
     },
   ];

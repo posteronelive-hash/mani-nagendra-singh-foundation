@@ -27,12 +27,13 @@ interface HighlightsAndUpdatesSectionProps {
   onVolunteerForEvent: (eventTitle: string) => void;
   onExploreSports: () => void;
   externalEventRequest?: {
-    id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
+    id: 'monu-bhaiya-jayanti' | 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     nonce: number;
   } | null;
 }
 
 type HighlightModalKey =
+  | 'monu-bhaiya-jayanti'
   | 'kavi-sammelan'
   | 'blood-physio'
   | 'tennis-cricket'
@@ -40,6 +41,7 @@ type HighlightModalKey =
   | 'hockey'
   | null;
 
+const MONU_JAYANTI_SCHEDULE_POSTER = '/assets/events/monu-bhaiya-jayanti-schedule-2026.jpg';
 const KAVI_SAMMELAN_POSTER = '/assets/events/kavi-sammelan-2026.jpg';
 const ATAL_JAYANTI_POSTER = '/assets/events/atal-jayanti-schedule-2026.jpg';
 /** Active Facebook Live video URL embedded directly inside the website */
@@ -201,15 +203,84 @@ export function HighlightsAndUpdatesSection({
           'Shri Guru Saxena Ji (Santh Narsinghpuri) — Hasya Samrat',
         ];
 
+  const monuJayantiDaySchedule =
+    lang === 'hi'
+      ? [
+          {
+            time: 'सुबह 9:00 बजे',
+            title: 'पुष्पांजलि एवं श्रद्धांजलि',
+            detail: 'मोनू भैया के स्मृति स्थल पर',
+          },
+          {
+            time: 'सुबह 9:30 बजे',
+            title: 'पूजन एवं प्रतिमा माल्यार्पण',
+            detail: 'श्री देव ठाकुर बाबा मंदिर प्रांगण',
+          },
+          {
+            time: 'सुबह 10:00 बजे',
+            title: 'रक्तदान एवं फिजियोथैरेपी शिविर शुभारंभ',
+            detail: 'मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, म.प्र. शासन',
+          },
+          {
+            time: 'दोपहर 1:00 बजे',
+            title: 'टेनिस बॉल क्रिकेट टूर्नामेंट शुभारंभ',
+            detail: 'मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, म.प्र. शासन',
+          },
+        ]
+      : [
+          {
+            time: '9:00 AM',
+            title: 'Pushpanjali & Floral Tribute',
+            detail: 'At Monu Bhaiya Memorial Site',
+          },
+          {
+            time: '9:30 AM',
+            title: 'Poojan & Statue Garlanding',
+            detail: 'Shri Dev Thakur Baba Mandir Premises',
+          },
+          {
+            time: '10:00 AM',
+            title: 'Blood Donation & Physiotherapy Camp Inauguration',
+            detail: 'Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji, Cabinet Minister, Govt. of M.P.',
+          },
+          {
+            time: '1:00 PM',
+            title: 'Tennis Ball Cricket Tournament Inauguration',
+            detail: 'Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji, Cabinet Minister, Govt. of M.P.',
+          },
+        ];
+
+  const monuJayantiHighlights =
+    lang === 'hi'
+      ? [
+          'सुबह 9:00 बजे — मोनू भैया के स्मृति स्थल पर पुष्पांजलि एवं श्रद्धांजलि।',
+          'सुबह 9:30 बजे — श्री देव ठाकुर बाबा मंदिर प्रांगण में पूजन एवं मोनू भैया की प्रतिमा पर माल्यार्पण।',
+          'सुबह 10:00 बजे — रक्तदान एवं फिजियोथैरेपी शिविर का शुभारंभ। मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन।',
+          'दोपहर 1:00 बजे — टेनिस बॉल क्रिकेट टूर्नामेंट का शुभारंभ। मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन।',
+          'आप सभी क्षेत्रवासियों, शुभचिंतकों एवं स्नेहीजनों से सादर आग्रह है कि कार्यक्रम में उपस्थित होकर अपनी श्रद्धा-सुमन अर्पित करें।',
+        ]
+      : [
+          '9:00 AM — Floral tribute (Pushpanjali) at Monu Bhaiya Memorial Site.',
+          '9:30 AM — Poojan and garlanding of Monu Bhaiya’s statue at Shri Dev Thakur Baba Mandir premises.',
+          '10:00 AM — Inauguration of Blood Donation & Free Physiotherapy Camp. Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji, Cabinet Minister, Govt. of Madhya Pradesh.',
+          '1:00 PM — Inauguration of Grand Tennis Ball Cricket Tournament. Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji, Cabinet Minister, Govt. of Madhya Pradesh.',
+          'All citizens, well-wishers, and friends are cordially invited to attend and offer their tributes.',
+        ];
+
+  const monuJayantiShareText =
+    'स्नेह, सेवा और संस्कारों के प्रतीक, जन-जन के लाडले मोनू भैया की जन्म जयंती पर सादर नमन।\n\nकीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के पावन अवसर पर दिनांक 28 दिसंबर 2026 (सोमवार) को मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में श्रद्धांजलि एवं सेवा के विभिन्न कार्यक्रम आयोजित किए जा रहे हैं।\n\n📍 कार्यक्रम विवरण\n\n🕘 सुबह 9:00 बजे – मोनू भैया के स्मृति स्थल पर पुष्पांजलि एवं श्रद्धांजलि।\n🕤 सुबह 9:30 बजे – श्री देव ठाकुर बाबा मंदिर प्रांगण में पूजन एवं मोनू भैया की प्रतिमा पर माल्यार्पण।\n🕙 सुबह 10:00 बजे – रक्तदान एवं फिजियोथैरेपी शिविर का शुभारंभ।\nमुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन।\n🕐 दोपहर 1:00 बजे – टेनिस बॉल क्रिकेट टूर्नामेंट का शुभारंभ।\nमुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन।\n\nआपकी उपस्थिति ही मोनू भैया के प्रति सच्ची श्रद्धांजलि होगी।\n#मोनूभैया_जन्मजयंती #मणिनागेंद्रसिंहफाउंडेशन';
+
   const bloodPhysioHighlights =
     lang === 'hi'
       ? [
+          'मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन',
           'रक्तदान शिविर — आपका एक यूनिट खून किसी की जिंदगी बचा सकता है',
           'निःशुल्क फिजियोथेरेपी परामर्श शिविर (ओम फिजियोथेरेपी क्लिनिक, गोटेगांव के सहयोग से)',
           'आयोजक: मणि नागेंद्र सिंह फाउंडेशन एवं मोनू भैया मित्र मंडल',
           'दिनांक: 28 दिसंबर 2026 (सोमवार) · समय: प्रातः 10:00 बजे से · शासकीय सामुदायिक स्वास्थ्य केंद्र, गोटेगांव',
         ]
       : [
+          'Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji, Cabinet Minister, Govt. of Madhya Pradesh',
           'Blood Donation Camp — One unit of blood can save a precious life',
           'Free Physiotherapy Consultation Camp (in collaboration with Om Physiotherapy Clinic, Gotegaon)',
           'Organizers: Mani Nagendra Singh Foundation & Monu Bhaiya Mitra Mandal',
@@ -235,35 +306,45 @@ export function HighlightsAndUpdatesSection({
     'श्रद्धेय भारत रत्न एवं पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की 102वीं जयंती के अवसर पर 25 दिसंबर 2026 को रात्रि में अटल पथ, नरसिंहपुर में मणिनागेंद्र सिंह फाउंडेशन द्वारा आयोजित विराट कवि सम्मेलन सफलतापूर्वक संपन्न हुआ।\n\nइस अवसर पर पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल ने शामिल होकर कवियों का सम्मान किया और उनकी ओजस्वी एवं भावपूर्ण काव्य प्रस्तुतियों का आनंद लिया। साहित्य, संस्कृति और राष्ट्रभावना से ओतप्रोत यह आयोजन अत्यंत आनंददायी एवं प्रेरणादायी रहा।\n\nसंपूर्ण रिकॉर्डिंग एवं 24 फ़ोटो देखने के लिए वेबसाइट खोलें:\n#अटल_बिहारी_वाजपेयी #मणिनागेंद्र_सिंह_फाउंडेशन';
 
   const bloodPhysioShareText =
-    '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏\n\nमोनू भैया हमेशा कहते थे - "जीवन का असली मतलब दूसरों के काम आना है।"\nउनकी पुण्य स्मृति में *रक्तदान शिविर एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर* का आयोजन (ओम फिजियोथेरेपी क्लिनिक एवं मोनू भैया मित्र मंडल के सहयोग से):\n\n📍 स्थान: शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव\n🗓️ दिनांक: 28 दिसंबर 2026 (सोमवार)\n⏰ समय: सुबह 10:00 बजे से\n📌 जिला: नरसिंहपुर\n\nरक्तदान महादान — रक्तदान करें, जीवन बचाएं।\nMiss U भैया... आप हमेशा हमारे दिलों में रहोगे ❤️🕊️';
+    '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏\n\nमोनू भैया हमेशा कहते थे - "जीवन का असली मतलब दूसरों के काम आना है।"\nउनकी पुण्य स्मृति में *रक्तदान शिविर एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर* का आयोजन (ओम फिजियोथेरेपी क्लिनिक एवं मोनू भैया मित्र मंडल के सहयोग से):\n\n⭐ मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन\n📍 स्थान: शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव\n🗓️ दिनांक: 28 दिसंबर 2026 (सोमवार)\n⏰ समय: सुबह 10:00 बजे से शुभारंभ\n📌 जिला: नरसिंहपुर\n\nरक्तदान महादान — रक्तदान करें, जीवन बचाएं।\n#मोनूभैया_जन्मजयंती #मणिनागेंद्रसिंहफाउंडेशन';
 
   const tennisCricketHighlights =
     lang === 'hi'
       ? [
+          'मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन',
           '16 टीमों का महा मुकाबला — विजेता: ₹2,00,000/- नगद पुरस्कार एवं ट्रॉफी · उपविजेता: ₹1,00,000/- नगद पुरस्कार एवं ट्रॉफी',
-          'शुभारंभ: 28 दिसंबर 2026 (सोमवार), सुबह 11:00 बजे · स्थान: नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)',
+          'शुभारंभ: 28 दिसंबर 2026 (सोमवार), दोपहर 1:00 बजे · स्थान: नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)',
           'अनिवार्य नियम: सभी खिलाड़ियों को निर्धारित खेल किट में आना अनिवार्य है',
           'संपर्क सूत्र: 8770863566, 8103707790, 9131976900 · आयोजक: मणिनागेंद्र सिंह फाउंडेशन, सहयोग क्रीड़ा मंडल गोटेगांव एवं मोनू भैया मित्र मंडल',
           'इसी दिन प्रातः 10:00 बजे से नई शासकीय अस्पताल गोटेगांव में एक दिवसीय फिजियोथेरेपी शिविर (डॉ. नसरिन खान साहू, डॉ. ओमनारायण साहू) एवं विशाल रक्तदान शिविर भी आयोजित है',
         ]
       : [
+          'Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji, Cabinet Minister, Govt. of Madhya Pradesh',
           '16-Team Grand Championship — Winner: ₹2,00,000 Cash Prize & Trophy · Runner-Up: ₹1,00,000 Cash Prize & Trophy',
-          'Inauguration: 28 December 2026 (Monday), 11:00 AM · Venue: Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Dist. Narsinghpur (M.P.)',
+          'Inauguration: 28 December 2026 (Monday), 1:00 PM · Venue: Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Dist. Narsinghpur (M.P.)',
           'Mandatory Rule: All players must arrive in proper sports kit',
           'Contacts: 8770863566, 8103707790, 9131976900 · Organizers: Mani Nagendra Singh Foundation, Sahyog Kreeda Mandal Gotegaon & Monu Bhaiya Mitra Mandal',
           'Jointly on the same day from 10:00 AM at New Govt. Hospital Gotegaon: One-day Physiotherapy Camp (Dr. Nasreen Khan Sahu, Dr. Omnarayan Sahu) & Mega Blood Donation Camp',
         ];
 
   const tennisCricketShareText =
-    '🏏 विशाल टेनिस बॉल क्रिकेट टूर्नामेंट — आप सभी का हार्दिक स्वागत है! 🏏\n\nकीर्तिशेष मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर\n*16 टीमों का महा मुकाबला*\n\n🏆 विजेता: ₹2,00,000/- नगद पुरस्कार एवं ट्रॉफी\n🥈 उपविजेता: ₹1,00,000/- नगद पुरस्कार एवं ट्रॉफी\n\n🗓️ शुभारंभ: 28 दिसंबर 2026 (सोमवार), सुबह 11:00 बजे\n📍 स्थान: नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)\n👕 नोट: सभी खिलाड़ियों को किट में आना अनिवार्य है\n📞 संपर्क: 8770863566, 8103707790, 9131976900\n\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन, सहयोग क्रीड़ा मंडल गोटेगांव एवं मोनू भैया मित्र मंडल';
+    '🏏 विशाल टेनिस बॉल क्रिकेट टूर्नामेंट — आप सभी का हार्दिक स्वागत है! 🏏\n\nकीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर\n*16 टीमों का महा मुकाबला*\n\n⭐ मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन\n🏆 विजेता: ₹2,00,000/- नगद पुरस्कार एवं ट्रॉफी\n🥈 उपविजेता: ₹1,00,000/- नगद पुरस्कार एवं ट्रॉफी\n\n🗓️ शुभारंभ: 28 दिसंबर 2026 (सोमवार), दोपहर 1:00 बजे\n📍 स्थान: नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)\n👕 नोट: सभी खिलाड़ियों को किट में आना अनिवार्य है\n📞 संपर्क: 8770863566, 8103707790, 9131976900\n\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन, सहयोग क्रीड़ा मंडल गोटेगांव एवं मोनू भैया मित्र मंडल\n#मोनूभैया_जन्मजयंती #मणिनागेंद्रसिंहफाउंडेशन';
 
   const triggerShare = async (
-    key: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket'
+    key: 'monu-bhaiya-jayanti' | 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket'
   ) => {
     setShareBusyKey(key);
     try {
       const payload =
-        key === 'kavi-sammelan'
+        key === 'monu-bhaiya-jayanti'
+          ? {
+              title: 'मोनू भैया जन्म जयंती समारोह — 28 दिसंबर 2026',
+              text: monuJayantiShareText,
+              imageUrl: MONU_JAYANTI_SCHEDULE_POSTER,
+              fileName: 'monu-bhaiya-jayanti-28-dec-2026.jpg',
+              pageHash: 'monu-bhaiya-jayanti',
+            }
+          : key === 'kavi-sammelan'
           ? {
               title: 'विराट कवि सम्मेलन — अटल जी 102वीं जयंती (25 दिसंबर 2026)',
               text: kaviShareText,
@@ -455,11 +536,165 @@ export function HighlightsAndUpdatesSection({
                 </h3>
               </div>
               <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#1A237E] text-[#FFE082] text-xs font-bold whitespace-nowrap">
-                {lang === 'hi' ? '2 प्रमुख आगामी कार्यक्रम' : '2 Featured Upcoming Programs'}
+                {lang === 'hi' ? '28 दिसंबर · संपूर्ण कार्यक्रम रूपरेखा' : '28 Dec · Full Schedule & Sewa Events'}
               </span>
             </div>
 
             <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              {/* FEATURED FULL-DAY SCHEDULE CARD: 28 DEC 2026 MONU BHAIYA BIRTH ANNIVERSARY */}
+              <article className="lg:col-span-2 bg-gradient-to-br from-[#FFFBEB] via-white to-[#FEF2F2] border-2 border-[#FFB300] ring-1 ring-[#E65100]/25 shadow-[0_10px_28px_-12px_rgba(185,28,28,0.28)] rounded-xl overflow-hidden transition-all duration-150 hover:border-[#E65100]">
+                <div className="h-2 w-full bg-gradient-to-r from-[#1A237E] via-[#E65100] to-[#FFB300]" />
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxState({
+                        photos: [
+                          {
+                            src: MONU_JAYANTI_SCHEDULE_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) जन्म जयंती समारोह — 28 दिसंबर 2026 संपूर्ण कार्यक्रम'
+                                : 'Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya) Birth Anniversary — 28 Dec 2026 Full Schedule',
+                            subCaption:
+                              lang === 'hi'
+                                ? 'मुख्य अतिथि: माननीय श्री प्रहलाद सिंह पटेल जी, कैबिनेट मंत्री, मध्यप्रदेश शासन'
+                                : 'Chief Guest: Hon’ble Shri Prahlad Singh Patel Ji, Cabinet Minister, Govt. of M.P.',
+                            downloadName: 'monu-bhaiya-jayanti-28-dec-2026.jpg',
+                          },
+                          {
+                            src: BLOOD_PHYSIO_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
+                                : 'Blood Donation & Free Physiotherapy Camp Poster',
+                            downloadName: 'monu-bhaiya-blood-donation-28-dec-2026.jpg',
+                          },
+                          {
+                            src: TENNIS_CRICKET_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर (दोपहर 1:00 बजे शुभारंभ)'
+                                : 'Grand Tennis Ball Cricket Tournament Poster (1:00 PM Inauguration)',
+                            downloadName: 'monu-bhaiya-cricket-28-dec-2026.jpg',
+                          },
+                        ],
+                        index: 0,
+                      })
+                    }
+                    className="lg:col-span-5 block w-full bg-[#FFFDF5] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-[#FFB300]/35 cursor-zoom-in flex items-center justify-center p-2"
+                    aria-label={lang === 'hi' ? 'निमंत्रण पत्र बड़ा देखें' : 'Enlarge invitation poster'}
+                  >
+                    <img
+                      src={MONU_JAYANTI_SCHEDULE_POSTER}
+                      alt={
+                        lang === 'hi'
+                          ? 'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) जन्म जयंती समारोह — 28 दिसंबर 2026 कार्यक्रम रूपरेखा'
+                          : 'Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya) Birth Anniversary — 28 Dec 2026 Schedule Poster'
+                      }
+                      className="w-full max-h-[520px] object-contain rounded-md hover:scale-[1.01] transition-transform duration-200"
+                    />
+                  </button>
+
+                  <div className="lg:col-span-7 p-6 flex flex-col justify-between gap-4">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                        <span className="inline-flex items-center gap-1 font-extrabold tracking-wider text-[#B91C1C]">
+                          <HeartHandshake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          {lang === 'hi' ? 'सादर आमंत्रण · 28 दिसंबर 2026 (सोमवार)' : 'OFFICIAL SCHEDULE · 28 DEC 2026 (MON)'}
+                        </span>
+                      </div>
+
+                      <h3
+                        className={`mt-2 text-xl sm:text-2xl font-extrabold text-[#1A237E] leading-snug ${
+                          lang === 'hi' ? 'font-devanagari' : ''
+                        }`}
+                      >
+                        {lang === 'hi'
+                          ? 'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) जन्म जयंती समारोह'
+                          : 'Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya) Birth Anniversary'}
+                      </h3>
+
+                      <p
+                        className={`mt-2 text-xs sm:text-sm text-stone-700 leading-relaxed ${
+                          lang === 'hi' ? 'font-devanagari' : ''
+                        }`}
+                      >
+                        {lang === 'hi'
+                          ? 'स्नेह, सेवा और संस्कारों के प्रतीक, जन-जन के लाडले मोनू भैया की जन्म जयंती के पावन अवसर पर मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में श्रद्धांजलि एवं सेवा के निम्नलिखित कार्यक्रम आयोजित किए जा रहे हैं।'
+                          : 'On the sacred birth anniversary of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya), Mani Nagendra Singh Foundation is organizing the following tribute and service programs on 28 December 2026.'}
+                      </p>
+
+                      <ul
+                        className={`mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs ${
+                          lang === 'hi' ? 'font-devanagari' : ''
+                        }`}
+                      >
+                        {monuJayantiDaySchedule.map((slot) => (
+                          <li
+                            key={slot.time}
+                            className="rounded-lg bg-white border border-[#FFB300]/55 px-3 py-2.5 shadow-2xs"
+                          >
+                            <p className="font-extrabold text-[#B91C1C] tabular-nums inline-flex items-center gap-1">
+                              <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>{slot.time}</span>
+                            </p>
+                            <p className="mt-0.5 font-bold text-[#1A237E] text-sm leading-snug">
+                              {slot.title}
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-stone-600 leading-snug">
+                              {slot.detail}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <p className="mt-3 text-xs font-semibold text-[#1A237E]">
+                        {lang === 'hi'
+                          ? 'आपकी उपस्थिति ही मोनू भैया के प्रति सच्ची श्रद्धांजलि होगी। #मोनूभैया_जन्मजयंती #मणिनागेंद्रसिंहफाउंडेशन'
+                          : 'Your gracious presence will be the truest tribute to Monu Bhaiya. #MonuBhaiya_JanmJayanti'}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveModal('monu-bhaiya-jayanti')}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#E65100] hover:bg-[#BF360C] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                      >
+                        <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                        <span>{lang === 'hi' ? 'पूरा संदेश व निमंत्रण' : 'Full Message & Invite'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setBloodRegOpen(true)}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                      >
+                        <Droplets className="w-4 h-4" aria-hidden="true" />
+                        <span>{lang === 'hi' ? 'रक्तदान रजिस्ट्रेशन' : 'Donate Blood'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={shareBusyKey === 'monu-bhaiya-jayanti'}
+                        onClick={() => void triggerShare('monu-bhaiya-jayanti')}
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>
+                          {shareBusyKey === 'monu-bhaiya-jayanti'
+                            ? lang === 'hi'
+                              ? 'तैयार हो रहा...'
+                              : 'Preparing...'
+                            : lang === 'hi'
+                              ? 'पोस्टर सहित शेयर'
+                              : 'Share w/ Image'}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
               {/* EVENT 1: MONU BHAIYA JANMJAYANTI BLOOD DONATION & FREE PHYSIOTHERAPY CAMP - 28 DEC 2026 */}
             <article className="lg:col-span-2 bg-gradient-to-br from-[#FEF2F2] via-white to-[#FFF7ED] border-2 border-[#DC2626]/35 ring-1 ring-[#DC2626]/15 shadow-[0_8px_24px_-12px_rgba(185,28,28,0.25)] rounded-xl overflow-hidden transition-all duration-150 hover:border-[#B91C1C]">
               <div className="h-1.5 w-full bg-gradient-to-r from-[#B91C1C] via-[#E65100] to-[#1A237E]" />
@@ -605,7 +840,7 @@ export function HighlightsAndUpdatesSection({
                       <span aria-hidden="true" className="text-stone-400">·</span>
                       <span className="inline-flex items-center gap-1 text-stone-600 font-semibold">
                         <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
-                        {lang === 'hi' ? 'सुबह 11:00 बजे से (शुभारंभ)' : '11:00 AM onwards'}
+                        {lang === 'hi' ? 'दोपहर 1:00 बजे से (शुभारंभ)' : '1:00 PM onwards'}
                       </span>
                     </div>
 
@@ -1139,7 +1374,11 @@ export function HighlightsAndUpdatesSection({
                         : 'text-[#E65100]'
                 }`}
               >
-                {activeModal === 'kavi-sammelan'
+                {activeModal === 'monu-bhaiya-jayanti'
+                  ? lang === 'hi'
+                    ? 'मोनू भैया जन्म जयंती समारोह · 28 दिसंबर 2026 (सोमवार)'
+                    : 'MONU BHAIYA JAYANTI · 28 Dec 2026 (Monday)'
+                  : activeModal === 'kavi-sammelan'
                   ? lang === 'hi'
                     ? 'संपन्न कार्यक्रम · 25 दिसंबर 2026 (अटल जी जन्म जयंती)'
                     : 'COMPLETED · 25 Dec 2026 (Atal Jayanti)'
@@ -1343,6 +1582,7 @@ export function HighlightsAndUpdatesSection({
 
               <div
                 className={`rounded-lg overflow-hidden border border-stone-200 mb-5 ${
+                  activeModal === 'monu-bhaiya-jayanti' ||
                   activeModal === 'kavi-sammelan' ||
                   activeModal === 'blood-physio' ||
                   activeModal === 'tennis-cricket'
@@ -1353,7 +1593,37 @@ export function HighlightsAndUpdatesSection({
                 <button
                   type="button"
                   onClick={() => {
-                    if (activeModal === 'kavi-sammelan') {
+                    if (activeModal === 'monu-bhaiya-jayanti') {
+                      setLightboxState({
+                        photos: [
+                          {
+                            src: MONU_JAYANTI_SCHEDULE_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'मोनू भैया जन्म जयंती समारोह — 28 दिसंबर 2026 संपूर्ण कार्यक्रम'
+                                : 'Monu Bhaiya Birth Anniversary — 28 Dec 2026 Full Schedule',
+                            downloadName: 'monu-bhaiya-jayanti-28-dec-2026.jpg',
+                          },
+                          {
+                            src: BLOOD_PHYSIO_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
+                                : 'Blood Donation & Free Physiotherapy Camp Poster',
+                            downloadName: 'monu-bhaiya-blood-donation-28-dec-2026.jpg',
+                          },
+                          {
+                            src: TENNIS_CRICKET_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर'
+                                : 'Grand Tennis Ball Cricket Tournament Poster',
+                            downloadName: 'monu-bhaiya-cricket-28-dec-2026.jpg',
+                          },
+                        ],
+                        index: 0,
+                      });
+                    } else if (activeModal === 'kavi-sammelan') {
                       openKaviLightbox(KAVI_SAMMELAN_GALLERY.length);
                     } else if (activeModal === 'blood-physio') {
                       setLightboxState({
@@ -1450,39 +1720,46 @@ export function HighlightsAndUpdatesSection({
                 >
                   <img
                     src={
-                      activeModal === 'kavi-sammelan'
-                        ? ATAL_JAYANTI_POSTER
-                        : activeModal === 'blood-physio'
-                          ? BLOOD_PHYSIO_POSTER
-                          : activeModal === 'tennis-cricket'
-                            ? TENNIS_CRICKET_POSTER
-                            : activeModal === 'kabaddi'
-                              ? FOUNDATION_IMAGES.proKabaddi
-                              : '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg'
+                      activeModal === 'monu-bhaiya-jayanti'
+                        ? MONU_JAYANTI_SCHEDULE_POSTER
+                        : activeModal === 'kavi-sammelan'
+                          ? ATAL_JAYANTI_POSTER
+                          : activeModal === 'blood-physio'
+                            ? BLOOD_PHYSIO_POSTER
+                            : activeModal === 'tennis-cricket'
+                              ? TENNIS_CRICKET_POSTER
+                              : activeModal === 'kabaddi'
+                                ? FOUNDATION_IMAGES.proKabaddi
+                                : '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg'
                     }
                     alt={
-                      activeModal === 'kavi-sammelan'
+                      activeModal === 'monu-bhaiya-jayanti'
                         ? lang === 'hi'
-                          ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह पोस्टर'
-                          : 'Atal Bihari Vajpayee Ji Birth Anniversary Schedule Poster'
-                        : activeModal === 'blood-physio'
+                          ? 'मोनू भैया जन्म जयंती समारोह — 28 दिसंबर 2026 निमंत्रण पत्र'
+                          : 'Monu Bhaiya Birth Anniversary — 28 Dec 2026 Invitation Poster'
+                        : activeModal === 'kavi-sammelan'
                           ? lang === 'hi'
-                            ? 'मोनू भैया जन्मजयंती रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
-                            : 'Monu Bhaiya Blood Donation & Free Physiotherapy Camp Poster'
-                          : activeModal === 'tennis-cricket'
+                            ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह पोस्टर'
+                            : 'Atal Bihari Vajpayee Ji Birth Anniversary Schedule Poster'
+                          : activeModal === 'blood-physio'
                             ? lang === 'hi'
-                              ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर'
-                              : 'Grand Tennis Ball Cricket Tournament Poster'
-                            : activeModal === 'kabaddi'
+                              ? 'मोनू भैया जन्मजयंती रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
+                              : 'Monu Bhaiya Blood Donation & Free Physiotherapy Camp Poster'
+                            : activeModal === 'tennis-cricket'
                               ? lang === 'hi'
-                                ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट'
-                                : 'National Pro Kabaddi Tournament'
-                              : lang === 'hi'
-                                ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
-                                : 'Vidhayak Cup State Level Hockey Tournament'
+                                ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर'
+                                : 'Grand Tennis Ball Cricket Tournament Poster'
+                              : activeModal === 'kabaddi'
+                                ? lang === 'hi'
+                                  ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट'
+                                  : 'National Pro Kabaddi Tournament'
+                                : lang === 'hi'
+                                  ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
+                                  : 'Vidhayak Cup State Level Hockey Tournament'
                     }
                     referrerPolicy="no-referrer"
                     className={
+                      activeModal === 'monu-bhaiya-jayanti' ||
                       activeModal === 'kavi-sammelan' ||
                       activeModal === 'blood-physio' ||
                       activeModal === 'tennis-cricket'
@@ -1521,75 +1798,125 @@ export function HighlightsAndUpdatesSection({
                   lang === 'hi' ? 'font-devanagari' : ''
                 }`}
               >
-                {activeModal === 'kavi-sammelan'
+                {activeModal === 'monu-bhaiya-jayanti'
                   ? lang === 'hi'
-                    ? 'भारत रत्न अटल बिहारी वाजपेयी जी की जन्म जयंती: विभिन्न लोकार्पण एवं कवि सम्मेलन'
-                    : 'Atal Bihari Vajpayee Ji Birth Anniversary: Inaugurations & Grand Kavi Sammelan'
-                  : activeModal === 'blood-physio'
+                    ? 'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) जन्म जयंती समारोह'
+                    : 'Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya) Birth Anniversary'
+                  : activeModal === 'kavi-sammelan'
                     ? lang === 'hi'
-                      ? '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏'
-                      : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp'
-                    : activeModal === 'tennis-cricket'
+                      ? 'भारत रत्न अटल बिहारी वाजपेयी जी की जन्म जयंती: विभिन्न लोकार्पण एवं कवि सम्मेलन'
+                      : 'Atal Bihari Vajpayee Ji Birth Anniversary: Inaugurations & Grand Kavi Sammelan'
+                    : activeModal === 'blood-physio'
                       ? lang === 'hi'
-                        ? '🏏 विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (मोनू भैया जन्मजयंती)'
-                        : 'Grand Tennis Ball Cricket Tournament (Monu Bhaiya Birth Anniversary)'
-                      : activeModal === 'kabaddi'
+                        ? '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏'
+                        : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp'
+                      : activeModal === 'tennis-cricket'
                         ? lang === 'hi'
-                          ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट (20 से 23 जनवरी)'
-                          : 'National Pro Kabaddi Tournament (20th – 23rd January)'
-                        : lang === 'hi'
-                          ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
-                          : 'Vidhayak Cup State Level Hockey Tournament'}
+                          ? '🏏 विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (मोनू भैया जन्मजयंती)'
+                          : 'Grand Tennis Ball Cricket Tournament (Monu Bhaiya Birth Anniversary)'
+                        : activeModal === 'kabaddi'
+                          ? lang === 'hi'
+                            ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट (20 से 23 जनवरी)'
+                            : 'National Pro Kabaddi Tournament (20th – 23rd January)'
+                          : lang === 'hi'
+                            ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
+                            : 'Vidhayak Cup State Level Hockey Tournament'}
               </h3>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-stone-600">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#E65100]" aria-hidden="true" />
                   <span>
-                    {activeModal === 'kavi-sammelan'
+                    {activeModal === 'monu-bhaiya-jayanti'
                       ? lang === 'hi'
-                        ? 'अटल पथ, नरसिंहपुर (म.प्र.)'
-                        : 'Atal Path, Narsinghpur (M.P.)'
-                      : activeModal === 'blood-physio'
+                        ? 'गोटेगांव, जिला नरसिंहपुर (म.प्र.)'
+                        : 'Gotegaon, Dist. Narsinghpur (M.P.)'
+                      : activeModal === 'kavi-sammelan'
                         ? lang === 'hi'
-                          ? 'शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव, जिला नरसिंहपुर'
-                          : 'Govt. Community Health Center (Govt. Hospital), Gotegaon, Dist. Narsinghpur'
-                        : activeModal === 'tennis-cricket'
+                          ? 'अटल पथ, नरसिंहपुर (म.प्र.)'
+                          : 'Atal Path, Narsinghpur (M.P.)'
+                        : activeModal === 'blood-physio'
                           ? lang === 'hi'
-                            ? 'नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)'
-                            : 'Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Dist. Narsinghpur (M.P.)'
-                          : activeModal === 'kabaddi'
+                            ? 'शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव, जिला नरसिंहपुर'
+                            : 'Govt. Community Health Center (Govt. Hospital), Gotegaon, Dist. Narsinghpur'
+                          : activeModal === 'tennis-cricket'
                             ? lang === 'hi'
-                              ? 'सहयोग क्रीड़ा मंडल, गोटेगांव (जिला नरसिंहपुर)'
-                              : 'Sahyog Kreeda Mandal, Gotegaon (Dist. Narsinghpur)'
-                            : lang === 'hi'
-                              ? 'जिला मुख्यालय, नरसिंहपुर, मध्य प्रदेश'
-                              : 'District HQ, Narsinghpur, Madhya Pradesh'}
+                              ? 'नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव, जिला नरसिंहपुर (म.प्र.)'
+                              : 'Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Dist. Narsinghpur (M.P.)'
+                            : activeModal === 'kabaddi'
+                              ? lang === 'hi'
+                                ? 'सहयोग क्रीड़ा मंडल, गोटेगांव (जिला नरसिंहपुर)'
+                                : 'Sahyog Kreeda Mandal, Gotegaon (Dist. Narsinghpur)'
+                              : lang === 'hi'
+                                ? 'जिला मुख्यालय, नरसिंहपुर, मध्य प्रदेश'
+                                : 'District HQ, Narsinghpur, Madhya Pradesh'}
                   </span>
                 </span>
-                {(activeModal === 'kavi-sammelan' ||
+                {(activeModal === 'monu-bhaiya-jayanti' ||
+                  activeModal === 'kavi-sammelan' ||
                   activeModal === 'blood-physio' ||
                   activeModal === 'tennis-cricket') && (
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
                     <span>
-                      {activeModal === 'kavi-sammelan'
+                      {activeModal === 'monu-bhaiya-jayanti'
                         ? lang === 'hi'
-                          ? '25 दिसम्बर 2026 (शुक्रवार) · दोपहर 3:00 से सायं 7:00 बजे तक'
-                          : '25 December 2026 (Friday) · 3:00 PM – 7:00 PM onwards'
-                        : activeModal === 'blood-physio'
+                          ? '28 दिसम्बर 2026 (सोमवार) · प्रातः 9:00 से दोपहर 1:00 बजे तक'
+                          : '28 December 2026 (Monday) · 9:00 AM – 1:00 PM'
+                        : activeModal === 'kavi-sammelan'
                           ? lang === 'hi'
-                            ? '28 दिसम्बर 2026 (सोमवार) · सुबह 10:00 बजे से'
-                            : '28 December 2026 (Monday) · 10:00 AM onwards'
-                          : lang === 'hi'
-                            ? '28 दिसम्बर 2026 (सोमवार) · सुबह 11:00 बजे से'
-                            : '28 December 2026 (Monday) · 11:00 AM onwards'}
+                            ? '25 दिसम्बर 2026 (शुक्रवार) · दोपहर 3:00 से सायं 7:00 बजे तक'
+                            : '25 December 2026 (Friday) · 3:00 PM – 7:00 PM onwards'
+                          : activeModal === 'blood-physio'
+                            ? lang === 'hi'
+                              ? '28 दिसम्बर 2026 (सोमवार) · सुबह 10:00 बजे से'
+                              : '28 December 2026 (Monday) · 10:00 AM onwards'
+                            : lang === 'hi'
+                              ? '28 दिसम्बर 2026 (सोमवार) · दोपहर 1:00 बजे से'
+                              : '28 December 2026 (Monday) · 1:00 PM onwards'}
                     </span>
                   </span>
                 )}
               </div>
 
-              {activeModal === 'blood-physio' ? (
+              {activeModal === 'monu-bhaiya-jayanti' ? (
+                <div className="mt-4 space-y-2.5 text-sm text-stone-700 leading-relaxed font-devanagari">
+                  {lang === 'hi' ? (
+                    <>
+                      <p className="font-semibold text-[#B91C1C]">
+                        स्नेह, सेवा और संस्कारों के प्रतीक, जन-जन के लाडले मोनू भैया की जन्म जयंती पर सादर नमन।
+                      </p>
+                      <p>
+                        कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के पावन अवसर पर दिनांक{' '}
+                        <strong>28 दिसंबर 2026 (सोमवार)</strong> को मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में
+                        श्रद्धांजलि एवं सेवा के विभिन्न कार्यक्रम आयोजित किए जा रहे हैं।
+                      </p>
+                      <p>
+                        आइए, मोनू भैया की पावन स्मृतियों को नमन करते हुए उनके स्नेह, सेवा और आदर्शों को अपने
+                        जीवन में आत्मसात करें तथा सेवा के इस पुनीत संकल्प में सहभागी बनें।
+                      </p>
+                      <p className="font-bold text-[#1A237E]">
+                        आपकी उपस्थिति ही मोनू भैया के प्रति सच्ची श्रद्धांजलि होगी। #मोनूभैया_जन्मजयंती #मणिनागेंद्रसिंहफाउंडेशन
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-semibold text-[#B91C1C]">
+                        Heartfelt tribute on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya).
+                      </p>
+                      <p>
+                        On <strong>28 December 2026 (Monday)</strong>, Mani Nagendra Singh Foundation is
+                        organizing tribute and selfless service programs across Gotegaon, graced by
+                        Chief Guest <strong>Hon’ble Shri Prahlad Singh Patel Ji</strong> (Cabinet Minister,
+                        Govt. of Madhya Pradesh).
+                      </p>
+                      <p className="font-bold text-[#1A237E]">
+                        Your gracious presence will be the truest tribute to Monu Bhaiya.
+                      </p>
+                    </>
+                  )}
+                </div>
+              ) : activeModal === 'blood-physio' ? (
                 <div className="mt-4 space-y-2.5 text-sm text-stone-700 leading-relaxed font-devanagari">
                   {lang === 'hi' ? (
                     <>
@@ -1680,36 +2007,42 @@ export function HighlightsAndUpdatesSection({
 
               <div className="mt-5 pt-5 border-t border-stone-200">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                  {activeModal === 'kavi-sammelan'
+                  {activeModal === 'monu-bhaiya-jayanti'
                     ? lang === 'hi'
-                      ? 'आमंत्रित कविगण (सायं 7:00 बजे से)'
-                      : 'Invited Poets (7:00 PM onwards)'
-                    : activeModal === 'blood-physio'
+                      ? 'कार्यक्रम विवरण (28 दिसंबर 2026, सोमवार)'
+                      : 'Program Schedule (28 December 2026, Monday)'
+                    : activeModal === 'kavi-sammelan'
                       ? lang === 'hi'
-                        ? 'शिविर विवरण एवं सहयोग'
-                        : 'Camp Details & Collaboration'
-                      : activeModal === 'tennis-cricket'
+                        ? 'आमंत्रित कविगण (सायं 7:00 बजे से)'
+                        : 'Invited Poets (7:00 PM onwards)'
+                      : activeModal === 'blood-physio'
                         ? lang === 'hi'
-                          ? 'पुरस्कार, नियम, संपर्क व सह-आयोजन'
-                          : 'Prizes, Rules, Contacts & Joint Camps'
-                        : activeModal === 'kabaddi'
+                          ? 'शिविर विवरण एवं सहयोग'
+                          : 'Camp Details & Collaboration'
+                        : activeModal === 'tennis-cricket'
                           ? lang === 'hi'
-                            ? 'प्रस्तावित कार्यक्रम रूपरेखा'
-                            : 'Tournament Schedule Overview'
-                          : lang === 'hi'
-                            ? 'प्रतियोगिता की प्रमुख झलकियाँ'
-                            : 'Key Tournament Highlights'}
+                            ? 'पुरस्कार, नियम, संपर्क व सह-आयोजन'
+                            : 'Prizes, Rules, Contacts & Joint Camps'
+                          : activeModal === 'kabaddi'
+                            ? lang === 'hi'
+                              ? 'प्रस्तावित कार्यक्रम रूपरेखा'
+                              : 'Tournament Schedule Overview'
+                            : lang === 'hi'
+                              ? 'प्रतियोगिता की प्रमुख झलकियाँ'
+                              : 'Key Tournament Highlights'}
                 </h4>
                 <ul className="mt-3 space-y-2.5 text-sm text-stone-800">
-                  {(activeModal === 'kavi-sammelan'
-                    ? kaviPoets
-                    : activeModal === 'blood-physio'
-                      ? bloodPhysioHighlights
-                      : activeModal === 'tennis-cricket'
-                        ? tennisCricketHighlights
-                        : activeModal === 'kabaddi'
-                          ? kabaddiSchedule
-                          : hockeyHighlights
+                  {(activeModal === 'monu-bhaiya-jayanti'
+                    ? monuJayantiHighlights
+                    : activeModal === 'kavi-sammelan'
+                      ? kaviPoets
+                      : activeModal === 'blood-physio'
+                        ? bloodPhysioHighlights
+                        : activeModal === 'tennis-cricket'
+                          ? tennisCricketHighlights
+                          : activeModal === 'kabaddi'
+                            ? kabaddiSchedule
+                            : hockeyHighlights
                   ).map((point, idx) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <span className="font-mono text-xs font-semibold text-[#E65100] mt-0.5 tabular-nums">
@@ -1722,7 +2055,8 @@ export function HighlightsAndUpdatesSection({
               </div>
 
               <div className="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                {(activeModal === 'kavi-sammelan' ||
+                {(activeModal === 'monu-bhaiya-jayanti' ||
+                  activeModal === 'kavi-sammelan' ||
                   activeModal === 'blood-physio' ||
                   activeModal === 'tennis-cricket') ? (
                   <button
@@ -1765,7 +2099,7 @@ export function HighlightsAndUpdatesSection({
                     >
                       {lang === 'hi' ? 'सभी खेल आयोजन देखें' : 'Explore All Sports Events'}
                     </button>
-                  ) : activeModal === 'blood-physio' ? (
+                  ) : activeModal === 'monu-bhaiya-jayanti' || activeModal === 'blood-physio' ? (
                     <button
                       type="button"
                       onClick={() => {
