@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   CalendarDays,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Copy,
   Download,
   ExternalLink,
@@ -16,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { ORGANIZATION_INFO } from '../data/foundationData';
+import { PhotoLightbox } from './PhotoLightbox';
 import {
   DANGAL_OFFICIAL_POST,
   getEffectiveTournamentStatus,
@@ -53,7 +52,7 @@ export function KhelMahotsavModals({
   onVolunteerForEvent,
   onOpenGalleryForEvent,
 }: KhelMahotsavModalsProps) {
-  const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [galleryTab, setGalleryTab] = useState<GalleryTabFilter>('all');
   const [copiedDangalPost, setCopiedDangalPost] = useState(false);
   const [copiedKhokhoPost, setCopiedKhokhoPost] = useState(false);
@@ -105,7 +104,7 @@ export function KhelMahotsavModals({
 
   useEffect(() => {
     if (!modal) return;
-    setActivePhotoId(null);
+    setLightboxIndex(null);
     setCopiedDangalPost(false);
     setCopiedKhokhoPost(false);
     setCopiedTtPost(false);
@@ -124,11 +123,11 @@ export function KhelMahotsavModals({
       }
     }
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && lightboxIndex === null) onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modal, onClose]);
+  }, [modal, onClose, lightboxIndex]);
 
   if (!modal) return null;
 
@@ -649,10 +648,6 @@ export function KhelMahotsavModals({
             window.setTimeout(() => setCopiedDangalPost(false), 2400);
           };
 
-          const activeIndex = activePhotoId
-            ? filteredPhotos.findIndex((p) => p.id === activePhotoId)
-            : -1;
-
           return (
             <>
               <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
@@ -695,7 +690,7 @@ export function KhelMahotsavModals({
                       type="button"
                       onClick={() => {
                         setGalleryTab('badminton');
-                        setActivePhotoId(null);
+                        setLightboxIndex(null);
                       }}
                       className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                         galleryTab === 'badminton'
@@ -711,7 +706,7 @@ export function KhelMahotsavModals({
                       type="button"
                       onClick={() => {
                         setGalleryTab('table-tennis');
-                        setActivePhotoId(null);
+                        setLightboxIndex(null);
                       }}
                       className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                         galleryTab === 'table-tennis'
@@ -727,7 +722,7 @@ export function KhelMahotsavModals({
                       type="button"
                       onClick={() => {
                         setGalleryTab('khokho');
-                        setActivePhotoId(null);
+                        setLightboxIndex(null);
                       }}
                       className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                         galleryTab === 'khokho'
@@ -743,7 +738,7 @@ export function KhelMahotsavModals({
                       type="button"
                       onClick={() => {
                         setGalleryTab('dangal');
-                        setActivePhotoId(null);
+                        setLightboxIndex(null);
                       }}
                       className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                         galleryTab === 'dangal'
@@ -759,7 +754,7 @@ export function KhelMahotsavModals({
                       type="button"
                       onClick={() => {
                         setGalleryTab('all');
-                        setActivePhotoId(null);
+                        setLightboxIndex(null);
                       }}
                       className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                         galleryTab === 'all'
@@ -775,7 +770,7 @@ export function KhelMahotsavModals({
                       type="button"
                       onClick={() => {
                         setGalleryTab('other');
-                        setActivePhotoId(null);
+                        setLightboxIndex(null);
                       }}
                       className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                         galleryTab === 'other'
@@ -1268,105 +1263,66 @@ export function KhelMahotsavModals({
 
                 {/* Photo Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {filteredPhotos.map((photo, idx) => {
-                    const isExpanded = activePhotoId === photo.id;
-                    return (
-                      <div
-                        key={photo.id}
-                        className={`border rounded-lg overflow-hidden flex flex-col justify-between transition-colors ${
-                          isExpanded
-                            ? 'sm:col-span-2 border-[#E65100] bg-white shadow-md'
-                            : 'border-stone-200 bg-[#FAFAFA]'
-                        }`}
+                  {filteredPhotos.map((photo, idx) => (
+                    <div
+                      key={photo.id}
+                      className="border border-stone-200 bg-[#FAFAFA] hover:border-[#E65100]/60 rounded-lg overflow-hidden flex flex-col justify-between transition-colors"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setLightboxIndex(idx)}
+                        aria-label={
+                          isHi ? `${photo.titleHi} — बड़ा देखें` : `${photo.titleEn} — view full size`
+                        }
+                        className="block w-full aspect-[16/10] bg-stone-200 overflow-hidden cursor-zoom-in"
                       >
-                        <div className="relative">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setActivePhotoId((prev) => (prev === photo.id ? null : photo.id))
-                            }
-                            className={`block w-full overflow-hidden ${
-                              isExpanded
-                                ? 'bg-stone-950 max-h-[68vh] cursor-zoom-out'
-                                : 'aspect-[16/10] bg-stone-200 cursor-zoom-in'
-                            }`}
-                          >
-                            <img
-                              src={photo.src}
-                              alt={isHi ? photo.titleHi : photo.titleEn}
-                              referrerPolicy="no-referrer"
-                              className={
-                                isExpanded
-                                  ? 'w-full max-h-[68vh] object-contain mx-auto'
-                                  : 'w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-200'
-                              }
-                            />
-                          </button>
+                        <img
+                          src={photo.src}
+                          alt={isHi ? photo.titleHi : photo.titleEn}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-200"
+                        />
+                      </button>
 
-                          {isExpanded && filteredPhotos.length > 1 && (
-                            <div className="flex items-center justify-between px-3 py-2 bg-stone-900 text-white text-xs">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const prev =
-                                    filteredPhotos[
-                                      (activeIndex - 1 + filteredPhotos.length) %
-                                        filteredPhotos.length
-                                    ];
-                                  setActivePhotoId(prev.id);
-                                }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 cursor-pointer"
-                              >
-                                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                                <span>{isHi ? 'पिछली फोटो' : 'Previous'}</span>
-                              </button>
-                              <span className="font-mono tabular-nums text-white/80">
-                                {idx + 1} / {filteredPhotos.length}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const next =
-                                    filteredPhotos[(activeIndex + 1) % filteredPhotos.length];
-                                  setActivePhotoId(next.id);
-                                }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 cursor-pointer"
-                              >
-                                <span>{isHi ? 'अगली फोटो' : 'Next'}</span>
-                                <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                              </button>
-                            </div>
-                          )}
+                      <div className="p-3.5 flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold text-[#1A237E] truncate">
+                            {isHi ? photo.titleHi : photo.titleEn}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-stone-500">
+                            {isHi
+                              ? `${photo.eventHi} · ${photo.dateHi}`
+                              : `${photo.eventEn} · ${photo.dateEn}`}
+                          </p>
                         </div>
-
-                        <div className="p-3.5 flex items-center justify-between gap-3">
-                          <div className="min-w-0">
-                            <p
-                              className={`text-xs font-bold text-[#1A237E] ${
-                                isExpanded ? '' : 'truncate'
-                              }`}
-                            >
-                              {isHi ? photo.titleHi : photo.titleEn}
-                            </p>
-                            <p className="mt-0.5 text-[11px] text-stone-500">
-                              {isHi
-                                ? `${photo.eventHi} · ${photo.dateHi}`
-                                : `${photo.eventEn} · ${photo.dateEn}`}
-                            </p>
-                          </div>
-                          <a
-                            href={photo.src}
-                            download={`${photo.id}.jpg`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#1A237E] bg-white border border-stone-200 hover:border-[#1A237E] rounded transition-colors shrink-0"
-                          >
-                            <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>{isHi ? 'डाउनलोड' : 'Save'}</span>
-                          </a>
-                        </div>
+                        <a
+                          href={photo.src}
+                          download={`${photo.id}.jpg`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#1A237E] bg-white border border-stone-200 hover:border-[#1A237E] rounded transition-colors shrink-0"
+                        >
+                          <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{isHi ? 'डाउनलोड' : 'Save'}</span>
+                        </a>
                       </div>
-                    );
-                  })}
+                    </div>
+                  ))}
                 </div>
+
+                <PhotoLightbox
+                  photos={filteredPhotos.map((photo) => ({
+                    src: photo.src,
+                    caption: isHi ? photo.titleHi : photo.titleEn,
+                    subCaption: isHi
+                      ? `${photo.eventHi} · ${photo.dateHi}`
+                      : `${photo.eventEn} · ${photo.dateEn}`,
+                    downloadName: `${photo.id}.jpg`,
+                  }))}
+                  index={lightboxIndex}
+                  lang={lang}
+                  onChangeIndex={(next) => setLightboxIndex(next)}
+                  onClose={() => setLightboxIndex(null)}
+                />
 
                 <div className="pt-3 border-t border-stone-200 flex items-center justify-between gap-3">
                   <a

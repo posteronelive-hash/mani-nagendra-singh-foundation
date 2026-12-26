@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CalendarDays,
-  ChevronLeft,
   ChevronRight,
   Clock,
-  Download,
   Droplets,
   ExternalLink,
   HeartHandshake,
@@ -21,6 +19,7 @@ import { FOUNDATION_IMAGES, ORGANIZATION_INFO } from '../data/foundationData';
 import { useCms } from '../context/CmsContext';
 import { FacebookFeedWidget } from './FacebookFeedWidget';
 import { BloodDonationModal } from './BloodDonationModal';
+import { PhotoLightbox, type LightboxPhoto } from './PhotoLightbox';
 import { shareEventWithImage } from '../utils/shareWithImage';
 
 interface HighlightsAndUpdatesSectionProps {
@@ -119,7 +118,10 @@ export function HighlightsAndUpdatesSection({
 }: HighlightsAndUpdatesSectionProps) {
   const { activeNotices } = useCms();
   const [activeModal, setActiveModal] = useState<HighlightModalKey>(null);
-  const [kaviLightboxIdx, setKaviLightboxIdx] = useState<number | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    photos: LightboxPhoto[];
+    index: number;
+  } | null>(null);
   const [bloodRegOpen, setBloodRegOpen] = useState(false);
   const [shareBusyKey, setShareBusyKey] = useState<string | null>(null);
   const [shareNotice, setShareNotice] = useState<string>('');
@@ -131,29 +133,52 @@ export function HighlightsAndUpdatesSection({
     setActiveModal(externalEventRequest.id);
   }, [externalEventRequest]);
 
+  const openKaviLightbox = (idx: number) => {
+    setLightboxState({
+      photos: [
+        ...KAVI_SAMMELAN_GALLERY.map((p, i) => ({
+          src: p.src,
+          caption: lang === 'hi' ? p.captionHi : p.captionEn,
+          subCaption:
+            lang === 'hi'
+              ? 'विराट कवि सम्मेलन · 25 दिसंबर 2026'
+              : 'Virat Kavi Sammelan · 25 Dec 2026',
+          downloadName: `kavi-sammelan-${String(i + 1).padStart(2, '0')}.jpg`,
+        })),
+        {
+          src: ATAL_JAYANTI_POSTER,
+          caption:
+            lang === 'hi'
+              ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह पोस्टर'
+              : 'Atal Bihari Vajpayee Ji Birth Anniversary Schedule Poster',
+          downloadName: 'atal-jayanti-schedule-2026.jpg',
+        },
+        {
+          src: KAVI_SAMMELAN_POSTER,
+          caption:
+            lang === 'hi'
+              ? 'अखिल भारतीय विराट कवि सम्मेलन — आमंत्रित कविगण पोस्टर'
+              : 'Akhil Bhartiya Virat Kavi Sammelan — Invited Poets Poster',
+          downloadName: 'kavi-sammelan-poster-2026.jpg',
+        },
+      ],
+      index: idx,
+    });
+  };
+
   useEffect(() => {
     if (!activeModal) {
-      setKaviLightboxIdx(null);
+      setLightboxState(null);
       return;
     }
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (kaviLightboxIdx !== null) {
-          setKaviLightboxIdx(null);
-        } else {
-          setActiveModal(null);
-        }
-      } else if (kaviLightboxIdx !== null && e.key === 'ArrowRight') {
-        setKaviLightboxIdx((kaviLightboxIdx + 1) % KAVI_SAMMELAN_GALLERY.length);
-      } else if (kaviLightboxIdx !== null && e.key === 'ArrowLeft') {
-        setKaviLightboxIdx(
-          (kaviLightboxIdx - 1 + KAVI_SAMMELAN_GALLERY.length) % KAVI_SAMMELAN_GALLERY.length
-        );
+      if (e.key === 'Escape' && !lightboxState) {
+        setActiveModal(null);
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [activeModal, kaviLightboxIdx]);
+  }, [activeModal, lightboxState]);
 
   const kaviPoets =
     lang === 'hi'
@@ -1300,7 +1325,7 @@ export function HighlightsAndUpdatesSection({
                         <button
                           key={photo.src}
                           type="button"
-                          onClick={() => setKaviLightboxIdx(idx)}
+                          onClick={() => openKaviLightbox(idx)}
                           className="group relative aspect-[16/10] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 hover:border-[#E65100] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65100]"
                         >
                           <img
@@ -1325,62 +1350,168 @@ export function HighlightsAndUpdatesSection({
                     : 'aspect-[16/9] bg-stone-100'
                 }`}
               >
-                <img
-                  src={
-                    activeModal === 'kavi-sammelan'
-                      ? ATAL_JAYANTI_POSTER
-                      : activeModal === 'blood-physio'
-                        ? BLOOD_PHYSIO_POSTER
-                        : activeModal === 'tennis-cricket'
-                          ? TENNIS_CRICKET_POSTER
-                          : activeModal === 'kabaddi'
-                            ? FOUNDATION_IMAGES.proKabaddi
-                            : '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg'
-                  }
-                  alt={
-                    activeModal === 'kavi-sammelan'
-                      ? lang === 'hi'
-                        ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह पोस्टर'
-                        : 'Atal Bihari Vajpayee Ji Birth Anniversary Schedule Poster'
-                      : activeModal === 'blood-physio'
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeModal === 'kavi-sammelan') {
+                      openKaviLightbox(KAVI_SAMMELAN_GALLERY.length);
+                    } else if (activeModal === 'blood-physio') {
+                      setLightboxState({
+                        photos: [
+                          {
+                            src: BLOOD_PHYSIO_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
+                                : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp Poster',
+                            subCaption:
+                              lang === 'hi'
+                                ? '28 दिसंबर 2026 · शासकीय अस्पताल, गोटेगांव'
+                                : '28 Dec 2026 · Govt. Hospital, Gotegaon',
+                            downloadName: 'monu-bhaiya-blood-donation-28-dec-2026.jpg',
+                          },
+                          {
+                            src: TENNIS_CRICKET_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर (मोनू भैया जन्मजयंती)'
+                                : 'Grand Tennis Ball Cricket Tournament Poster (Monu Bhaiya Birth Anniversary)',
+                            subCaption:
+                              lang === 'hi'
+                                ? '28 दिसंबर 2026 · मिनी स्टेडियम, गोटेगांव'
+                                : '28 Dec 2026 · Mini Stadium, Gotegaon',
+                            downloadName: 'monu-bhaiya-cricket-28-dec-2026.jpg',
+                          },
+                        ],
+                        index: 0,
+                      });
+                    } else if (activeModal === 'tennis-cricket') {
+                      setLightboxState({
+                        photos: [
+                          {
+                            src: TENNIS_CRICKET_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर (मोनू भैया जन्मजयंती)'
+                                : 'Grand Tennis Ball Cricket Tournament Poster (Monu Bhaiya Birth Anniversary)',
+                            subCaption:
+                              lang === 'hi'
+                                ? '28 दिसंबर 2026 · मिनी स्टेडियम, गोटेगांव'
+                                : '28 Dec 2026 · Mini Stadium, Gotegaon',
+                            downloadName: 'monu-bhaiya-cricket-28-dec-2026.jpg',
+                          },
+                          {
+                            src: BLOOD_PHYSIO_POSTER,
+                            caption:
+                              lang === 'hi'
+                                ? 'मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
+                                : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp Poster',
+                            subCaption:
+                              lang === 'hi'
+                                ? '28 दिसंबर 2026 · शासकीय अस्पताल, गोटेगांव'
+                                : '28 Dec 2026 · Govt. Hospital, Gotegaon',
+                            downloadName: 'monu-bhaiya-blood-donation-28-dec-2026.jpg',
+                          },
+                        ],
+                        index: 0,
+                      });
+                    } else if (activeModal === 'kabaddi') {
+                      setLightboxState({
+                        photos: [
+                          {
+                            src: FOUNDATION_IMAGES.proKabaddi,
+                            caption:
+                              lang === 'hi'
+                                ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट (20 से 23 जनवरी)'
+                                : 'National Pro Kabaddi Tournament (20th – 23rd January)',
+                            downloadName: 'pro-kabaddi-gotegaon.jpg',
+                          },
+                        ],
+                        index: 0,
+                      });
+                    } else {
+                      setLightboxState({
+                        photos: [
+                          {
+                            src: '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg',
+                            caption:
+                              lang === 'hi'
+                                ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
+                                : 'Vidhayak Cup State Level Hockey Tournament',
+                            downloadName: 'state-hockey-narsinghpur.jpg',
+                          },
+                        ],
+                        index: 0,
+                      });
+                    }
+                  }}
+                  aria-label={lang === 'hi' ? 'फ़ोटो बड़ा देखने हेतु क्लिक करें' : 'Click to enlarge photo'}
+                  className="block w-full h-full cursor-zoom-in"
+                >
+                  <img
+                    src={
+                      activeModal === 'kavi-sammelan'
+                        ? ATAL_JAYANTI_POSTER
+                        : activeModal === 'blood-physio'
+                          ? BLOOD_PHYSIO_POSTER
+                          : activeModal === 'tennis-cricket'
+                            ? TENNIS_CRICKET_POSTER
+                            : activeModal === 'kabaddi'
+                              ? FOUNDATION_IMAGES.proKabaddi
+                              : '/assets/aistudio/928941235_1636054541182953_7488205408113983101_n_3a1da2bb.jpg'
+                    }
+                    alt={
+                      activeModal === 'kavi-sammelan'
                         ? lang === 'hi'
-                          ? 'मोनू भैया जन्मजयंती रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
-                          : 'Monu Bhaiya Blood Donation & Free Physiotherapy Camp Poster'
-                        : activeModal === 'tennis-cricket'
+                          ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह पोस्टर'
+                          : 'Atal Bihari Vajpayee Ji Birth Anniversary Schedule Poster'
+                        : activeModal === 'blood-physio'
                           ? lang === 'hi'
-                            ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर'
-                            : 'Grand Tennis Ball Cricket Tournament Poster'
-                          : activeModal === 'kabaddi'
+                            ? 'मोनू भैया जन्मजयंती रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर पोस्टर'
+                            : 'Monu Bhaiya Blood Donation & Free Physiotherapy Camp Poster'
+                          : activeModal === 'tennis-cricket'
                             ? lang === 'hi'
-                              ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट'
-                              : 'National Pro Kabaddi Tournament'
-                            : lang === 'hi'
-                              ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
-                              : 'Vidhayak Cup State Level Hockey Tournament'
-                  }
-                  referrerPolicy="no-referrer"
-                  className={
-                    activeModal === 'kavi-sammelan' ||
-                    activeModal === 'blood-physio' ||
-                    activeModal === 'tennis-cricket'
-                      ? 'w-full max-h-[65vh] object-contain mx-auto'
-                      : 'w-full h-full object-cover object-top'
-                  }
-                />
+                              ? 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट पोस्टर'
+                              : 'Grand Tennis Ball Cricket Tournament Poster'
+                            : activeModal === 'kabaddi'
+                              ? lang === 'hi'
+                                ? 'अखिल भारतीय प्रो कबड्डी टूर्नामेंट'
+                                : 'National Pro Kabaddi Tournament'
+                              : lang === 'hi'
+                                ? 'विधायक कप राज्य स्तरीय हॉकी प्रतियोगिता'
+                                : 'Vidhayak Cup State Level Hockey Tournament'
+                    }
+                    referrerPolicy="no-referrer"
+                    className={
+                      activeModal === 'kavi-sammelan' ||
+                      activeModal === 'blood-physio' ||
+                      activeModal === 'tennis-cricket'
+                        ? 'w-full max-h-[65vh] object-contain mx-auto'
+                        : 'w-full h-full object-cover object-top'
+                    }
+                  />
+                </button>
               </div>
 
               {activeModal === 'kavi-sammelan' &&
                 Boolean(buildLiveEmbedUrl(KAVI_SAMMELAN_LIVE_VIDEO_URL)) && (
                 <div className="rounded-lg overflow-hidden border border-stone-200 mb-5 bg-stone-950/5">
-                  <img
-                    src={KAVI_SAMMELAN_POSTER}
-                    alt={
-                      lang === 'hi'
-                        ? 'अखिल भारतीय विराट कवि सम्मेलन — आमंत्रित कविगण पोस्टर'
-                        : 'Akhil Bhartiya Virat Kavi Sammelan — Invited Poets Poster'
-                    }
-                    className="w-full max-h-[55vh] object-contain mx-auto"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => openKaviLightbox(KAVI_SAMMELAN_GALLERY.length + 1)}
+                    aria-label={lang === 'hi' ? 'पोस्टर बड़ा देखें' : 'Enlarge poster'}
+                    className="block w-full cursor-zoom-in"
+                  >
+                    <img
+                      src={KAVI_SAMMELAN_POSTER}
+                      alt={
+                        lang === 'hi'
+                          ? 'अखिल भारतीय विराट कवि सम्मेलन — आमंत्रित कविगण पोस्टर'
+                          : 'Akhil Bhartiya Virat Kavi Sammelan — Invited Poets Poster'
+                      }
+                      className="w-full max-h-[55vh] object-contain mx-auto"
+                    />
+                  </button>
                 </div>
               )}
 
@@ -1695,88 +1826,15 @@ export function HighlightsAndUpdatesSection({
         </div>
       )}
 
-      {kaviLightboxIdx !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-[80] bg-black/92 backdrop-blur-xs flex flex-col items-center justify-center p-4"
-          onClick={() => setKaviLightboxIdx(null)}
-        >
-          <div
-            className="max-w-5xl w-full flex flex-col gap-3"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between text-white text-xs sm:text-sm">
-              <span className="font-mono font-bold tabular-nums">
-                {kaviLightboxIdx + 1} / {KAVI_SAMMELAN_GALLERY.length}
-              </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].src}
-                  download={`kavi-sammelan-${String(kaviLightboxIdx + 1).padStart(2, '0')}.jpg`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/15 hover:bg-white/25 text-white font-semibold"
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'डाउनलोड' : 'Download'}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setKaviLightboxIdx(null)}
-                  aria-label={lang === 'hi' ? 'फ़ोटो बंद करें' : 'Close photo'}
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-md bg-white/15 hover:bg-white/25 text-white cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            <div className="relative flex items-center justify-center">
-              <button
-                type="button"
-                onClick={() =>
-                  setKaviLightboxIdx(
-                    (kaviLightboxIdx - 1 + KAVI_SAMMELAN_GALLERY.length) %
-                      KAVI_SAMMELAN_GALLERY.length
-                  )
-                }
-                aria-label={lang === 'hi' ? 'पिछली फ़ोटो' : 'Previous photo'}
-                className="absolute left-2 sm:left-3 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white inline-flex items-center justify-center cursor-pointer"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <img
-                src={KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].src}
-                alt={
-                  lang === 'hi'
-                    ? KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionHi
-                    : KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionEn
-                }
-                className="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-2xl"
-              />
-              <button
-                type="button"
-                onClick={() =>
-                  setKaviLightboxIdx((kaviLightboxIdx + 1) % KAVI_SAMMELAN_GALLERY.length)
-                }
-                aria-label={lang === 'hi' ? 'अगली फ़ोटो' : 'Next photo'}
-                className="absolute right-2 sm:right-3 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white inline-flex items-center justify-center cursor-pointer"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-
-            <p
-              className={`text-center text-xs sm:text-sm text-white/90 ${
-                lang === 'hi' ? 'font-devanagari' : ''
-              }`}
-            >
-              {lang === 'hi'
-                ? KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionHi
-                : KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionEn}
-            </p>
-          </div>
-        </div>
-      )}
+      <PhotoLightbox
+        photos={lightboxState?.photos ?? []}
+        index={lightboxState?.index ?? null}
+        lang={lang}
+        onChangeIndex={(next) =>
+          setLightboxState((prev) => (prev ? { ...prev, index: next } : null))
+        }
+        onClose={() => setLightboxState(null)}
+      />
 
       <BloodDonationModal
         isOpen={bloodRegOpen}
