@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
 
 export interface LightboxPhoto {
@@ -16,7 +17,7 @@ interface PhotoLightboxProps {
   onClose: () => void;
 }
 
-const SWIPE_THRESHOLD_PX = 45;
+const SWIPE_THRESHOLD_PX = 40;
 
 export function PhotoLightbox({
   photos,
@@ -29,6 +30,7 @@ export function PhotoLightbox({
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const [dragOffsetX, setDragOffsetX] = useState(0);
+  const [slideDir, setSlideDir] = useState<'next' | 'prev' | null>(null);
 
   const isOpen = index !== null && photos.length > 0 && index >= 0 && index < photos.length;
   const hasMultiple = photos.length > 1;
@@ -36,18 +38,31 @@ export function PhotoLightbox({
   const goPrev = () => {
     if (index === null || !hasMultiple) return;
     setDragOffsetX(0);
+    setSlideDir('prev');
     onChangeIndex((index - 1 + photos.length) % photos.length);
   };
 
   const goNext = () => {
     if (index === null || !hasMultiple) return;
     setDragOffsetX(0);
+    setSlideDir('next');
     onChangeIndex((index + 1) % photos.length);
   };
 
   useEffect(() => {
-    if (!isOpen || index === null) return;
+    if (!isOpen || index === null) {
+      setSlideDir(null);
+      return;
+    }
     setDragOffsetX(0);
+
+    // Preload adjacent photos so mobile slides feel instant
+    if (hasMultiple) {
+      const nextImg = new Image();
+      nextImg.src = photos[(index + 1) % photos.length].src;
+      const prevImg = new Image();
+      prevImg.src = photos[(index - 1 + photos.length) % photos.length].src;
+    }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -56,19 +71,28 @@ export function PhotoLightbox({
         onClose();
       } else if (e.key === 'ArrowRight' && hasMultiple) {
         e.stopPropagation();
+        setSlideDir('next');
         onChangeIndex((index + 1) % photos.length);
       } else if (e.key === 'ArrowLeft' && hasMultiple) {
         e.stopPropagation();
+        setSlideDir('prev');
         onChangeIndex((index - 1 + photos.length) % photos.length);
       }
     };
 
+    // Lock body scroll while full-screen photo lightbox is open
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     // Capture phase so Escape closes the lightbox without closing the modal beneath it
     window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [isOpen, index, hasMultiple, photos.length, onChangeIndex, onClose]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
+  }, [isOpen, index, hasMultiple, photos, onChangeIndex, onClose]);
 
-  if (!isOpen || index === null) return null;
+  if (!isOpen || index === null || typeof document === 'undefined') return null;
 
   const activePhoto = photos[index];
 
@@ -83,9 +107,9 @@ export function PhotoLightbox({
     if (!hasMultiple || touchStartX.current === null || touchStartY.current === null) return;
     const dx = e.touches[0].clientX - touchStartX.current;
     const dy = e.touches[0].clientY - touchStartY.current;
-    // Only apply horizontal slide drag when swipe is clearly horizontal
-    if (Math.abs(dx) > Math.abs(dy) * 1.15) {
-      setDragOffsetX(Math.max(-140, Math.min(140, dx)));
+    // Follow finger horizontally when swipe is horizontal
+    if (Math.abs(dx) > Math.abs(dy) * 1.1) {
+      setDragOffsetX(Math.max(-180, Math.min(180, dx)));
     }
   };
 
@@ -102,7 +126,7 @@ export function PhotoLightbox({
     touchStartY.current = null;
     setDragOffsetX(0);
 
-    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.15) {
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.1) {
       if (dx < 0) {
         goNext();
       } else {
@@ -111,12 +135,22 @@ export function PhotoLightbox({
     }
   };
 
-  return (
+  const slideClass =
+    dragOffsetX !== 0
+      ? ''
+      : slideDir === 'next'
+        ? 'lightbox-slide-next'
+        : slideDir === 'prev'
+          ? 'lightbox-slide-prev'
+          : '';
+
+  // Render via portal directly under document.body so parent modals (backdrop-filter / overflow) never trap it
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={isHi ? 'फ़ोटो प्रीव्यू' : 'Photo Preview'}
-      className="fixed inset-0 z-[95] bg-black/95 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-5 select-none"
+      className="fixed inset-0 z-[120] bg-black/95 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-5 select-none animate-[popupFadeIn_160ms_ease-out]"
       onClick={(e) => {
         e.stopPropagation();
         onClose();
@@ -133,7 +167,7 @@ export function PhotoLightbox({
               {index + 1} / {photos.length}
             </span>
             {hasMultiple && (
-              <span className="sm:hidden text-[11px] text-white/70">
+              <span className="sm:hidden text-[11px] text-white/75">
                 {isHi ? '← स्वाइप करें →' : '← Swipe →'}
               </span>
             )}
@@ -161,9 +195,9 @@ export function PhotoLightbox({
           </div>
         </div>
 
-        {/* Swipeable stage */}
+        {/* Swipeable animated stage */}
         <div
-          className="relative flex items-center justify-center min-h-[40vh] touch-pan-y overflow-hidden rounded-lg"
+          className="relative flex items-center justify-center min-h-[42vh] touch-pan-y overflow-hidden rounded-lg"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -178,30 +212,39 @@ export function PhotoLightbox({
               type="button"
               onClick={goPrev}
               aria-label={isHi ? 'पिछली फ़ोटो' : 'Previous photo'}
-              className="absolute left-1.5 sm:left-3 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white inline-flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute left-1.5 sm:left-3 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-black/85 border border-white/25 text-white inline-flex items-center justify-center cursor-pointer transition-colors shadow-lg"
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
             </button>
           )}
 
-          <img
-            src={activePhoto.src}
-            alt={activePhoto.caption}
-            referrerPolicy="no-referrer"
-            draggable={false}
-            style={{
-              transform: dragOffsetX ? `translateX(${dragOffsetX}px)` : undefined,
-              transition: dragOffsetX ? 'none' : 'transform 180ms ease-out',
-            }}
-            className="max-h-[72vh] w-auto max-w-full object-contain rounded-lg shadow-2xl mx-auto"
-          />
+          <div
+            key={index}
+            style={
+              dragOffsetX !== 0
+                ? {
+                    transform: `translateX(${dragOffsetX}px)`,
+                    opacity: Math.max(0.55, 1 - Math.abs(dragOffsetX) / 420),
+                  }
+                : undefined
+            }
+            className={`w-full flex items-center justify-center will-change-transform ${slideClass}`}
+          >
+            <img
+              src={activePhoto.src}
+              alt={activePhoto.caption}
+              referrerPolicy="no-referrer"
+              draggable={false}
+              className="max-h-[73vh] w-auto max-w-full object-contain rounded-lg shadow-2xl mx-auto"
+            />
+          </div>
 
           {hasMultiple && (
             <button
               type="button"
               onClick={goNext}
               aria-label={isHi ? 'अगली फ़ोटो' : 'Next photo'}
-              className="absolute right-1.5 sm:right-3 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white inline-flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute right-1.5 sm:right-3 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-black/85 border border-white/25 text-white inline-flex items-center justify-center cursor-pointer transition-colors shadow-lg"
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
             </button>
@@ -224,6 +267,7 @@ export function PhotoLightbox({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

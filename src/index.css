@@ -104,12 +104,44 @@
   transform-origin: center;
 }
 
+@keyframes lightboxSlideFromRight {
+  from {
+    opacity: 0.35;
+    transform: translateX(64px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes lightboxSlideFromLeft {
+  from {
+    opacity: 0.35;
+    transform: translateX(-64px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.lightbox-slide-next {
+  animation: lightboxSlideFromRight 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lightbox-slide-prev {
+  animation: lightboxSlideFromLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .page-transition-enter,
-  .hierarchy-node-enter {
+  .hierarchy-node-enter,
+  .lightbox-slide-next,
+  .lightbox-slide-prev {
     animation: none;
   }
   .hierarchy-accordion {

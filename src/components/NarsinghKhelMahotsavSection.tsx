@@ -30,6 +30,7 @@ import {
 import { db } from '../firebase';
 import { KhelMahotsavModals, type ActiveKhelModal } from './KhelMahotsavModals';
 import { ComicNewBadge } from './KhelMahotsavWelcomePopup';
+import { PhotoLightbox } from './PhotoLightbox';
 
 interface NarsinghKhelMahotsavSectionProps {
   lang: 'en' | 'hi';
@@ -73,6 +74,7 @@ export function NarsinghKhelMahotsavSection({
     return 'completed';
   });
   const [activeModal, setActiveModal] = useState<ActiveKhelModal>(null);
+  const [previewLightboxIndex, setPreviewLightboxIndex] = useState<number | null>(null);
   const [copiedScheduleLink, setCopiedScheduleLink] = useState(false);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
@@ -748,17 +750,18 @@ export function NarsinghKhelMahotsavSection({
                   </p>
 
                   <div className="mt-4 grid grid-cols-3 gap-2">
-                    {KHEL_GALLERY_PHOTOS.slice(0, 3).map((photo) => (
+                    {KHEL_GALLERY_PHOTOS.slice(0, 3).map((photo, idx) => (
                       <button
                         key={photo.id}
                         type="button"
-                        onClick={() => setActiveModal({ type: 'gallery' })}
-                        className="aspect-[4/3] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 hover:ring-2 hover:ring-[#E65100] transition-all cursor-pointer"
+                        onClick={() => setPreviewLightboxIndex(idx)}
+                        aria-label={isHi ? `${photo.titleHi} — बड़ा देखें` : `${photo.titleEn} — enlarge`}
+                        className="aspect-[4/3] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 hover:ring-2 hover:ring-[#E65100] transition-all cursor-zoom-in"
                       >
                         <img
                           src={photo.src}
                           alt={isHi ? photo.titleHi : photo.titleEn}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-top"
                         />
                       </button>
                     ))}
@@ -944,6 +947,21 @@ export function NarsinghKhelMahotsavSection({
           </div>
         </div>
       </section>
+
+      <PhotoLightbox
+        photos={KHEL_GALLERY_PHOTOS.map((photo) => ({
+          src: photo.src,
+          caption: isHi ? photo.titleHi : photo.titleEn,
+          subCaption: isHi
+            ? `${photo.eventHi} · ${photo.dateHi}`
+            : `${photo.eventEn} · ${photo.dateEn}`,
+          downloadName: `${photo.id}.jpg`,
+        }))}
+        index={previewLightboxIndex}
+        lang={lang}
+        onChangeIndex={(next) => setPreviewLightboxIndex(next)}
+        onClose={() => setPreviewLightboxIndex(null)}
+      />
 
       <KhelMahotsavModals
         modal={activeModal}
