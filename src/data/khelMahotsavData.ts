@@ -1,6 +1,6 @@
 import { FOUNDATION_IMAGES, ORGANIZATION_INFO } from './foundationData.ts';
 
-export type TournamentStatus = 'completed' | 'upcoming';
+export type TournamentStatus = 'completed' | 'ongoing' | 'upcoming';
 
 export type ModalDetailType =
   | 'winners'
@@ -35,6 +35,8 @@ export interface KhelTournament {
   participationEn: string;
   venueHi: string;
   venueEn: string;
+  /** Optional ISO calendar date (YYYY-MM-DD, IST) when this tournament starts; marks it 'ongoing' between startDate and endDate */
+  startDate?: string;
   /** ISO calendar date (YYYY-MM-DD, IST) when this tournament concludes */
   endDate: string;
   /** Hour in 24h IST (0-23) on endDate after which it auto-moves to completed (default 18 = 6 PM) */
@@ -457,9 +459,10 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'U-15, U-17, U-19, Open & Veterans (40+–55+) · Free Entry',
     venueHi: 'बैडमिंटन हॉल (खेल विभाग), शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर',
     venueEn: 'Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur',
+    startDate: '2026-12-25',
     endDate: '2026-12-27',
     endHourIst: 18,
-    status: 'upcoming',
+    status: 'ongoing',
     actions: [
       {
         labelHi: 'संपूर्ण विवरण व पोस्ट',
@@ -522,6 +525,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: 'Approx. 30 Boys & 50 Girls Players',
     venueHi: 'इनडोर मैट एरीना, नरसिंहपुर',
     venueEn: 'Indoor Mat Arena, Narsinghpur',
+    startDate: '2026-12-30',
     endDate: '2026-12-30',
     endHourIst: 18,
     status: 'upcoming',
@@ -568,6 +572,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '13 Women & 13 Men Teams',
     venueHi: 'वॉलीबॉल कोर्ट, स्टेडियम ग्राउंड नरसिंहपुर',
     venueEn: 'Volleyball Courts, Stadium Ground Narsinghpur',
+    startDate: '2027-01-02',
     endDate: '2027-01-04',
     endHourIst: 18,
     status: 'upcoming',
@@ -618,6 +623,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '4 Women Teams',
     venueHi: 'मुख्य क्रिकेट ग्राउंड, जिला मुख्यालय नरसिंहपुर',
     venueEn: 'Main Cricket Ground, District HQ Narsinghpur',
+    startDate: '2027-01-06',
     endDate: '2027-01-10',
     endHourIst: 18,
     status: 'upcoming',
@@ -668,6 +674,7 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     participationEn: '12 Men Teams',
     venueHi: 'मुख्य क्रिकेट ग्राउंड, जिला मुख्यालय नरसिंहपुर',
     venueEn: 'Main Cricket Ground, District HQ Narsinghpur',
+    startDate: '2027-01-11',
     endDate: '2027-01-17',
     endHourIst: 18,
     status: 'upcoming',
@@ -1435,7 +1442,10 @@ export function getEffectiveTournamentStatus(
   if (dateStr === tournament.endDate && hour >= cutoffHour) {
     return 'completed';
   }
-  return 'upcoming';
+  if (tournament.startDate && dateStr >= tournament.startDate) {
+    return 'ongoing';
+  }
+  return tournament.status === 'ongoing' && !tournament.startDate ? 'ongoing' : 'upcoming';
 }
 
 export function getTournamentsWithEffectiveStatus(now: Date = new Date()): KhelTournament[] {

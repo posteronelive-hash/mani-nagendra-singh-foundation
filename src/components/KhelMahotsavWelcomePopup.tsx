@@ -106,6 +106,7 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
 
   const isPaused = isHoverPaused || isTouchPaused;
   const allTournaments = getTournamentsWithEffectiveStatus();
+  const currentOngoing = allTournaments.filter((t) => t.status === 'ongoing');
   const recentCompleted = [...allTournaments]
     .filter((t) => t.status === 'completed')
     .sort((a, b) => {
@@ -370,6 +371,53 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
               ))}
             </ul>
           </div>
+
+          {currentOngoing.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-[#B91C1C]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#DC2626] animate-pulse shrink-0" aria-hidden="true" />
+                  <span>
+                    {isHi
+                      ? 'वर्तमान में जारी प्रतियोगिता (क्लिक कर फ़ोटो व विवरण देखें)'
+                      : 'Currently Ongoing (Tap for Photos & Details)'}
+                  </span>
+                </span>
+              </div>
+
+              <ul className="mt-2.5 space-y-2">
+                {currentOngoing.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleGoToTournament(item.id)}
+                      className="w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] border-2 border-[#DC2626]/40 hover:border-[#B91C1C] transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className={`text-sm font-extrabold text-[#1A237E] leading-snug ${
+                            isHi ? 'font-devanagari' : ''
+                          }`}
+                        >
+                          {isHi ? item.titleHi : item.titleEn}
+                        </p>
+                        <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#991B1B] tabular-nums">
+                          <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>
+                            {isHi ? `${item.dateHi} · जारी है` : `${item.dateEn} · Ongoing`}
+                          </span>
+                        </p>
+                      </div>
+                      <ChevronRight
+                        className="w-4 h-4 text-[#B91C1C] shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {(completedSewaSaptahEvents.length > 0 || recentCompleted.length > 0) && (
             <div>

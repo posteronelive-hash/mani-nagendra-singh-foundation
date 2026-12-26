@@ -124,7 +124,7 @@ export function ContactSection({ lang, prefilledEventNote }: ContactSectionProps
 
   const upcomingEventOptions: SelectOption[] = useMemo(() => {
     const khelUpcoming = getTournamentsWithEffectiveStatus()
-      .filter((t) => t.status === 'upcoming')
+      .filter((t) => t.status === 'ongoing' || t.status === 'upcoming')
       .map((t) => ({
       id: `khel-${t.id}`,
       labelHi: `${t.titleHi} (${t.dateHi})`,

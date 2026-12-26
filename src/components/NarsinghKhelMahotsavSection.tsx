@@ -37,7 +37,7 @@ interface NarsinghKhelMahotsavSectionProps {
   externalTournamentRequest?: { id: string; nonce: number } | null;
 }
 
-type FilterTab = 'upcoming' | 'all' | 'completed';
+type FilterTab = 'ongoing' | 'upcoming' | 'all' | 'completed';
 
 const POLL_STORAGE_KEY = 'mnsf_khel_mahotsav_poll_v1';
 
@@ -65,12 +65,13 @@ export function NarsinghKhelMahotsavSection({
     [nowTick]
   );
 
-  // Default to Upcoming when upcoming events remain, otherwise fall back to Completed
-  const [activeTab, setActiveTab] = useState<FilterTab>(() =>
-    getTournamentsWithEffectiveStatus().some((t) => t.status === 'upcoming')
-      ? 'upcoming'
-      : 'completed'
-  );
+  // Default to Ongoing if any tournament is currently running, otherwise Upcoming, else Completed
+  const [activeTab, setActiveTab] = useState<FilterTab>(() => {
+    const list = getTournamentsWithEffectiveStatus();
+    if (list.some((t) => t.status === 'ongoing')) return 'ongoing';
+    if (list.some((t) => t.status === 'upcoming')) return 'upcoming';
+    return 'completed';
+  });
   const [activeModal, setActiveModal] = useState<ActiveKhelModal>(null);
   const [copiedScheduleLink, setCopiedScheduleLink] = useState(false);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
@@ -155,10 +156,12 @@ export function NarsinghKhelMahotsavSection({
   }, [remoteVotes]);
 
   const counts = useMemo(() => {
+    const ongoing = effectiveTournaments.filter((t) => t.status === 'ongoing').length;
     const completed = effectiveTournaments.filter((t) => t.status === 'completed').length;
     const upcoming = effectiveTournaments.filter((t) => t.status === 'upcoming').length;
     return {
       all: effectiveTournaments.length,
+      ongoing,
       upcoming,
       completed,
     };
@@ -239,7 +242,9 @@ export function NarsinghKhelMahotsavSection({
 
   const buildFullWhatsAppScheduleUrl = () => {
     const shareUrl = getScheduleShareUrl();
-    const upcomingList = effectiveTournaments.filter((t) => t.status === 'upcoming');
+    const upcomingList = effectiveTournaments.filter(
+      (t) => t.status === 'ongoing' || t.status === 'upcoming'
+    );
     const eventLinesHi =
       upcomingList.length > 0
         ? upcomingList.map((t) => `• ${t.titleHi}: ${t.dateHi} (${t.venueHi})`)
@@ -407,6 +412,32 @@ export function NarsinghKhelMahotsavSection({
               aria-label={isHi ? 'प्रतियोगिता फिल्टर टैब्स' : 'Tournament Filter Tabs'}
               className="inline-flex flex-wrap items-center gap-1 p-1 bg-white border border-stone-200 rounded-lg self-start"
             >
+              {counts.ongoing > 0 && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'ongoing'}
+                  onClick={() => setActiveTab('ongoing')}
+                  className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                    activeTab === 'ongoing'
+                      ? 'bg-[#B91C1C] text-white'
+                      : 'text-[#B91C1C] hover:bg-[#FEF2F2]'
+                  }`}
+                >
+                  <span
+                    className={`inline-flex h-2 w-2 rounded-full animate-pulse ${
+                      activeTab === 'ongoing' ? 'bg-white' : 'bg-[#DC2626]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {isHi
+                      ? `वर्तमान में जारी (${counts.ongoing})`
+                      : `Ongoing (${counts.ongoing})`}
+                  </span>
+                </button>
+              )}
+
               <button
                 type="button"
                 role="tab"
@@ -458,8 +489,8 @@ export function NarsinghKhelMahotsavSection({
 
             <p className="text-xs text-stone-500 tabular-nums">
               {isHi
-                ? `कुल ${counts.all} भव्य प्रतियोगिताएं · ${counts.completed} संपन्न · ${counts.upcoming} आगामी (दिसंबर 2026 – जनवरी 2027)`
-                : `${counts.all} Tournaments · ${counts.completed} Completed · ${counts.upcoming} Upcoming (Dec 2026 – Jan 2027)`}
+                ? `कुल ${counts.all} भव्य प्रतियोगिताएं${counts.ongoing > 0 ? ` · ${counts.ongoing} जारी` : ''} · ${counts.completed} संपन्न · ${counts.upcoming} आगामी (दिसंबर 2026 – जनवरी 2027)`
+                : `${counts.all} Tournaments${counts.ongoing > 0 ? ` · ${counts.ongoing} Ongoing` : ''} · ${counts.completed} Completed · ${counts.upcoming} Upcoming (Dec 2026 – Jan 2027)`}
             </p>
           </div>
 
@@ -467,6 +498,7 @@ export function NarsinghKhelMahotsavSection({
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleTournaments.map((event) => {
               const isCompleted = event.status === 'completed';
+              const isOngoing = event.status === 'ongoing';
               const isHighlighted = highlightedId === event.id;
 
               return (
@@ -476,14 +508,18 @@ export function NarsinghKhelMahotsavSection({
                   className={`rounded-xl overflow-hidden flex flex-col justify-between scroll-mt-24 transition-all duration-300 ${
                     isHighlighted
                       ? 'bg-[#FFFDF4] border-2 border-[#FFB300] ring-4 ring-[#FFB300]/45 shadow-xl'
-                      : isCompleted
-                        ? 'bg-white border border-stone-200 hover:border-[#1A237E]/35'
-                        : 'bg-gradient-to-br from-[#FFF8F0] via-white to-[#FFFDF4] border-2 border-[#E65100]/45 ring-1 ring-[#FFB300]/30 shadow-[0_8px_24px_-12px_rgba(230,81,0,0.32)] hover:border-[#E65100] hover:shadow-[0_12px_28px_-12px_rgba(230,81,0,0.42)]'
+                      : isOngoing
+                        ? 'bg-gradient-to-br from-[#FEF2F2] via-white to-[#FFF7ED] border-2 border-[#DC2626]/55 ring-1 ring-[#DC2626]/25 shadow-[0_8px_24px_-12px_rgba(185,28,28,0.35)] hover:border-[#B91C1C]'
+                        : isCompleted
+                          ? 'bg-white border border-stone-200 hover:border-[#1A237E]/35'
+                          : 'bg-gradient-to-br from-[#FFF8F0] via-white to-[#FFFDF4] border-2 border-[#E65100]/45 ring-1 ring-[#FFB300]/30 shadow-[0_8px_24px_-12px_rgba(230,81,0,0.32)] hover:border-[#E65100] hover:shadow-[0_12px_28px_-12px_rgba(230,81,0,0.42)]'
                   }`}
                 >
-                  {!isCompleted && (
+                  {isOngoing ? (
+                    <div className="h-1.5 w-full bg-gradient-to-r from-[#B91C1C] via-[#DC2626] to-[#FFB300]" />
+                  ) : !isCompleted ? (
                     <div className="h-1.5 w-full bg-gradient-to-r from-[#E65100] via-[#FFB300] to-[#E65100]" />
-                  )}
+                  ) : null}
 
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
@@ -491,22 +527,35 @@ export function NarsinghKhelMahotsavSection({
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <span
                           className={`inline-flex items-center gap-1.5 font-extrabold ${
-                            isCompleted ? 'text-[#2E7D32]' : 'text-[#E65100]'
+                            isOngoing
+                              ? 'text-[#B91C1C]'
+                              : isCompleted
+                                ? 'text-[#2E7D32]'
+                                : 'text-[#E65100]'
                           }`}
                         >
-                          {isCompleted ? (
+                          {isOngoing ? (
+                            <span
+                              className="inline-flex h-2 w-2 rounded-full bg-[#DC2626] animate-pulse shrink-0"
+                              aria-hidden="true"
+                            />
+                          ) : isCompleted ? (
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           ) : (
                             <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           )}
                           <span>
-                            {isCompleted
+                            {isOngoing
                               ? isHi
-                                ? 'संपन्न'
-                                : 'Completed'
-                              : isHi
-                                ? 'आगामी · प्रमुख प्रतियोगिता'
-                                : 'Upcoming · Featured'}
+                                ? 'वर्तमान में जारी'
+                                : 'Ongoing Now'
+                              : isCompleted
+                                ? isHi
+                                  ? 'संपन्न'
+                                  : 'Completed'
+                                : isHi
+                                  ? 'आगामी · प्रमुख प्रतियोगिता'
+                                  : 'Upcoming · Featured'}
                           </span>
                         </span>
 
