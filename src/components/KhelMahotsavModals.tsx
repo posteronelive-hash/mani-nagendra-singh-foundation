@@ -21,6 +21,7 @@ import {
   getEffectiveTournamentStatus,
   KHOKHO_OFFICIAL_POST,
   TABLE_TENNIS_OFFICIAL_POST,
+  BADMINTON_OFFICIAL_POST,
   KHEL_GALLERY_PHOTOS,
   KHEL_VENUE_INFO,
   LIVE_BROADCAST_SLOTS,
@@ -43,7 +44,7 @@ interface KhelMahotsavModalsProps {
   onOpenGalleryForEvent?: (eventId: string, titleHi: string, titleEn: string) => void;
 }
 
-type GalleryTabFilter = 'all' | 'khokho' | 'table-tennis' | 'dangal' | 'other';
+type GalleryTabFilter = 'all' | 'badminton' | 'khokho' | 'table-tennis' | 'dangal' | 'other';
 
 export function KhelMahotsavModals({
   modal,
@@ -57,10 +58,12 @@ export function KhelMahotsavModals({
   const [copiedDangalPost, setCopiedDangalPost] = useState(false);
   const [copiedKhokhoPost, setCopiedKhokhoPost] = useState(false);
   const [copiedTtPost, setCopiedTtPost] = useState(false);
+  const [copiedBadmintonPost, setCopiedBadmintonPost] = useState(false);
   const [shareBusyKey, setShareBusyKey] = useState<string | null>(null);
   const [shareNotice, setShareNotice] = useState('');
 
   const getTournamentLeadImage = (tournamentId: string): string | undefined => {
+    if (tournamentId === 'division-badminton') return '/assets/badminton/badminton-01-group-banner.jpg';
     if (tournamentId === 'district-khokho') return '/assets/khokho/khokho-01-winners-trophy.jpg';
     if (tournamentId === 'state-table-tennis') return '/assets/table-tennis/tt-01-hall-banner.jpg';
     if (tournamentId === 'state-dangal')
@@ -106,8 +109,11 @@ export function KhelMahotsavModals({
     setCopiedDangalPost(false);
     setCopiedKhokhoPost(false);
     setCopiedTtPost(false);
+    setCopiedBadmintonPost(false);
     if (modal.type === 'gallery') {
-      if (modal.eventId === 'district-khokho') {
+      if (modal.eventId === 'division-badminton') {
+        setGalleryTab('badminton');
+      } else if (modal.eventId === 'district-khokho') {
         setGalleryTab('khokho');
       } else if (modal.eventId === 'state-table-tennis') {
         setGalleryTab('table-tennis');
@@ -307,7 +313,11 @@ export function KhelMahotsavModals({
                     >
                       <ImageIcon className="w-4 h-4" aria-hidden="true" />
                       <span>
-                        {modal.tournament.id === 'district-khokho'
+                        {modal.tournament.id === 'division-badminton'
+                          ? isHi
+                            ? 'फोटो गैलरी (9)'
+                            : 'Photo Gallery (9)'
+                          : modal.tournament.id === 'district-khokho'
                           ? isHi
                             ? 'फोटो गैलरी (9)'
                             : 'Photo Gallery (9)'
@@ -453,6 +463,7 @@ export function KhelMahotsavModals({
 
         {/* 3. HD PHOTO GALLERY MODAL */}
         {modal.type === 'gallery' && (() => {
+          const badmintonPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category === 'badminton');
           const ttPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category === 'table-tennis');
           const khokhoPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category === 'khokho');
           const dangalPhotos = KHEL_GALLERY_PHOTOS.filter((p) => p.category === 'dangal');
@@ -460,18 +471,57 @@ export function KhelMahotsavModals({
             (p) =>
               p.category !== 'dangal' &&
               p.category !== 'khokho' &&
-              p.category !== 'table-tennis'
+              p.category !== 'table-tennis' &&
+              p.category !== 'badminton'
           );
           const filteredPhotos =
-            galleryTab === 'table-tennis'
-              ? ttPhotos
-              : galleryTab === 'khokho'
-                ? khokhoPhotos
-                : galleryTab === 'dangal'
-                  ? dangalPhotos
-                  : galleryTab === 'other'
-                    ? otherPhotos
-                    : KHEL_GALLERY_PHOTOS;
+            galleryTab === 'badminton'
+              ? badmintonPhotos
+              : galleryTab === 'table-tennis'
+                ? ttPhotos
+                : galleryTab === 'khokho'
+                  ? khokhoPhotos
+                  : galleryTab === 'dangal'
+                    ? dangalPhotos
+                    : galleryTab === 'other'
+                      ? otherPhotos
+                      : KHEL_GALLERY_PHOTOS;
+
+          const badmintonShareText = isHi
+            ? [
+                BADMINTON_OFFICIAL_POST.openerHi,
+                BADMINTON_OFFICIAL_POST.introHi,
+                BADMINTON_OFFICIAL_POST.pendingNoteHi,
+                BADMINTON_OFFICIAL_POST.closingHi,
+                '',
+                BADMINTON_OFFICIAL_POST.hashtags,
+              ].join('\n')
+            : [
+                BADMINTON_OFFICIAL_POST.openerEn,
+                BADMINTON_OFFICIAL_POST.introEn,
+                BADMINTON_OFFICIAL_POST.pendingNoteEn,
+                BADMINTON_OFFICIAL_POST.closingEn,
+                '',
+                BADMINTON_OFFICIAL_POST.hashtags,
+              ].join('\n');
+
+          const handleCopyBadmintonPost = async () => {
+            try {
+              await navigator.clipboard.writeText(badmintonShareText);
+            } catch {
+              const el = document.createElement('textarea');
+              el.value = badmintonShareText;
+              el.setAttribute('readonly', '');
+              el.style.position = 'fixed';
+              el.style.opacity = '0';
+              document.body.appendChild(el);
+              el.select();
+              document.execCommand('copy');
+              document.body.removeChild(el);
+            }
+            setCopiedBadmintonPost(true);
+            window.setTimeout(() => setCopiedBadmintonPost(false), 2400);
+          };
 
           const ttShareText = isHi
             ? [
@@ -593,7 +643,11 @@ export function KhelMahotsavModals({
             <>
               <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-4">
                 <span className="text-xs font-bold tracking-wider text-[#1A237E]">
-                  {galleryTab === 'table-tennis'
+                  {galleryTab === 'badminton'
+                    ? isHi
+                      ? 'विधायक कप संभाग स्तरीय बैडमिंटन — पोस्ट एवं फोटो गैलरी (9)'
+                      : 'Vidhayak Cup Division Badminton — Post & Photo Gallery (9)'
+                    : galleryTab === 'table-tennis'
                     ? isHi
                       ? 'विधायक कप टेबल टेनिस (सीजन 02) — समापन एवं फोटो गैलरी (6)'
                       : 'Vidhayak Cup Table Tennis (Season 02) — Photo Gallery (6)'
@@ -623,6 +677,22 @@ export function KhelMahotsavModals({
                 {/* Category Tabs inside Photo Gallery */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-stone-100 border border-stone-200 rounded-lg">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setGalleryTab('badminton');
+                        setActivePhotoId(null);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                        galleryTab === 'badminton'
+                          ? 'bg-[#2E7D32] text-white'
+                          : 'text-stone-700 hover:text-[#1A237E]'
+                      }`}
+                    >
+                      {isHi
+                        ? `बैडमिंटन (${badmintonPhotos.length})`
+                        : `Badminton (${badmintonPhotos.length})`}
+                    </button>
                     <button
                       type="button"
                       onClick={() => {
@@ -711,6 +781,126 @@ export function KhelMahotsavModals({
                       : 'Click any photo to view full frame or save'}
                   </p>
                 </div>
+
+                {/* Official Badminton Post Card (Shown for Badminton & All Views) */}
+                {(galleryTab === 'badminton' || galleryTab === 'all') && (
+                  <article className="bg-gradient-to-br from-[#F0FDF4] via-[#FFFDF9] to-white border border-[#2E7D32]/30 rounded-xl p-5 sm:p-6 space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-[#1B5E20]">
+                        {isHi
+                          ? BADMINTON_OFFICIAL_POST.taglineHi
+                          : BADMINTON_OFFICIAL_POST.taglineEn}
+                      </span>
+                      <span className="font-medium text-stone-500 tabular-nums">
+                        {isHi
+                          ? BADMINTON_OFFICIAL_POST.dateHi
+                          : BADMINTON_OFFICIAL_POST.dateEn}
+                      </span>
+                    </div>
+
+                    <h3
+                      className={`text-lg sm:text-xl font-extrabold text-[#1A237E] leading-snug ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi
+                        ? BADMINTON_OFFICIAL_POST.headlineHi
+                        : BADMINTON_OFFICIAL_POST.headlineEn}
+                    </h3>
+
+                    <p
+                      className={`text-sm sm:text-base font-bold text-[#1B5E20] leading-relaxed ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi
+                        ? BADMINTON_OFFICIAL_POST.openerHi
+                        : BADMINTON_OFFICIAL_POST.openerEn}
+                    </p>
+
+                    <p
+                      className={`text-xs sm:text-sm text-stone-700 leading-relaxed ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi
+                        ? BADMINTON_OFFICIAL_POST.introHi
+                        : BADMINTON_OFFICIAL_POST.introEn}
+                    </p>
+
+                    <p
+                      className={`text-xs sm:text-sm font-semibold text-[#1A237E] bg-white/90 border border-[#2E7D32]/20 rounded-lg px-3.5 py-2.5 ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi
+                        ? BADMINTON_OFFICIAL_POST.pendingNoteHi
+                        : BADMINTON_OFFICIAL_POST.pendingNoteEn}
+                    </p>
+
+                    <p
+                      className={`text-xs sm:text-sm text-stone-700 leading-relaxed ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {isHi
+                        ? BADMINTON_OFFICIAL_POST.closingHi
+                        : BADMINTON_OFFICIAL_POST.closingEn}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#2E7D32]/15">
+                      <p className="text-xs font-semibold text-[#1B5E20]">
+                        {BADMINTON_OFFICIAL_POST.hashtags}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleCopyBadmintonPost}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1A237E] bg-white hover:bg-stone-50 border border-stone-200 rounded-md transition-colors cursor-pointer"
+                        >
+                          {copiedBadmintonPost ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-[#2E7D32]" aria-hidden="true" />
+                              <span>{isHi ? 'पोस्ट कॉपी हुआ' : 'Post Copied'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{isHi ? 'पोस्ट कॉपी करें' : 'Copy Post'}</span>
+                            </>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={shareBusyKey === 'badminton-post'}
+                          onClick={() =>
+                            void triggerKhelShare(
+                              'badminton-post',
+                              'विधायक कप संभाग स्तरीय बैडमिंटन प्रतियोगिता',
+                              badmintonShareText,
+                              '/assets/badminton/badminton-01-group-banner.jpg',
+                              'badminton-2026.jpg',
+                              'khel-mahotsav/division-badminton'
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
+                        >
+                          <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {shareBusyKey === 'badminton-post'
+                              ? isHi
+                                ? 'तैयार हो रहा...'
+                                : 'Preparing...'
+                              : isHi
+                                ? 'फ़ोटो सहित शेयर'
+                                : 'Share w/ Image'}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                )}
 
                 {/* Official Table Tennis Post Card (Shown for Table Tennis & All Views) */}
                 {(galleryTab === 'table-tennis' || galleryTab === 'all') && (

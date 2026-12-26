@@ -65,7 +65,7 @@ export interface FanPollOption {
 export interface KhelGalleryPhoto {
   id: string;
   src: string;
-  category?: 'dangal' | 'khokho' | 'table-tennis' | 'hockey' | 'khel';
+  category?: 'dangal' | 'khokho' | 'table-tennis' | 'badminton' | 'hockey' | 'khel';
   isPortrait?: boolean;
   titleHi: string;
   titleEn: string;
@@ -155,6 +155,32 @@ export const TABLE_TENNIS_OFFICIAL_POST = {
   closingEn:
     'Heartfelt congratulations and best wishes for a bright future to all winners, runners-up, and participating players and teams!',
   hashtags: '#नरसिंहखेलमहोत्सव2026 #मणिनागेंद्रसिंहफाउंडेशन #विधायककप #टेबलटेनिस',
+} as const;
+
+export const BADMINTON_OFFICIAL_POST = {
+  taglineHi: 'विधायक कप संभाग स्तरीय बैडमिंटन प्रतियोगिता · मुख्य झलकियाँ',
+  taglineEn: 'Vidhayak Cup Division Level Badminton · Official Highlights',
+  headlineHi:
+    'संभाग स्तरीय बैडमिंटन प्रतियोगिता — बैडमिंटन हॉल (खेल विभाग), शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर',
+  headlineEn:
+    'Division Level Badminton Championship — Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur',
+  dateHi: '25 दिसंबर 2026',
+  dateEn: '25 December 2026',
+  openerHi:
+    'खेल प्रतिभाओं को प्रोत्साहन देना और युवाओं को खेलों के प्रति प्रेरित करना हमारी प्राथमिकता है।',
+  openerEn:
+    'Encouraging sporting talent and inspiring youth toward athletics is our priority.',
+  introHi:
+    '25 दिसंबर 2026 को शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर बैडमिंटन हॉल (खेल विभाग) में मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में आयोजित विधायक कप संभाग स्तरीय बैडमिंटन प्रतियोगिता में प्रतिभागी खिलाड़ियों से परिचय प्राप्त किया गया एवं उनका उत्साहवर्धन किया गया।',
+  introEn:
+    'On 25 December 2026 at the Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur, dignitaries met and encouraged participating athletes during the Vidhayak Cup Division Level Badminton Championship organized under the aegis of Mani Nagendra Singh Foundation.',
+  pendingNoteHi: 'विजेता एवं उपविजेता परिणाम की आधिकारिक सूची शीघ्र ही अपडेट की जाएगी।',
+  pendingNoteEn: 'Official list of winners and runners-up will be updated shortly.',
+  closingHi:
+    'सभी प्रतिभागी खिलाड़ियों एवं सहयोगी संस्थाओं को हार्दिक शुभकामनाएँ एवं उज्ज्वल भविष्य की मंगलकामनाएँ!',
+  closingEn:
+    'Warm best wishes to all participating players and partner associations for a bright sporting future!',
+  hashtags: '#विधायक_कप #खेल_प्रतिभा #नरसिंहखेलमहोत्सव2026 #मणिनागेंद्रसिंहफाउंडेशन',
 } as const;
 
 export interface LiveBroadcastSlot {
@@ -429,35 +455,41 @@ export const KHEL_TOURNAMENTS: KhelTournament[] = [
     levelEn: 'Division Level (Vidhayak Cup)',
     participationHi: 'अंडर-15, 17, 19, ओपन व वेटरन्स (40+ से 55+) · निःशुल्क प्रवेश',
     participationEn: 'U-15, U-17, U-19, Open & Veterans (40+–55+) · Free Entry',
-    venueHi: 'खेल एवं युवा कल्याण क्रीडांगन हॉल (चर्च ग्राउंड), नरसिंहपुर',
-    venueEn: 'Sports & Youth Welfare Kreedangan Hall (Church Ground), Narsinghpur',
+    venueHi: 'बैडमिंटन हॉल (खेल विभाग), शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर',
+    venueEn: 'Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur',
     endDate: '2026-12-25',
     endHourIst: 18,
     status: 'completed',
     actions: [
       {
-        labelHi: 'संपूर्ण विवरण व श्रेणियाँ',
-        labelEn: 'Details & Categories',
+        labelHi: 'संपूर्ण विवरण व पोस्ट',
+        labelEn: 'Full Post & Details',
         modalType: 'winners',
         variant: 'primary',
+      },
+      {
+        labelHi: 'फोटो गैलरी (9)',
+        labelEn: 'Photo Gallery (9)',
+        modalType: 'gallery',
+        variant: 'secondary',
       },
     ],
     modalHeadingHi: 'संभाग स्तरीय बैडमिंटन प्रतियोगिता — विधायक कप (25 दिसंबर 2026 · संपन्न)',
     modalHeadingEn: 'Division Level Badminton Championship — Vidhayak Cup (25 Dec 2026 · Completed)',
     modalIntroHi:
-      'मणिनागेंद्र सिंह फाउंडेशन एवं सहयोगी संस्था नरसिंहपुर जिला बैडमिंटन वेलफेयर एसोसिएशन के संयुक्त तत्वावधान में खेल एवं युवा कल्याण क्रीडांगन हॉल (चर्च ग्राउंड), नरसिंहपुर में संभाग स्तरीय बैडमिंटन प्रतियोगिता (महिला एवं पुरुष) 25 दिसंबर 2026 को सफलतापूर्वक संपन्न हुई। विजेता एवं उपविजेता परिणाम की आधिकारिक सूची शीघ्र ही अपडेट की जाएगी।',
+      'मणिनागेंद्र सिंह फाउंडेशन एवं सहयोगी संस्था नरसिंहपुर जिला बैडमिंटन वेलफेयर एसोसिएशन के संयुक्त तत्वावधान में बैडमिंटन हॉल (खेल विभाग), शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर में संभाग स्तरीय बैडमिंटन प्रतियोगिता (महिला एवं पुरुष) सफलतापूर्वक संपन्न हुई। कार्यक्रम में प्रतिभागी खिलाड़ियों से परिचय प्राप्त कर उनका उत्साहवर्धन किया गया। विजेता एवं उपविजेता परिणाम की आधिकारिक सूची शीघ्र ही अपडेट की जाएगी।',
     modalIntroEn:
-      'Organized by Mani Nagendra Singh Foundation in association with Narsinghpur District Badminton Welfare Association at Sports & Youth Welfare Kreedangan Hall (Church Ground), Narsinghpur, the Division Level Badminton Championship successfully concluded on 25 December 2026. The official winners and runners-up list will be updated shortly.',
+      'Organized by Mani Nagendra Singh Foundation in association with Narsinghpur District Badminton Welfare Association at the Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur, the Division Level Badminton Championship successfully concluded. Participating athletes were greeted and encouraged during the event. The official winners and runners-up list will be updated shortly.',
     highlightsHi: [
-      'प्रवेश शुल्क: पूर्णतः निःशुल्क · प्रतिभागियों के लिए आधार कार्ड लाना अनिवार्य है',
-      'पुरस्कार: प्रत्येक प्रतियोगिता विजेता को ट्रॉफी एवं प्रमाण-पत्र तथा महिला एवं पुरुष वर्ग में समान नगद राशि',
-      'पहली तीन आयु श्रेणियों (अंडर-15, अंडर-17, अंडर-19) एवं ओपन वर्ग में एकल व युगल दोनों मुकाबले होंगे; वेटरन्स केवल युगल होगा',
+      'खेल प्रतिभाओं को प्रोत्साहन देना और युवाओं को खेलों के प्रति प्रेरित करना हमारी प्राथमिकता है (#विधायक_कप #खेल_प्रतिभा)',
+      'शिवाजी क्रिकेट स्टेडियम बैडमिंटन हॉल (खेल विभाग) में प्रतिभागी खिलाड़ियों से परिचय प्राप्त कर उत्साहवर्धन किया गया',
+      'प्रवेश शुल्क: पूर्णतः निःशुल्क · अंडर-15, अंडर-17, अंडर-19, ओपन (एकल व युगल) एवं वेटरन्स (40+, 45+, 50+, 55+ युगल)',
       'संपर्क सूत्र: हरभजन सिंह खनूजा (9425168523), अम्बरीश शर्मा (8770673736), विनोद वर्मा (9926409229)',
     ],
     highlightsEn: [
-      'Entry Fee: Free Entry · Valid Aadhaar Card is mandatory for participation',
-      'Prizes: Official Trophy & Certificate for every category winner plus equal cash prizes in Women & Men divisions',
-      'U-15, U-17, U-19, and Open categories include both Singles & Doubles; Veterans (40+, 45+, 50+, 55+) is Doubles only',
+      'Encouraging sporting talent and inspiring youth toward athletics is our priority (#VidhayakCup)',
+      'Dignitaries interacted with and encouraged participating athletes at Shivaji Cricket Stadium Badminton Hall (Sports Dept.)',
+      'Free Entry · U-15, U-17, U-19, Open (Singles & Doubles) and Veterans (40+, 45+, 50+, 55+ Doubles)',
       'Official Contacts: Harbhajan Singh Khanuja (9425168523), Ambrish Sharma (8770673736), Vinod Verma (9926409229)',
     ],
     tableHeadersHi: ['क्रमांक', 'प्रतियोगिता श्रेणी', 'प्रतिभागी एवं प्रारूप'],
@@ -805,6 +837,105 @@ export const KHEL_FAN_POLL_OPTIONS: FanPollOption[] = [
 ];
 
 export const KHEL_GALLERY_PHOTOS: KhelGalleryPhoto[] = [
+  {
+    id: 'badminton-01-group-banner',
+    src: '/assets/badminton/badminton-01-group-banner.jpg',
+    category: 'badminton',
+    titleHi: 'विधायक कप संभाग स्तरीय बैडमिंटन प्रतियोगिता — खिलाड़ियों एवं अतिथियों के साथ सामूहिक छायाचित्र',
+    titleEn: 'Vidhayak Cup Division Level Badminton — Group Photo with Players & Dignitaries',
+    eventHi: 'बैडमिंटन हॉल (खेल विभाग), शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर',
+    eventEn: 'Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-02-guest-welcome',
+    src: '/assets/badminton/badminton-02-guest-welcome.jpg',
+    category: 'badminton',
+    titleHi: 'संभाग स्तरीय बैडमिंटन प्रतियोगिता के अवसर पर अतिथि स्वागत एवं सम्मान',
+    titleEn: 'Guest Welcome & Felicitation at the Division Level Badminton Championship',
+    eventHi: 'विधायक कप बैडमिंटन · नरसिंहपुर',
+    eventEn: 'Vidhayak Cup Badminton · Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-03-players-intro',
+    src: '/assets/badminton/badminton-03-players-intro.jpg',
+    category: 'badminton',
+    titleHi: 'प्रतिभागी खिलाड़ियों से परिचय प्राप्त कर उनका उत्साहवर्धन',
+    titleEn: 'Interacting with & Encouraging Participating Badminton Players',
+    eventHi: 'बैडमिंटन हॉल (खेल विभाग), शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर',
+    eventEn: 'Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-04-players-meet',
+    src: '/assets/badminton/badminton-04-players-meet.jpg',
+    category: 'badminton',
+    titleHi: 'युवा बैडमिंटन खिलाड़ियों से संवाद एवं उज्ज्वल भविष्य की शुभकामनाएँ',
+    titleEn: 'Meeting Young Badminton Players and Extending Best Wishes',
+    eventHi: 'मणिनागेंद्र सिंह फाउंडेशन · विधायक कप बैडमिंटन',
+    eventEn: 'Mani Nagendra Singh Foundation · Vidhayak Cup Badminton',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-05-match-serve',
+    src: '/assets/badminton/badminton-05-match-serve.jpg',
+    category: 'badminton',
+    titleHi: 'इंडोर बैडमिंटन कोर्ट पर रोमांचक मुकाबले का क्षण',
+    titleEn: 'Thrilling Match Action Inside the Indoor Badminton Court',
+    eventHi: 'संभाग स्तरीय बैडमिंटन प्रतियोगिता · नरसिंहपुर',
+    eventEn: 'Division Level Badminton Championship · Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-06-match-rally',
+    src: '/assets/badminton/badminton-06-match-rally.jpg',
+    category: 'badminton',
+    titleHi: 'निर्णायक एवं दर्शकों के बीच कोर्ट पर तेज़ बैडमिंटन रैली',
+    titleEn: 'Fast-Paced Badminton Rally with Umpire & Officials Courtside',
+    eventHi: 'बैडमिंटन हॉल (खेल विभाग), नरसिंहपुर',
+    eventEn: 'Badminton Hall (Sports Dept.), Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-07-court-action',
+    src: '/assets/badminton/badminton-07-court-action.jpg',
+    category: 'badminton',
+    titleHi: 'प्रतिभागी खिलाड़ियों के उत्साह के बीच चलता हुआ मुकाबला',
+    titleEn: 'Competitive Rally Watched by Fellow Athletes Courtside',
+    eventHi: 'विधायक कप बैडमिंटन · नरसिंहपुर',
+    eventEn: 'Vidhayak Cup Badminton · Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-08-stage-guests',
+    src: '/assets/badminton/badminton-08-stage-guests.jpg',
+    category: 'badminton',
+    titleHi: 'आयोजन मंच पर उपस्थित अतिथिगण एवं आयोजन समिति सदस्य',
+    titleEn: 'Dignitaries & Organizing Committee Members on the Stage',
+    eventHi: 'शिवाजी क्रिकेट स्टेडियम, नरसिंहपुर',
+    eventEn: 'Shivaji Cricket Stadium, Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
+  {
+    id: 'badminton-09-event-guests',
+    src: '/assets/badminton/badminton-09-event-guests.jpg',
+    category: 'badminton',
+    titleHi: 'मंच से मुकाबलों का अवलोकन करते अतिथि एवं नन्हे दर्शक',
+    titleEn: 'Guests & Young Spectators Watching Matches from the Stage',
+    eventHi: 'संभाग स्तरीय बैडमिंटन प्रतियोगिता · नरसिंहपुर',
+    eventEn: 'Division Level Badminton Championship · Narsinghpur',
+    dateHi: '25 दिसंबर 2026',
+    dateEn: '25 Dec 2026',
+  },
   {
     id: 'tt-01-hall-banner',
     src: '/assets/table-tennis/tt-01-hall-banner.jpg',

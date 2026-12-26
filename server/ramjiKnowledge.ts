@@ -152,7 +152,8 @@ D. Associate Sports Body — Sahyog Kreeda Mandal, Gotegaon (सहयोग क
   2. State Open Table Tennis Tournament (Season 02 — Vidhayak Cup) — COMPLETED on 20 Dec 2026 (Sunday) at Church Ground New Indoor Hall, Narsinghpur (jointly organized by Mani Nagendra Singh Foundation & Sahyog Kreeda Mandal, Gotegaon):
      * Participating Teams: Narsinghpur, Gadarwara, Kareli, Barman & Gotegaon (Sarra). Categories: Men's Team (3), Men's Single, Men's 45+, Women's Singles.
      * Official winners & runners-up results will be updated shortly (do NOT invent or mix in Kho-Kho winners). 6 official tournament photos are available in the website Photo Gallery.
-  3. Division Level Badminton Championship (Vidhayak Cup) — COMPLETED on 25 Dec 2026 at Sports & Youth Welfare Kreedangan Hall (Church Ground), Narsinghpur. Division Level. Women & Men divisions.
+  3. Division Level Badminton Championship (Vidhayak Cup) — COMPLETED on 25 Dec 2026 at Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur. Division Level. Women & Men divisions.
+     * Official Post Summary: On 25 Dec 2026, dignitaries met and encouraged participating athletes at the Badminton Hall (Sports Dept.), Shivaji Cricket Stadium, Narsinghpur — reaffirming the commitment to promote sporting talent and inspire youth. 9 official photos are available in the website Photo Gallery.
      * Categories: Under-15, Under-17, Under-19 (Boys/Girls Singles & Doubles), Open (Men/Women Singles & Doubles), Veterans 40+, 45+, 50+, 55+ (Doubles only).
      * Entry & Prizes: Free Entry; Aadhaar Card mandatory. Winners receive Trophy & Certificate plus equal cash prizes in Women & Men divisions (official winners/runners-up list will be updated shortly — do not invent names or prize figures).
      * Contacts: Harbhajan Singh Khanuja (9425168523), Ambrish Sharma (8770673736), Vinod Verma (9926409229).
