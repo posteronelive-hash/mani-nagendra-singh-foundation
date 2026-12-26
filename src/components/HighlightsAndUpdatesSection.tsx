@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CalendarDays,
+  ChevronLeft,
   ChevronRight,
   Clock,
+  Download,
   Droplets,
   ExternalLink,
   HeartHandshake,
@@ -47,6 +49,55 @@ const KAVI_SAMMELAN_LIVE_VIDEO_URL =
 const BLOOD_PHYSIO_POSTER = '/assets/events/monu-bhaiya-blood-physio-2026.jpg';
 const TENNIS_CRICKET_POSTER = '/assets/events/monu-bhaiya-cricket-2026.jpg';
 
+const KAVI_SAMMELAN_GALLERY: {
+  src: string;
+  captionHi: string;
+  captionEn: string;
+}[] = Array.from({ length: 24 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  const src = `/assets/kavi-sammelan/kavi-${num}.jpg`;
+  const custom: Record<number, { hi: string; en: string }> = {
+    1: {
+      hi: 'विराट कवि सम्मेलन — अटल पथ मंच से ओजस्वी काव्य पाठ (25 दिसंबर 2026)',
+      en: 'Virat Kavi Sammelan — Poetic recital on stage at Atal Path (25 Dec 2026)',
+    },
+    3: {
+      hi: 'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल द्वारा कवि श्री गुरु सक्सेना जी का तिलक व स्वागत',
+      en: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel welcoming poet Shri Guru Saxena Ji with tilak',
+    },
+    5: {
+      hi: 'अटल पथ, नरसिंहपुर में पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल एवं विशाल श्रोता समूह',
+      en: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel with large audience at Atal Path, Narsinghpur',
+    },
+    7: {
+      hi: 'काव्य पाठ का आनंद व उत्साहवर्धन करते पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल एवं श्रोतागण',
+      en: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel and audience enjoying poetic performances',
+    },
+    10: {
+      hi: 'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल द्वारा मंच पर कवि का शॉल व स्मृति-चिह्न से सम्मान',
+      en: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel honoring an invited poet with shawl & memento',
+    },
+    15: {
+      hi: 'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल द्वारा वरिष्ठ कवि श्री गुरु सक्सेना जी का सम्मान',
+      en: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel felicitating senior poet Shri Guru Saxena Ji',
+    },
+    20: {
+      hi: 'मणिनागेंद्र सिंह फाउंडेशन मंच पर पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल द्वारा कवि सम्मान',
+      en: 'Poet felicitation by Former Minister of State Hon’ble Shri Jalam Singh Ji Patel on MNSF stage',
+    },
+    24: {
+      hi: 'विराट कवि सम्मेलन की प्रथम पंक्ति में पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल एवं नागरिकगण',
+      en: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel seated in the front row at Atal Path',
+    },
+  };
+  const c = custom[i + 1];
+  return {
+    src,
+    captionHi: c?.hi ?? `विराट कवि सम्मेलन — अटल पथ, नरसिंहपुर (25 दिसंबर 2026) · झलकी #${num}`,
+    captionEn: c?.en ?? `Virat Kavi Sammelan — Atal Path, Narsinghpur (25 Dec 2026) · Highlight #${num}`,
+  };
+});
+
 function buildLiveEmbedUrl(rawUrl: string): string | null {
   const url = rawUrl.trim();
   if (!url) return null;
@@ -68,6 +119,7 @@ export function HighlightsAndUpdatesSection({
 }: HighlightsAndUpdatesSectionProps) {
   const { activeNotices } = useCms();
   const [activeModal, setActiveModal] = useState<HighlightModalKey>(null);
+  const [kaviLightboxIdx, setKaviLightboxIdx] = useState<number | null>(null);
   const [bloodRegOpen, setBloodRegOpen] = useState(false);
   const [shareBusyKey, setShareBusyKey] = useState<string | null>(null);
   const [shareNotice, setShareNotice] = useState<string>('');
@@ -80,13 +132,28 @@ export function HighlightsAndUpdatesSection({
   }, [externalEventRequest]);
 
   useEffect(() => {
-    if (!activeModal) return;
+    if (!activeModal) {
+      setKaviLightboxIdx(null);
+      return;
+    }
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveModal(null);
+      if (e.key === 'Escape') {
+        if (kaviLightboxIdx !== null) {
+          setKaviLightboxIdx(null);
+        } else {
+          setActiveModal(null);
+        }
+      } else if (kaviLightboxIdx !== null && e.key === 'ArrowRight') {
+        setKaviLightboxIdx((kaviLightboxIdx + 1) % KAVI_SAMMELAN_GALLERY.length);
+      } else if (kaviLightboxIdx !== null && e.key === 'ArrowLeft') {
+        setKaviLightboxIdx(
+          (kaviLightboxIdx - 1 + KAVI_SAMMELAN_GALLERY.length) % KAVI_SAMMELAN_GALLERY.length
+        );
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [activeModal]);
+  }, [activeModal, kaviLightboxIdx]);
 
   const kaviPoets =
     lang === 'hi'
@@ -140,7 +207,7 @@ export function HighlightsAndUpdatesSection({
         ];
 
   const kaviShareText =
-    'भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती पर विभिन्न विकास कार्यों के लोकार्पण एवं भव्य कवि सम्मेलन (संपन्न · रिकॉर्डिंग देखें)।\n\nदिनांक: 25 दिसंबर 2026 (शुक्रवार)\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन\n\nसंपन्न कार्यक्रमों की रूपरेखा:\n• दोपहर 3:00 बजे – युवा संवाद, अटल पथ नरसिंहपुर\n• सायं 6:00 बजे – अटल पार्क लोकार्पण, सदर मंदिर के पीछे नरसिंहपुर\n• सायं 6:30 बजे – अटल पथ लोकार्पण, नरसिंहपुर\n• सायं 7:00 बजे – भव्य कवि सम्मेलन, अटल पथ नरसिंहपुर\n\nसंपूर्ण रिकॉर्डिंग एवं विवरण देखने के लिए वेबसाइट खोलें:\n#नरसिंहपुर #कविसम्मेलन #कविता #अटलजी';
+    'श्रद्धेय भारत रत्न एवं पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की 102वीं जयंती के अवसर पर 25 दिसंबर 2026 को रात्रि में अटल पथ, नरसिंहपुर में मणिनागेंद्र सिंह फाउंडेशन द्वारा आयोजित विराट कवि सम्मेलन सफलतापूर्वक संपन्न हुआ।\n\nइस अवसर पर पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल ने शामिल होकर कवियों का सम्मान किया और उनकी ओजस्वी एवं भावपूर्ण काव्य प्रस्तुतियों का आनंद लिया। साहित्य, संस्कृति और राष्ट्रभावना से ओतप्रोत यह आयोजन अत्यंत आनंददायी एवं प्रेरणादायी रहा।\n\nसंपूर्ण रिकॉर्डिंग एवं 24 फ़ोटो देखने के लिए वेबसाइट खोलें:\n#अटल_बिहारी_वाजपेयी #मणिनागेंद्र_सिंह_फाउंडेशन';
 
   const bloodPhysioShareText =
     '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏\n\nमोनू भैया हमेशा कहते थे - "जीवन का असली मतलब दूसरों के काम आना है।"\nउनकी पुण्य स्मृति में *रक्तदान शिविर एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर* का आयोजन (ओम फिजियोथेरेपी क्लिनिक एवं मोनू भैया मित्र मंडल के सहयोग से):\n\n📍 स्थान: शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव\n🗓️ दिनांक: 28 दिसंबर 2026 (सोमवार)\n⏰ समय: सुबह 10:00 बजे से\n📌 जिला: नरसिंहपुर\n\nरक्तदान महादान — रक्तदान करें, जीवन बचाएं।\nMiss U भैया... आप हमेशा हमारे दिलों में रहोगे ❤️🕊️';
@@ -173,10 +240,10 @@ export function HighlightsAndUpdatesSection({
       const payload =
         key === 'kavi-sammelan'
           ? {
-              title: 'अटल जी जन्म जयंती समारोह — 25 दिसंबर 2026',
+              title: 'विराट कवि सम्मेलन — अटल जी 102वीं जयंती (25 दिसंबर 2026)',
               text: kaviShareText,
-              imageUrl: ATAL_JAYANTI_POSTER,
-              fileName: 'atal-jayanti-25-dec-2026.jpg',
+              imageUrl: '/assets/kavi-sammelan/kavi-10.jpg',
+              fileName: 'kavi-sammelan-25-dec-2026.jpg',
               pageHash: 'kavi-sammelan',
             }
           : key === 'blood-physio'
@@ -1186,6 +1253,69 @@ export function HighlightsAndUpdatesSection({
                 );
               })()}
 
+              {activeModal === 'kavi-sammelan' && (
+                <div className="mb-5 space-y-4">
+                  <div className="rounded-xl border border-[#FFB300]/50 bg-gradient-to-br from-[#FFFBEB] via-white to-[#FFF7ED] p-4 sm:p-5 space-y-2.5">
+                    <p className="text-xs font-extrabold tracking-wide text-[#B91C1C]">
+                      {lang === 'hi'
+                        ? 'आधिकारिक कार्यक्रम रिपोर्ट · 25 दिसंबर 2026 (102वीं जयंती)'
+                        : 'Official Event Summary · 25 December 2026 (102nd Birth Anniversary)'}
+                    </p>
+                    <p
+                      className={`text-sm text-stone-800 leading-relaxed ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {lang === 'hi'
+                        ? 'श्रद्धेय भारत रत्न एवं पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की 102वीं जयंती के अवसर पर 25 दिसंबर 2026 की रात्रि में अटल पथ, नरसिंहपुर में मणिनागेंद्र सिंह फाउंडेशन द्वारा आयोजित विराट कवि सम्मेलन में पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल शामिल हुए।'
+                        : 'On 25 December 2026, marking the 102nd Birth Anniversary of Bharat Ratna and former Prime Minister Late Shri Atal Bihari Vajpayee Ji, Former Minister of State Hon’ble Shri Jalam Singh Ji Patel attended the Virat Kavi Sammelan organized by Mani Nagendra Singh Foundation at Atal Path, Narsinghpur.'}
+                    </p>
+                    <p
+                      className={`text-sm text-stone-800 leading-relaxed ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {lang === 'hi'
+                        ? 'इस अवसर पर उन्होंने कवियों का शॉल एवं स्मृति-चिह्न से सम्मान कर उनकी ओजस्वी एवं भावपूर्ण काव्य प्रस्तुतियों का आनंद लिया। साहित्य, संस्कृति और राष्ट्रभावना से ओतप्रोत यह आयोजन अत्यंत आनंददायी एवं प्रेरणादायी रहा।'
+                        : 'He honored the invited poets with shawls and mementos and enjoyed their stirring poetic recitals. Steeped in literature, culture, and patriotism, the gathering was deeply joyful and inspiring.'}
+                    </p>
+                    <p className="text-xs font-semibold text-[#1A237E]">
+                      #अटल_बिहारी_वाजपेयी #मणिनागेंद्र_सिंह_फाउंडेशन
+                    </p>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                        {lang === 'hi'
+                          ? `कवि सम्मेलन फोटो गैलरी (${KAVI_SAMMELAN_GALLERY.length} HD फ़ोटो)`
+                          : `Kavi Sammelan Photo Gallery (${KAVI_SAMMELAN_GALLERY.length} HD Photos)`}
+                      </h4>
+                      <span className="text-[11px] text-stone-500">
+                        {lang === 'hi' ? 'बड़ा देखने हेतु क्लिक करें' : 'Click any photo to enlarge'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {KAVI_SAMMELAN_GALLERY.map((photo, idx) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setKaviLightboxIdx(idx)}
+                          className="group relative aspect-[16/10] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 hover:border-[#E65100] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65100]"
+                        >
+                          <img
+                            src={photo.src}
+                            alt={lang === 'hi' ? photo.captionHi : photo.captionEn}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-200"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div
                 className={`rounded-lg overflow-hidden border border-stone-200 mb-5 ${
                   activeModal === 'kavi-sammelan' ||
@@ -1561,6 +1691,89 @@ export function HighlightsAndUpdatesSection({
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {kaviLightboxIdx !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[80] bg-black/92 backdrop-blur-xs flex flex-col items-center justify-center p-4"
+          onClick={() => setKaviLightboxIdx(null)}
+        >
+          <div
+            className="max-w-5xl w-full flex flex-col gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between text-white text-xs sm:text-sm">
+              <span className="font-mono font-bold tabular-nums">
+                {kaviLightboxIdx + 1} / {KAVI_SAMMELAN_GALLERY.length}
+              </span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].src}
+                  download={`kavi-sammelan-${String(kaviLightboxIdx + 1).padStart(2, '0')}.jpg`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/15 hover:bg-white/25 text-white font-semibold"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>{lang === 'hi' ? 'डाउनलोड' : 'Download'}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setKaviLightboxIdx(null)}
+                  aria-label={lang === 'hi' ? 'फ़ोटो बंद करें' : 'Close photo'}
+                  className="w-9 h-9 inline-flex items-center justify-center rounded-md bg-white/15 hover:bg-white/25 text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="relative flex items-center justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setKaviLightboxIdx(
+                    (kaviLightboxIdx - 1 + KAVI_SAMMELAN_GALLERY.length) %
+                      KAVI_SAMMELAN_GALLERY.length
+                  )
+                }
+                aria-label={lang === 'hi' ? 'पिछली फ़ोटो' : 'Previous photo'}
+                className="absolute left-2 sm:left-3 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white inline-flex items-center justify-center cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <img
+                src={KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].src}
+                alt={
+                  lang === 'hi'
+                    ? KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionHi
+                    : KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionEn
+                }
+                className="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-2xl"
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  setKaviLightboxIdx((kaviLightboxIdx + 1) % KAVI_SAMMELAN_GALLERY.length)
+                }
+                aria-label={lang === 'hi' ? 'अगली फ़ोटो' : 'Next photo'}
+                className="absolute right-2 sm:right-3 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white inline-flex items-center justify-center cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p
+              className={`text-center text-xs sm:text-sm text-white/90 ${
+                lang === 'hi' ? 'font-devanagari' : ''
+              }`}
+            >
+              {lang === 'hi'
+                ? KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionHi
+                : KAVI_SAMMELAN_GALLERY[kaviLightboxIdx].captionEn}
+            </p>
           </div>
         </div>
       )}
