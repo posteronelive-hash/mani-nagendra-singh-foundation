@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowUp, PlayCircle, Share2 } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { HeroAndStats } from './components/HeroAndStats';
@@ -26,7 +26,6 @@ import { OrganizationHierarchyTree } from './components/OrganizationHierarchyTre
 import { CmsProvider } from './context/CmsContext';
 import type { PillarId } from './data/foundationData';
 import { navigateToHash, resolveHashRoute, type PageId } from './utils/routes';
-import { shareEventWithImage } from './utils/shareWithImage';
 
 function AppContent() {
   const [lang, setLang] = useState<'en' | 'hi'>('hi');
@@ -94,22 +93,6 @@ function AppContent() {
     id: 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     nonce: number;
   } | null>(null);
-  const [shareTopLiveBusy, setShareTopLiveBusy] = useState(false);
-
-  const handleShareTopLive = async () => {
-    setShareTopLiveBusy(true);
-    try {
-      await shareEventWithImage({
-        title: 'LIVE भव्य कवि सम्मेलन — अटल पथ, नरसिंहपुर',
-        text: 'भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती पर भव्य कवि सम्मेलन का सीधा प्रसारण!\n\nदिनांक: 25 दिसंबर 2026 (शुक्रवार)\nस्थान: अटल पथ, नरसिंहपुर (म.प्र.)\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन\n\nसीधा प्रसारण देखने के लिए वेबसाइट खोलें:',
-        imageUrl: '/assets/events/kavi-sammelan-2026.jpg',
-        fileName: 'kavi-sammelan-live-25-dec-2026.jpg',
-        pageHash: 'kavi-sammelan',
-      });
-    } finally {
-      setShareTopLiveBusy(false);
-    }
-  };
 
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -250,54 +233,6 @@ function AppContent() {
         <div key={currentPage} className="page-transition-enter">
           {currentPage === 'home' && (
             <>
-              <div className="bg-gradient-to-r from-[#991B1B] via-[#B91C1C] to-[#1A237E] text-white border-b-2 border-[#FFB300] shadow-md">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-                  <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-[#B91C1C] text-[11px] font-extrabold tracking-wider shrink-0">
-                      <span className="inline-flex h-2 w-2 rounded-full bg-[#DC2626] animate-pulse" aria-hidden="true" />
-                      LIVE
-                    </span>
-                    <p
-                      className={`text-xs sm:text-sm font-bold text-white leading-snug ${
-                        lang === 'hi' ? 'font-devanagari' : ''
-                      }`}
-                    >
-                      {lang === 'hi'
-                        ? 'भव्य कवि सम्मेलन (अटल जी जन्म जयंती · 25 दिसंबर 2026, अटल पथ नरसिंहपुर) — अभी सीधा प्रसारण जारी है!'
-                        : 'Grand Kavi Sammelan (Atal Jayanti · 25 Dec 2026, Atal Path Narsinghpur) — LIVE NOW!'}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => navigateToHash('#kavi-sammelan')}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#FFB300] hover:bg-[#FFA000] text-[#1A237E] text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>{lang === 'hi' ? 'यहीं लाइव देखें' : 'Watch Live Here'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={shareTopLiveBusy}
-                      onClick={() => void handleShareTopLive()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#16A34A] hover:bg-[#15803D] disabled:opacity-60 text-white text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>
-                        {shareTopLiveBusy
-                          ? lang === 'hi'
-                            ? 'तैयार हो रहा...'
-                            : 'Preparing...'
-                          : lang === 'hi'
-                            ? 'शेयर करें'
-                            : 'Share'}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
               <HeroAndStats
                 lang={lang}
                 onOpenDonateModal={() => openDonationModal('general-fund')}

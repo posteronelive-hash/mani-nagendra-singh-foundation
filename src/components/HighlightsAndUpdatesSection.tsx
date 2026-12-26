@@ -8,7 +8,6 @@ import {
   ExternalLink,
   HeartHandshake,
   MapPin,
-  Mic,
   Phone,
   PlayCircle,
   Share2,
@@ -52,11 +51,11 @@ function buildLiveEmbedUrl(rawUrl: string): string | null {
   const url = rawUrl.trim();
   if (!url) return null;
   if (/facebook\.com|fb\.watch/i.test(url)) {
-    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true`;
+    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=false`;
   }
   const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
   if (ytMatch?.[1]) {
-    return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+    return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=0&rel=0`;
   }
   return null;
 }
@@ -141,7 +140,7 @@ export function HighlightsAndUpdatesSection({
         ];
 
   const kaviShareText =
-    'भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती पर विभिन्न लोकार्पण एवं कवि सम्मेलन में सादर आमंत्रण!\n\nदिनांक: 25 दिसंबर 2026 (शुक्रवार)\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन\n\nकार्यक्रम की रूपरेखा:\n• दोपहर 3:00 बजे – युवा संवाद, अटल पथ नरसिंहपुर\n• सायं 6:00 बजे – अटल पार्क लोकार्पण, सदर मंदिर के पीछे नरसिंहपुर\n• सायं 6:30 बजे – अटल पथ लोकार्पण, नरसिंहपुर\n• सायं 7:00 बजे – भव्य कवि सम्मेलन, अटल पथ नरसिंहपुर\n\nआप सभी से कार्यक्रम में सहभागिता कर आयोजन की गरिमा बढ़ाने की अपील है।\n#नरसिंहपुर #कविसम्मेलन #कविता #अटलजी';
+    'भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती पर विभिन्न विकास कार्यों के लोकार्पण एवं भव्य कवि सम्मेलन (संपन्न · रिकॉर्डिंग देखें)।\n\nदिनांक: 25 दिसंबर 2026 (शुक्रवार)\nआयोजक: मणिनागेंद्र सिंह फाउंडेशन\n\nसंपन्न कार्यक्रमों की रूपरेखा:\n• दोपहर 3:00 बजे – युवा संवाद, अटल पथ नरसिंहपुर\n• सायं 6:00 बजे – अटल पार्क लोकार्पण, सदर मंदिर के पीछे नरसिंहपुर\n• सायं 6:30 बजे – अटल पथ लोकार्पण, नरसिंहपुर\n• सायं 7:00 बजे – भव्य कवि सम्मेलन, अटल पथ नरसिंहपुर\n\nसंपूर्ण रिकॉर्डिंग एवं विवरण देखने के लिए वेबसाइट खोलें:\n#नरसिंहपुर #कविसम्मेलन #कविता #अटलजी';
 
   const bloodPhysioShareText =
     '🙏 मोनू भैया की यादें - जन्मजयंती पर शत-शत नमन 🙏\n\nमोनू भैया हमेशा कहते थे - "जीवन का असली मतलब दूसरों के काम आना है।"\nउनकी पुण्य स्मृति में *रक्तदान शिविर एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर* का आयोजन (ओम फिजियोथेरेपी क्लिनिक एवं मोनू भैया मित्र मंडल के सहयोग से):\n\n📍 स्थान: शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव\n🗓️ दिनांक: 28 दिसंबर 2026 (सोमवार)\n⏰ समय: सुबह 10:00 बजे से\n📌 जिला: नरसिंहपुर\n\nरक्तदान महादान — रक्तदान करें, जीवन बचाएं।\nMiss U भैया... आप हमेशा हमारे दिलों में रहोगे ❤️🕊️';
@@ -364,135 +363,19 @@ export function HighlightsAndUpdatesSection({
                 </h3>
               </div>
               <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-[#1A237E] text-[#FFE082] text-xs font-bold whitespace-nowrap">
-                {lang === 'hi' ? '3 प्रमुख आगामी कार्यक्रम' : '3 Featured Upcoming Programs'}
+                {lang === 'hi' ? '2 प्रमुख आगामी कार्यक्रम' : '2 Featured Upcoming Programs'}
               </span>
             </div>
 
             <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-              {/* EVENT 1: AKHIL BHARTIYA VIRAT KAVI SAMMELAN - 25 DEC 2026 */}
-            <article className="bg-gradient-to-br from-[#FFFBEB] via-white to-[#FFF7ED] border-2 border-[#FFB300]/70 ring-1 ring-[#E65100]/20 shadow-[0_8px_24px_-12px_rgba(230,81,0,0.3)] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-150 hover:border-[#E65100]">
-              <div>
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#E65100] via-[#FFB300] to-[#1A237E]" />
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('kavi-sammelan')}
-                  className="block w-full aspect-[16/10] bg-[#FEF3C7] relative overflow-hidden border-b border-[#FFB300]/30 cursor-pointer"
-                >
-                  <img
-                    src={ATAL_JAYANTI_POSTER}
-                    alt={
-                      lang === 'hi'
-                        ? 'श्रद्धेय अटल बिहारी वाजपेयी जी जन्म जयंती समारोह — विभिन्न लोकार्पण एवं भव्य कवि सम्मेलन, 25 दिसंबर 2026, नरसिंहपुर'
-                        : 'Atal Bihari Vajpayee Ji Birth Anniversary — Inaugurations & Grand Kavi Sammelan, 25 December 2026, Narsinghpur'
-                    }
-                    className="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-200"
-                  />
-                </button>
-
-                <div className="p-6">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                    <span className="inline-flex items-center gap-1 font-bold tracking-wider text-[#E65100]">
-                      <Mic className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      {lang === 'hi' ? 'सादर आमंत्रण · 25 दिसंबर 2026' : 'UPCOMING · 25 DEC 2026'}
-                    </span>
-                    <span aria-hidden="true" className="text-stone-400">·</span>
-                    <span className="inline-flex items-center gap-1 text-stone-600 font-semibold">
-                      <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
-                      {lang === 'hi' ? 'दोपहर 3:00 से सायं 7:00 बजे तक' : '3:00 PM – 7:00 PM onwards'}
-                    </span>
-                  </div>
-
-                  <h3
-                    className={`mt-2 text-xl sm:text-2xl font-bold text-[#1A237E] leading-snug ${
-                      lang === 'hi' ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    {lang === 'hi'
-                      ? 'अटल जी जन्म जयंती: विभिन्न लोकार्पण एवं भव्य कवि सम्मेलन'
-                      : 'Atal Jayanti: Inaugurations & Grand Kavi Sammelan'}
-                  </h3>
-
-                  <p
-                    className={`mt-1.5 text-xs font-semibold text-[#BF360C] flex items-center gap-1.5 ${
-                      lang === 'hi' ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>
-                      {lang === 'hi'
-                        ? 'अटल पथ एवं सदर मंदिर के पीछे (अटल पार्क), नरसिंहपुर (म.प्र.)'
-                        : 'Atal Path & Atal Park (Behind Sadar Mandir), Narsinghpur (M.P.)'}
-                    </span>
-                  </p>
-
-                  <ul
-                    className={`mt-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs ${
-                      lang === 'hi' ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    {atalDaySchedule.map((slot) => (
-                      <li
-                        key={slot.time}
-                        className="rounded-lg bg-white/90 border border-[#FFB300]/45 px-2.5 py-1.5"
-                      >
-                        <p className="font-extrabold text-[#B91C1C] tabular-nums">{slot.time}</p>
-                        <p className="font-bold text-[#1A237E] leading-snug">{slot.title}</p>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <p className="mt-2.5 text-xs font-semibold text-[#1A237E]">
-                    #नरसिंहपुर #कविसम्मेलन #कविता #अटलजी
-                  </p>
-                </div>
-              </div>
-
-              <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('kavi-sammelan')}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
-                >
-                  <span className="inline-flex h-2 w-2 rounded-full bg-white animate-pulse shrink-0" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'लाइव देखें' : 'Watch Live'}</span>
-                  <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('kavi-sammelan')}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <CalendarDays className="w-4 h-4" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'पोस्टर व कविगण' : 'Poster & Poets'}</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={shareBusyKey === 'kavi-sammelan'}
-                  onClick={() => void triggerShare('kavi-sammelan')}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>
-                    {shareBusyKey === 'kavi-sammelan'
-                      ? lang === 'hi'
-                        ? 'तैयार हो रहा...'
-                        : 'Preparing...'
-                      : lang === 'hi'
-                        ? 'पोस्टर सहित शेयर'
-                        : 'Share w/ Image'}
-                  </span>
-                </button>
-              </div>
-            </article>
-
-            {/* EVENT 2: MONU BHAIYA JANMJAYANTI BLOOD DONATION & FREE PHYSIOTHERAPY CAMP - 28 DEC 2026 */}
-            <article className="bg-gradient-to-br from-[#FEF2F2] via-white to-[#FFF7ED] border-2 border-[#DC2626]/35 ring-1 ring-[#DC2626]/15 shadow-[0_8px_24px_-12px_rgba(185,28,28,0.25)] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-150 hover:border-[#B91C1C]">
-              <div>
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#B91C1C] via-[#E65100] to-[#1A237E]" />
+              {/* EVENT 1: MONU BHAIYA JANMJAYANTI BLOOD DONATION & FREE PHYSIOTHERAPY CAMP - 28 DEC 2026 */}
+            <article className="lg:col-span-2 bg-gradient-to-br from-[#FEF2F2] via-white to-[#FFF7ED] border-2 border-[#DC2626]/35 ring-1 ring-[#DC2626]/15 shadow-[0_8px_24px_-12px_rgba(185,28,28,0.25)] rounded-xl overflow-hidden transition-all duration-150 hover:border-[#B91C1C]">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#B91C1C] via-[#E65100] to-[#1A237E]" />
+              <div className="grid grid-cols-1 lg:grid-cols-12">
                 <button
                   type="button"
                   onClick={() => setActiveModal('blood-physio')}
-                  className="block w-full aspect-[16/10] bg-[#FFF5F5] relative overflow-hidden border-b border-[#DC2626]/20 cursor-pointer"
+                  className="lg:col-span-5 block w-full bg-[#FFF5F5] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-[#DC2626]/20 cursor-pointer flex items-center justify-center"
                 >
                   <img
                     src={BLOOD_PHYSIO_POSTER}
@@ -501,98 +384,100 @@ export function HighlightsAndUpdatesSection({
                         ? 'मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी परामर्श शिविर, 28 दिसंबर 2026'
                         : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp, 28 December 2026'
                     }
-                    className="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-200"
+                    className="w-full h-full max-h-[360px] object-contain hover:scale-[1.02] transition-transform duration-200"
                   />
                 </button>
 
-                <div className="p-6">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                    <span className="inline-flex items-center gap-1 font-bold tracking-wider text-[#B91C1C]">
-                      <HeartHandshake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      {lang === 'hi' ? 'पुण्य स्मृति · 28 दिसंबर 2026' : 'TRIBUTE CAMP · 28 DEC 2026'}
-                    </span>
-                    <span aria-hidden="true" className="text-stone-400">·</span>
-                    <span className="inline-flex items-center gap-1 text-stone-600 font-semibold">
-                      <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
-                      {lang === 'hi' ? 'सुबह 10:00 बजे से' : '10:00 AM onwards'}
-                    </span>
+                <div className="lg:col-span-7 p-6 flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                      <span className="inline-flex items-center gap-1 font-bold tracking-wider text-[#B91C1C]">
+                        <HeartHandshake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        {lang === 'hi' ? 'पुण्य स्मृति · 28 दिसंबर 2026' : 'TRIBUTE CAMP · 28 DEC 2026'}
+                      </span>
+                      <span aria-hidden="true" className="text-stone-400">·</span>
+                      <span className="inline-flex items-center gap-1 text-stone-600 font-semibold">
+                        <Clock className="w-3.5 h-3.5 text-[#1A237E]" aria-hidden="true" />
+                        {lang === 'hi' ? 'सुबह 10:00 बजे से' : '10:00 AM onwards'}
+                      </span>
+                    </div>
+
+                    <h3
+                      className={`mt-2 text-xl sm:text-2xl font-bold text-[#1A237E] leading-snug ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {lang === 'hi'
+                        ? 'मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर'
+                        : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp'}
+                    </h3>
+
+                    <p
+                      className={`mt-1.5 text-xs font-semibold text-[#991B1B] flex items-center gap-1.5 ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>
+                        {lang === 'hi'
+                          ? 'शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव, जिला नरसिंहपुर'
+                          : 'Govt. Community Health Center (Govt. Hospital), Gotegaon, Narsinghpur'}
+                      </span>
+                    </p>
+
+                    <p
+                      className={`mt-2.5 text-sm text-stone-700 leading-relaxed ${
+                        lang === 'hi' ? 'font-devanagari' : ''
+                      }`}
+                    >
+                      {lang === 'hi'
+                        ? '“जीवन का असली मतलब दूसरों के काम आना है।” — आपका एक यूनिट खून किसी की जिंदगी बचा सकता है। मोनू भैया मित्र मंडल एवं ओम फिजियोथेरेपी क्लिनिक के सहयोग से आयोजित।'
+                        : '“The true meaning of life is to serve others.” One unit of blood can save a life. Held in collaboration with Monu Bhaiya Mitra Mandal & Om Physiotherapy Clinic, Gotegaon.'}
+                    </p>
+
+                    <p className="mt-2 text-xs font-semibold text-[#B91C1C]">
+                      {lang === 'hi'
+                        ? 'Miss U भैया... आप हमेशा हमारे दिलों में रहोगे ❤️🕊️'
+                        : 'Miss U Bhaiya... Always in our hearts ❤️🕊️'}
+                    </p>
                   </div>
 
-                  <h3
-                    className={`mt-2 text-xl sm:text-2xl font-bold text-[#1A237E] leading-snug ${
-                      lang === 'hi' ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    {lang === 'hi'
-                      ? 'मोनू भैया जन्मजयंती — रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर'
-                      : 'Monu Bhaiya Birth Anniversary — Blood Donation & Free Physiotherapy Camp'}
-                  </h3>
-
-                  <p
-                    className={`mt-1.5 text-xs font-semibold text-[#991B1B] flex items-center gap-1.5 ${
-                      lang === 'hi' ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>
-                      {lang === 'hi'
-                        ? 'शासकीय सामुदायिक स्वास्थ्य केंद्र (शासकीय अस्पताल), गोटेगांव, जिला नरसिंहपुर'
-                        : 'Govt. Community Health Center (Govt. Hospital), Gotegaon, Narsinghpur'}
-                    </span>
-                  </p>
-
-                  <p
-                    className={`mt-2.5 text-sm text-stone-700 leading-relaxed ${
-                      lang === 'hi' ? 'font-devanagari' : ''
-                    }`}
-                  >
-                    {lang === 'hi'
-                      ? '“जीवन का असली मतलब दूसरों के काम आना है।” — आपका एक यूनिट खून किसी की जिंदगी बचा सकता है। मोनू भैया मित्र मंडल एवं ओम फिजियोथेरेपी क्लिनिक के सहयोग से आयोजित।'
-                      : '“The true meaning of life is to serve others.” One unit of blood can save a life. Held in collaboration with Monu Bhaiya Mitra Mandal & Om Physiotherapy Clinic, Gotegaon.'}
-                  </p>
-
-                  <p className="mt-2 text-xs font-semibold text-[#B91C1C]">
-                    {lang === 'hi'
-                      ? 'Miss U भैया... आप हमेशा हमारे दिलों में रहोगे ❤️🕊️'
-                      : 'Miss U Bhaiya... Always in our hearts ❤️🕊️'}
-                  </p>
+                  <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setBloodRegOpen(true)}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                    >
+                      <Droplets className="w-4 h-4" aria-hidden="true" />
+                      <span>{lang === 'hi' ? 'रक्तदान हेतु रजिस्ट्रेशन करें' : 'Register to Donate Blood'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal('blood-physio')}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1A237E] bg-white hover:bg-stone-50 border border-stone-300 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                      <span>{lang === 'hi' ? 'पोस्टर व पूरा संदेश' : 'Poster & Tribute'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={shareBusyKey === 'blood-physio'}
+                      onClick={() => void triggerShare('blood-physio')}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {shareBusyKey === 'blood-physio'
+                          ? lang === 'hi'
+                            ? 'तैयार हो रहा...'
+                            : 'Preparing...'
+                          : lang === 'hi'
+                            ? 'पोस्टर सहित शेयर'
+                            : 'Share w/ Image'}
+                      </span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-
-              <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setBloodRegOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-xs"
-                >
-                  <Droplets className="w-4 h-4" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'रक्तदान हेतु रजिस्ट्रेशन करें' : 'Register to Donate Blood'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModal('blood-physio')}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1A237E] bg-white hover:bg-stone-50 border border-stone-300 rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <CalendarDays className="w-4 h-4" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'पोस्टर व पूरा संदेश' : 'Poster & Tribute'}</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={shareBusyKey === 'blood-physio'}
-                  onClick={() => void triggerShare('blood-physio')}
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#166534] bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#BBF7D0] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>
-                    {shareBusyKey === 'blood-physio'
-                      ? lang === 'hi'
-                        ? 'तैयार हो रहा...'
-                        : 'Preparing...'
-                      : lang === 'hi'
-                        ? 'पोस्टर सहित शेयर'
-                        : 'Share w/ Image'}
-                  </span>
-                </button>
               </div>
             </article>
 
@@ -1164,8 +1049,8 @@ export function HighlightsAndUpdatesSection({
               >
                 {activeModal === 'kavi-sammelan'
                   ? lang === 'hi'
-                    ? 'अटल जी जन्म जयंती · 25 दिसंबर 2026 (दोपहर 3:00 से सायं 7:00 बजे)'
-                    : 'ATAL JAYANTI · 25 Dec 2026 (3:00 PM – 7:00 PM onwards)'
+                    ? 'संपन्न कार्यक्रम · 25 दिसंबर 2026 (अटल जी जन्म जयंती)'
+                    : 'COMPLETED · 25 Dec 2026 (Atal Jayanti)'
                   : activeModal === 'blood-physio'
                     ? lang === 'hi'
                       ? 'मोनू भैया की जन्मजयंती · 28 दिसंबर 2026, सुबह 10:00 बजे'
@@ -1197,11 +1082,13 @@ export function HighlightsAndUpdatesSection({
                 const liveEmbedSrc = buildLiveEmbedUrl(KAVI_SAMMELAN_LIVE_VIDEO_URL);
                 if (liveEmbedSrc) {
                   return (
-                    <div className="mb-5 rounded-xl overflow-hidden border-2 border-[#DC2626] bg-black shadow-lg">
-                      <div className="px-4 py-2 bg-[#B91C1C] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold tracking-wider">
+                    <div className="mb-5 rounded-xl overflow-hidden border-2 border-[#2E7D32] bg-black shadow-lg">
+                      <div className="px-4 py-2 bg-[#1B5E20] text-white flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold tracking-wider">
                         <span className="inline-flex items-center gap-2">
-                          <span className="inline-flex h-2.5 w-2.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
-                          {lang === 'hi' ? 'LIVE प्रसारण जारी है · कवि सम्मेलन' : 'LIVE NOW · KAVI SAMMELAN'}
+                          <PlayCircle className="w-4 h-4 text-[#FFE082]" aria-hidden="true" />
+                          {lang === 'hi'
+                            ? 'संपन्न कार्यक्रम · रिकॉर्डिंग देखें (25 दिसंबर 2026)'
+                            : 'COMPLETED · WATCH REPLAY (25 DEC 2026)'}
                         </span>
                         <button
                           type="button"
@@ -1226,8 +1113,8 @@ export function HighlightsAndUpdatesSection({
                           src={liveEmbedSrc}
                           title={
                             lang === 'hi'
-                              ? 'कवि सम्मेलन सीधा प्रसारण'
-                              : 'Kavi Sammelan Live Broadcast'
+                              ? 'कवि सम्मेलन रिकॉर्डिंग'
+                              : 'Kavi Sammelan Recorded Replay'
                           }
                           className="w-full h-full border-0"
                           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen"
@@ -1489,8 +1376,8 @@ export function HighlightsAndUpdatesSection({
                 <p className="mt-4 text-sm text-stone-700 leading-relaxed">
                   {activeModal === 'kavi-sammelan'
                     ? lang === 'hi'
-                      ? 'दिनांक 25 दिसंबर 2026 को भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती के अवसर पर नरसिंहपुर में विभिन्न विकास कार्यों के लोकार्पण एवं मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में भव्य कवि सम्मेलन का आयोजन किया जा रहा है। आप सभी से कार्यक्रम में सहभागिता कर आयोजन की गरिमा बढ़ाने की अपील है।'
-                      : 'On 25 December 2026, marking the birth anniversary of Bharat Ratna, former Prime Minister Late Shri Atal Bihari Vajpayee Ji, various development inaugurals and a Grand Kavi Sammelan under Mani Nagendra Singh Foundation are being held in Narsinghpur. All are cordially invited.'
+                      ? 'दिनांक 25 दिसंबर 2026 को भारत रत्न, पूर्व प्रधानमंत्री स्व. श्री अटल बिहारी वाजपेयी जी की जन्म जयंती के अवसर पर नरसिंहपुर में विभिन्न विकास कार्यों के लोकार्पण एवं मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में भव्य कवि सम्मेलन सफलतापूर्वक संपन्न हुआ। कार्यक्रम की संपूर्ण रिकॉर्डिंग ऊपर उपलब्ध है।'
+                      : 'On 25 December 2026, marking the birth anniversary of Bharat Ratna, former Prime Minister Late Shri Atal Bihari Vajpayee Ji, various development inaugurals and a Grand Kavi Sammelan under Mani Nagendra Singh Foundation successfully concluded in Narsinghpur. The complete replay is available above.'
                     : activeModal === 'tennis-cricket'
                       ? lang === 'hi'
                         ? 'कीर्तिशेष मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की जन्म जयंती के अवसर पर नेताजी सुभाषचन्द्र बोस मिनी स्टेडियम, गोटेगांव में 16 टीमों का विशाल टेनिस बॉल क्रिकेट टूर्नामेंट आयोजित किया जा रहा है। आप सभी का हार्दिक स्वागत है!'

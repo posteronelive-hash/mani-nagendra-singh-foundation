@@ -185,14 +185,6 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
     tone: 'saffron' | 'crimson' | 'emerald';
   }[] = [
     {
-      id: 'kavi-sammelan',
-      titleHi: '🔴 LIVE कवि सम्मेलन एवं अटल जी जन्म जयंती समारोह (नरसिंहपुर)',
-      titleEn: '🔴 LIVE Kavi Sammelan & Atal Jayanti (Narsinghpur)',
-      dateHi: '25 दिसंबर 2026 · अभी LIVE प्रसारण जारी है — यहीं देखें',
-      dateEn: '25 Dec 2026 · LIVE NOW — watch right here',
-      tone: 'saffron',
-    },
-    {
       id: 'blood-physio',
       titleHi: 'रक्तदान एवं निःशुल्क फिजियोथेरेपी शिविर (शासकीय अस्पताल, गोटेगांव)',
       titleEn: 'Blood Donation & Free Physiotherapy Camp (Govt. Hospital, Gotegaon)',
@@ -207,6 +199,22 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
       dateHi: '28 दिसंबर 2026 · सुबह 11:00 बजे से (16 टीमें)',
       dateEn: '28 Dec 2026 · 11:00 AM onwards (16 Teams)',
       tone: 'emerald',
+    },
+  ];
+
+  const completedSewaSaptahEvents: {
+    id: 'kavi-sammelan';
+    titleHi: string;
+    titleEn: string;
+    dateHi: string;
+    dateEn: string;
+  }[] = [
+    {
+      id: 'kavi-sammelan',
+      titleHi: 'अटल जी जन्म जयंती: विभिन्न लोकार्पण एवं भव्य कवि सम्मेलन (नरसिंहपुर)',
+      titleEn: 'Atal Jayanti: Inaugurations & Grand Kavi Sammelan (Narsinghpur)',
+      dateHi: '25 दिसंबर 2026 (संपन्न · रिकॉर्डिंग देखें)',
+      dateEn: '25 Dec 2026 (Completed · Watch Replay)',
     },
   ];
 
@@ -363,20 +371,51 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
             </ul>
           </div>
 
-          {recentCompleted.length > 0 && (
+          {(completedSewaSaptahEvents.length > 0 || recentCompleted.length > 0) && (
             <div>
               <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#2E7D32]">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>
                     {isHi
-                      ? 'हाल ही में संपन्न प्रतियोगिताएं (क्लिक कर परिणाम व फ़ोटो देखें)'
-                      : 'Recently Completed (Tap for Results & Photos)'}
+                      ? 'हाल ही में संपन्न कार्यक्रम एवं प्रतियोगिताएं (क्लिक कर परिणाम, रिकॉर्डिंग व फ़ोटो देखें)'
+                      : 'Recently Completed Events & Tournaments (Tap for Results, Replay & Photos)'}
                   </span>
                 </span>
               </div>
 
               <ul className="mt-2.5 space-y-2">
+                {completedSewaSaptahEvents.map((ev) => (
+                  <li key={ev.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleGoToSewaSaptahEvent(ev.id)}
+                      className="w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#F0FDF4] hover:bg-[#DCFCE7] border border-[#2E7D32]/30 hover:border-[#2E7D32]/60 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E7D32]"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className={`text-sm font-bold text-[#1A237E] leading-snug flex items-start gap-1.5 ${
+                            isHi ? 'font-devanagari' : ''
+                          }`}
+                        >
+                          <Mic
+                            className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <span>{isHi ? ev.titleHi : ev.titleEn}</span>
+                        </p>
+                        <p className="mt-0.5 pl-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B5E20] tabular-nums">
+                          <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isHi ? ev.dateHi : ev.dateEn}</span>
+                        </p>
+                      </div>
+                      <ChevronRight
+                        className="w-4 h-4 text-[#2E7D32] shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                ))}
                 {recentCompleted.map((item) => (
                   <li key={item.id}>
                     <button
