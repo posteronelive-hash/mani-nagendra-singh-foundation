@@ -225,6 +225,63 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
       };
     }),
   },
+  {
+    id: 'sainik-school-tribute-2026',
+    timeHi: '28 दिसंबर 2026',
+    timeEn: '28 December 2026',
+    status: 'completed',
+    titleHi: 'मणिनागेंद्र सिंह सैनिक स्कूल (सीनियर एवं जूनियर विंग) द्वारा जन्म जयंती श्रद्धांजलि',
+    titleEn: 'Birth Anniversary Tribute by Mani Nagendra Singh Sainik School (Senior & Junior Wing)',
+    venueHi: 'स्मृति स्थल एवं मणिनागेंद्र सिंह सैनिक स्कूल, जूनियर विंग, गोटेगाँव',
+    venueEn: 'Smriti Sthal & Mani Nagendra Singh Sainik School, Junior Wing, Gotegaon',
+    summaryHi:
+      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर मणिनागेंद्र सिंह सैनिक स्कूल (सीनियर विंग) के कैप्टन श्री भरत कुमार शर्मा एवं विद्यालय स्टाफ द्वारा स्मृति स्थल पर श्रद्धांजलि अर्पित कर उनका पुण्य स्मरण किया गया। मोनू भैया के आदर्श, विचार एवं शिक्षा के प्रति उनका सपना सदैव हम सभी को प्रेरणा देता रहेगा। उनके सपनों को साकार करना ही उनके प्रति सच्ची श्रद्धांजलि है। साथ ही मणिनागेंद्र सिंह सैनिक स्कूल, जूनियर विंग गोटेगाँव में भी प्रिय मोनू भैया की जन्म जयंती पर श्रद्धांजलि एवं स्मरण कार्यक्रम की सुंदर झलकियाँ आयोजित हुईं।',
+    summaryEn:
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), Captain Shri Bharat Kumar Sharma and the staff of Mani Nagendra Singh Sainik School (Senior Wing) paid floral tributes at the Smriti Sthal in loving remembrance. Monu Bhaiya’s ideals, thoughts, and dream for education will continue to inspire everyone forever. Alongside this, glimpses of the birth anniversary remembrance program were also shared from Mani Nagendra Singh Sainik School, Junior Wing, Gotegaon.',
+    hashtags: ['#मोनूभैया', '#जन्मजयंती', '#मणिनागेंद्रसिंहफाउंडेशन', '#मणिनागेंद्रसिंहसैनिकस्कूल', '#श्रद्धांजलि'],
+    highlights: [
+      { labelHi: 'कैप्टन श्री भरत कुमार शर्मा एवं सीनियर विंग स्टाफ', labelEn: 'Capt. Shri Bharat Kumar Sharma & Senior Wing Staff', tone: 'indigo' },
+      { labelHi: 'सीनियर विंग (प्रथम 3 फ़ोटो)', labelEn: 'Senior Wing (First 3 Photos)', tone: 'amber' },
+      { labelHi: 'जूनियर विंग, गोटेगाँव (अंतिम 4 फ़ोटो)', labelEn: 'Junior Wing, Gotegaon (Last 4 Photos)', tone: 'emerald' },
+    ],
+    photos: [
+      {
+        src: '/assets/jayanti-2026/sainik-school/01.jpg',
+        captionHi: 'सीनियर विंग — कैप्टन श्री भरत कुमार शर्मा एवं विद्यालय स्टाफ द्वारा स्मृति स्थल पर श्रद्धांजलि (28 दिसंबर 2026) · झलक 1',
+        captionEn: 'Senior Wing — Tribute at Smriti Sthal by Capt. Shri Bharat Kumar Sharma & school staff (28 Dec 2026) · Photo 1',
+      },
+      {
+        src: '/assets/jayanti-2026/sainik-school/02.jpg',
+        captionHi: 'सीनियर विंग — मणिनागेंद्र सिंह सैनिक स्कूल स्टाफ द्वारा मोनू भैया को नमन (28 दिसंबर 2026) · झलक 2',
+        captionEn: 'Senior Wing — Mani Nagendra Singh Sainik School staff paying homage to Monu Bhaiya (28 Dec 2026) · Photo 2',
+      },
+      {
+        src: '/assets/jayanti-2026/sainik-school/03.jpg',
+        captionHi: 'सीनियर विंग — स्मृति स्थल पर जन्म जयंती श्रद्धांजलि कार्यक्रम (28 दिसंबर 2026) · झलक 3',
+        captionEn: 'Senior Wing — Birth anniversary tribute program at Smriti Sthal (28 Dec 2026) · Photo 3',
+      },
+      {
+        src: '/assets/jayanti-2026/sainik-school/04.jpg',
+        captionHi: 'मणिनागेंद्र सिंह सैनिक स्कूल, जूनियर विंग गोटेगाँव — मोनू भैया की जन्म जयंती की सुंदर झलकियाँ (28 दिसंबर 2026) · झलक 1',
+        captionEn: 'Mani Nagendra Singh Sainik School, Junior Wing Gotegaon — Birth anniversary glimpses (28 Dec 2026) · Photo 1',
+      },
+      {
+        src: '/assets/jayanti-2026/sainik-school/05.jpg',
+        captionHi: 'मणिनागेंद्र सिंह सैनिक स्कूल, जूनियर विंग गोटेगाँव — मोनू भैया की जन्म जयंती की सुंदर झलकियाँ (28 दिसंबर 2026) · झलक 2',
+        captionEn: 'Mani Nagendra Singh Sainik School, Junior Wing Gotegaon — Birth anniversary glimpses (28 Dec 2026) · Photo 2',
+      },
+      {
+        src: '/assets/jayanti-2026/sainik-school/06.jpg',
+        captionHi: 'मणिनागेंद्र सिंह सैनिक स्कूल, जूनियर विंग गोटेगाँव — मोनू भैया की जन्म जयंती की सुंदर झलकियाँ (28 दिसंबर 2026) · झलक 3',
+        captionEn: 'Mani Nagendra Singh Sainik School, Junior Wing Gotegaon — Birth anniversary glimpses (28 Dec 2026) · Photo 3',
+      },
+      {
+        src: '/assets/jayanti-2026/sainik-school/07.jpg',
+        captionHi: 'मणिनागेंद्र सिंह सैनिक स्कूल, जूनियर विंग गोटेगाँव — मोनू भैया की जन्म जयंती की सुंदर झलकियाँ (28 दिसंबर 2026) · झलक 4',
+        captionEn: 'Mani Nagendra Singh Sainik School, Junior Wing Gotegaon — Birth anniversary glimpses (28 Dec 2026) · Photo 4',
+      },
+    ],
+  },
 ];
 
 export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ lang }) => {
@@ -377,6 +434,12 @@ export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ 
                       { phrase: 'Mani Nagendra Singh Agriculture Farmer Producer Company Limited', className: 'font-bold text-emerald-700' },
                       { phrase: 'श्री हाकम सिंह जी चढ़ार', className: 'font-bold text-[#1A237E]' },
                       { phrase: 'Shri Hakam Singh Ji Chadhar', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'मणिनागेंद्र सिंह सैनिक स्कूल (सीनियर विंग)', className: 'font-bold text-amber-800' },
+                      { phrase: 'मणिनागेंद्र सिंह सैनिक स्कूल, जूनियर विंग गोटेगाँव', className: 'font-bold text-emerald-700' },
+                      { phrase: 'Mani Nagendra Singh Sainik School (Senior Wing)', className: 'font-bold text-amber-800' },
+                      { phrase: 'Mani Nagendra Singh Sainik School, Junior Wing, Gotegaon', className: 'font-bold text-emerald-700' },
+                      { phrase: 'कैप्टन श्री भरत कुमार शर्मा', className: 'font-extrabold text-[#1A237E]' },
+                      { phrase: 'Captain Shri Bharat Kumar Sharma', className: 'font-extrabold text-[#1A237E]' },
                     ];
 
                     const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
