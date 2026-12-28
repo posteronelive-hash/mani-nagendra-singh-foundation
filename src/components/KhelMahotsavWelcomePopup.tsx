@@ -322,18 +322,18 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                     {isHi ? 'नया अपडेट · 28 दिसंबर 2026' : 'NEW UPDATE · 28 DEC 2026'}
                   </span>
                   <span className="text-[11px] font-bold text-amber-100">
-                    {isHi ? '3 कार्यक्रम · 30 फ़ोटो' : '3 Programs · 30 Photos'}
+                    {isHi ? '4 कार्यक्रम · 40 फ़ोटो' : '4 Programs · 40 Photos'}
                   </span>
                 </div>
                 <p className={`text-sm sm:text-base font-extrabold leading-snug ${isHi ? 'font-devanagari' : ''}`}>
                   {isHi
-                    ? 'मोनू भैया जन्म जयंती कार्यक्रम — 28 दिसंबर 2026 (सम्पन्न)'
+                    ? 'मोनू भैया जन्म जयंती कार्यक्रम — 28 दिसंबर 2026'
                     : 'Monu Bhaiya Birth Anniversary Programs — 28 Dec 2026'}
                 </p>
                 <p className={`text-xs text-white/90 leading-relaxed ${isHi ? 'font-devanagari' : ''}`}>
                   {isHi
-                    ? 'स्मृति स्थल श्रद्धांजलि • श्री देव ठाकुर बाबा मंदिर पूजन • 82 यूनिट रक्तदान व 125 निःशुल्क फिजियोथैरेपी परीक्षण'
-                    : 'Smriti Sthal Tribute • Thakur Baba Mandir Poojan • 82 Units Blood Donated & 125 Free Physio Checkups'}
+                    ? 'स्मृति स्थल श्रद्धांजलि • ठाकुर बाबा मंदिर पूजन • 82 यूनिट रक्तदान व 125 परीक्षण • विशाल क्रिकेट टूर्नामेंट शुभारंभ'
+                    : 'Smriti Sthal Tribute • Thakur Baba Mandir Poojan • 82 Units Blood & 125 Checkups • Cricket Tournament Inauguration'}
                 </p>
               </div>
               <span className="shrink-0 inline-flex items-center px-2.5 py-1.5 rounded-lg bg-white/15 border border-white/30 text-xs font-extrabold whitespace-nowrap">

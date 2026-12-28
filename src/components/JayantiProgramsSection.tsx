@@ -168,6 +168,35 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
       };
     }),
   },
+  {
+    id: 'cricket-tournament-2026',
+    timeHi: 'दोपहर 1:00 बजे · 28 दिसंबर 2026',
+    timeEn: '1:00 PM · 28 December 2026',
+    status: 'ongoing',
+    titleHi: 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट का भव्य शुभारंभ (16 टीमों का महा मुकाबला)',
+    titleEn: 'Grand Inauguration: Tennis Ball Cricket Tournament (16 Teams)',
+    venueHi: 'नेताजी सुभाषचंद्र बोस मिनी स्टेडियम, गोटेगाँव, जिला नरसिंहपुर (म.प्र.)',
+    venueEn: 'Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, Narsinghpur (M.P.)',
+    summaryHi:
+      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर आयोजित विशाल टेनिस बॉल क्रिकेट टूर्नामेंट (16 टीमों का महा मुकाबला) का शुभारंभ पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल के करकमलों से सम्पन्न हुआ। शुभारंभ के पश्चात पहला मुकाबला प्रारंभ हुआ। स्थान: नेताजी सुभाषचंद्र बोस मिनी स्टेडियम, गोटेगाँव, जिला नरसिंहपुर (म.प्र.)। पुरस्कार राशि: विजेता – ₹2,00,000/- एवं ट्रॉफी, उपविजेता – ₹1,00,000/- एवं ट्रॉफी। मोनू भैया की जन्म जयंती पर आयोजित यह खेल महोत्सव उनके प्रति स्नेह, स्मृतियों और खेल भावना को समर्पित है।',
+    summaryEn:
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), the grand Tennis Ball Cricket Tournament (16-team championship) was inaugurated by Former Minister of State Hon’ble Shri Jalam Singh Ji Patel at Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, District Narsinghpur (M.P.). The opening match commenced immediately after the inauguration. Prizes: Winner – ₹2,00,000/- & Trophy, Runner-Up – ₹1,00,000/- & Trophy. This sports festival is dedicated to Monu Bhaiya’s affection, cherished memories, and the spirit of sportsmanship.',
+    hashtags: ['#MonuBhaiya', '#CricketTournament'],
+    highlights: [
+      { labelHi: 'विजेता – ₹2,00,000/- एवं ट्रॉफी', labelEn: 'Winner – ₹2,00,000/- & Trophy', tone: 'red' },
+      { labelHi: 'उपविजेता – ₹1,00,000/- एवं ट्रॉफी', labelEn: 'Runner-Up – ₹1,00,000/- & Trophy', tone: 'indigo' },
+      { labelHi: '16 टीमों का महा मुकाबला', labelEn: '16-Team Championship', tone: 'amber' },
+      { labelHi: 'शुभारंभ: पूर्व राज्य मंत्री श्री जालम सिंह जी पटेल', labelEn: 'Inaugurated by Hon’ble Shri Jalam Singh Ji Patel', tone: 'emerald' },
+    ],
+    photos: Array.from({ length: 10 }, (_, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      return {
+        src: `/assets/jayanti-2026/cricket/${num}.jpg`,
+        captionHi: `विशाल टेनिस बॉल क्रिकेट टूर्नामेंट शुभारंभ — नेताजी सुभाषचंद्र बोस मिनी स्टेडियम, गोटेगाँव (28 दिसंबर 2026) · झलक ${i + 1}`,
+        captionEn: `Tennis Ball Cricket Tournament Inauguration — Netaji Subhash Chandra Bose Mini Stadium, Gotegaon (28 Dec 2026) · Photo ${i + 1}`,
+      };
+    }),
+  },
 ];
 
 export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ lang }) => {
@@ -309,6 +338,13 @@ export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ 
                       { phrase: 'Camp In-charge Shri Jitendra Thakur Ji', className: 'font-bold text-[#1A237E]' },
                       { phrase: 'मोनू भैया अमर रहें।', className: 'font-extrabold text-[#B91C1C]' },
                       { phrase: 'भावपूर्ण श्रद्धांजलि एवं शत्-शत् नमन।', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: '₹2,00,000/- एवं ट्रॉफी', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: '₹2,00,000/- & Trophy', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: '₹1,00,000/- एवं ट्रॉफी', className: 'font-extrabold text-[#1A237E]' },
+                      { phrase: '₹1,00,000/- & Trophy', className: 'font-extrabold text-[#1A237E]' },
+                      { phrase: '16 टीमों का महा मुकाबला', className: 'font-extrabold text-amber-800' },
+                      { phrase: 'नेताजी सुभाषचंद्र बोस मिनी स्टेडियम, गोटेगाँव, जिला नरसिंहपुर (म.प्र.)', className: 'font-bold text-[#E65100]' },
+                      { phrase: 'Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, District Narsinghpur (M.P.)', className: 'font-bold text-[#E65100]' },
                     ];
 
                     const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
