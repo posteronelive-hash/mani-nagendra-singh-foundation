@@ -49,6 +49,7 @@ export interface InitiativeItem {
   summaryHi: string;
   image?: string;
   gallery?: string[];
+  imageFit?: 'cover' | 'contain';
   photoSlotLabel: string;
 }
 
@@ -194,7 +195,7 @@ export const IMPACT_METRICS: ImpactMetric[] = [
   },
   {
     id: 'students',
-    value: 55,
+    value: 69,
     suffix: '+',
     labelEn: 'Major Ground Initiatives',
     labelHi: 'क्रमवार सेवा प्रकल्प',
@@ -437,7 +438,7 @@ export const CORE_PILLARS: CorePillar[] = [
   },
 ];
 
-// Complete Official Chronological Register of 55 Works (May 2023 – May 2026)
+// Complete Official Chronological Register (May 2023 – December 2026)
 export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
   {
     id: 'work-01',
@@ -470,6 +471,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Spearheaded safe swimming access and introductory aquatic training for young children near the Mandi Office during peak summer.',
     summaryHi: 'मणिनागेंद्र सिंह फाउंडेशन के प्रयास से मंडी ऑफिस में छोटे बच्चों को तैराकी की सुविधा उपलब्ध कराई गई।',
+    image: '/assets/programs/22-may-2023-swimming/01.jpg',
+    gallery: [
+      '/assets/programs/22-may-2023-swimming/01.jpg',
+      '/assets/programs/22-may-2023-swimming/02.jpg',
+      '/assets/programs/22-may-2023-swimming/03.jpg',
+      '/assets/programs/22-may-2023-swimming/04.jpg',
+    ],
     photoSlotLabel: 'Work #02 · 22 May 2023 Swimming Facility',
   },
   {
@@ -487,7 +495,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Two-day cleanliness, plastic-removal, and ceremonial pujan campaign at Mai Ki Bagia and the sacred origin banks of Maa Narmada in Amarkantak.',
     summaryHi:
       'माई की बगिया एवं माँ नर्मदा जी के उद्गम स्थल अमरकंटक तट पर दो दिवसीय सफाई, स्वच्छता एवं पूजन कार्यक्रम।',
-    image: FOUNDATION_IMAGES.hero,
+    image: '/assets/programs/30-may-2023-amarkantak/01.jpg',
+    gallery: [
+      '/assets/programs/30-may-2023-amarkantak/01.jpg',
+      '/assets/programs/30-may-2023-amarkantak/02.jpg',
+      '/assets/programs/30-may-2023-amarkantak/03.jpg',
+      '/assets/programs/30-may-2023-amarkantak/04.jpg',
+      '/assets/programs/30-may-2023-amarkantak/05.jpg',
+      '/assets/programs/30-may-2023-amarkantak/06.jpg',
+    ],
     photoSlotLabel: 'Work #03 · 30–31 May 2023 Amarkantak Seva',
   },
   {
@@ -505,7 +521,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Eight-day summer kabaddi training camp for youth aged 14 to 19 organized in collaboration with Neer Gulia Academy (Sonipat, Haryana).',
     summaryHi:
       'नीर गुलिया अकादमी के सहयोग से 14 से 19 वर्ष के खिलाड़ियों के लिए ग्रीष्मकालीन कबड्डी कैम्प शिविर का आयोजन।',
-    image: FOUNDATION_IMAGES.sports,
+    image: '/assets/programs/03-jun-2023-kabaddi/01.jpg',
+    gallery: [
+      '/assets/programs/03-jun-2023-kabaddi/01.jpg',
+      '/assets/programs/03-jun-2023-kabaddi/02.jpg',
+      '/assets/programs/03-jun-2023-kabaddi/03.jpg',
+      '/assets/programs/03-jun-2023-kabaddi/04.jpg',
+      '/assets/programs/03-jun-2023-kabaddi/05.jpg',
+      '/assets/programs/03-jun-2023-kabaddi/06.jpg',
+    ],
     photoSlotLabel: 'Work #04 · June 2023 Kabaddi Camp',
   },
   {
@@ -522,6 +546,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Hosted collective yoga sessions and holistic wellness demonstrations under the "Ekatm Abhiyan" banner on International Yoga Day.',
     summaryHi: 'अन्तर्राष्ट्रीय योग दिवस के अवसर पर फाउंडेशन द्वारा एकात्म अभियान योगाभ्यास कार्यक्रम आयोजित किया गया।',
+    image: '/assets/programs/21-jun-2023-yoga/01.jpg',
+    gallery: [
+      '/assets/programs/21-jun-2023-yoga/01.jpg',
+      '/assets/programs/21-jun-2023-yoga/02.jpg',
+      '/assets/programs/21-jun-2023-yoga/03.jpg',
+      '/assets/programs/21-jun-2023-yoga/04.jpg',
+      '/assets/programs/21-jun-2023-yoga/05.jpg',
+      '/assets/programs/21-jun-2023-yoga/06.jpg',
+    ],
     photoSlotLabel: 'Work #05 · 21 June 2023 Yoga Day',
   },
   {
@@ -538,6 +571,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Two-day multi-specialty free medical consultation, screening, and medicine distribution camp serving thousands of citizens across Damoh.',
     summaryHi: 'दमोह में दो दिवसीय विशाल निःशुल्क चिकित्सा शिविर आयोजित कर हजारों मरीजों को विशेषज्ञ उपचार उपलब्ध कराया गया।',
+    image: '/assets/programs/28-jun-2023-damoh-camp/01.jpg',
+    gallery: [
+      '/assets/programs/28-jun-2023-damoh-camp/01.jpg',
+      '/assets/programs/28-jun-2023-damoh-camp/02.jpg',
+      '/assets/programs/28-jun-2023-damoh-camp/03.jpg',
+      '/assets/programs/28-jun-2023-damoh-camp/04.jpg',
+      '/assets/programs/28-jun-2023-damoh-camp/05.jpg',
+      '/assets/programs/28-jun-2023-damoh-camp/06.jpg',
+    ],
     photoSlotLabel: 'Work #06 · 28–29 June 2023 Damoh Camp',
   },
   {
@@ -555,6 +597,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Delivered essential dry food rations, clean drinking water, clothes, bedding, tarpaulins, and first-aid kits to families hit by heavy monsoon rains.',
     summaryHi:
       'नरसिंहपुर विधानसभा क्षेत्र में अधिक वर्षा से प्रभावित परिवारों को खाद्य सामग्री, पेयजल, कपड़े, बिस्तर, तिरपाल व प्राथमिक उपचार किट वितरित की गई।',
+    image: '/assets/programs/30-jun-2023-flood-relief/01.jpg',
+    gallery: [
+      '/assets/programs/30-jun-2023-flood-relief/01.jpg',
+      '/assets/programs/30-jun-2023-flood-relief/02.jpg',
+      '/assets/programs/30-jun-2023-flood-relief/03.jpg',
+      '/assets/programs/30-jun-2023-flood-relief/04.jpg',
+      '/assets/programs/30-jun-2023-flood-relief/05.jpg',
+      '/assets/programs/30-jun-2023-flood-relief/06.jpg',
+    ],
     photoSlotLabel: 'Work #07 · 30 June 2023 Flood Relief',
   },
   {
@@ -571,6 +622,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Convened women’s Self-Help Groups and welfare beneficiaries to expand financial literacy, livelihood support, and community coordination.',
     summaryHi: 'महिला स्व-सहायता समूहों एवं विभिन्न योजनाओं के हितग्राहियों का सशक्तिकरण सम्मेलन आयोजित किया गया।',
+    image: '/assets/programs/08-jul-2023-shg-summit/01.jpg',
+    gallery: [
+      '/assets/programs/08-jul-2023-shg-summit/01.jpg',
+      '/assets/programs/08-jul-2023-shg-summit/02.jpg',
+      '/assets/programs/08-jul-2023-shg-summit/03.jpg',
+      '/assets/programs/08-jul-2023-shg-summit/04.jpg',
+      '/assets/programs/08-jul-2023-shg-summit/05.jpg',
+      '/assets/programs/08-jul-2023-shg-summit/06.jpg',
+    ],
     photoSlotLabel: 'Work #08 · 08 July 2023 SHG Convention',
   },
   {
@@ -587,6 +647,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Organized a comprehensive free eye checkup camp at New Mandi Gotegaon offering vision testing, spectacles, and cataract referrals.',
     summaryHi: 'नई मंडी गोटेगांव में फाउंडेशन के तत्वावधान में निःशुल्क नेत्र जांच एवं मोतियाबिंद परीक्षण शिविर का आयोजन।',
+    image: '/assets/programs/10-aug-2023-eye-camp/01.jpg',
+    gallery: [
+      '/assets/programs/10-aug-2023-eye-camp/01.jpg',
+      '/assets/programs/10-aug-2023-eye-camp/02.jpg',
+      '/assets/programs/10-aug-2023-eye-camp/03.jpg',
+      '/assets/programs/10-aug-2023-eye-camp/04.jpg',
+      '/assets/programs/10-aug-2023-eye-camp/05.jpg',
+      '/assets/programs/10-aug-2023-eye-camp/06.jpg',
+    ],
     photoSlotLabel: 'Work #09 · 10 Aug 2023 New Mandi Eye Camp',
   },
   {
@@ -603,6 +672,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'First Annual Convention bringing together founding members, patrons, and community representatives to review programs and charter future goals.',
     summaryHi: 'फाउंडेशन के प्रथम वार्षिक सम्मेलन में पदाधिकारियों व सदस्यों द्वारा सेवा कार्यों की समीक्षा एवं आगामी संकल्प तय किए गए।',
+    image: '/assets/programs/18-aug-2023-first-agm/01.jpg',
+    gallery: [
+      '/assets/programs/18-aug-2023-first-agm/01.jpg',
+      '/assets/programs/18-aug-2023-first-agm/02.jpg',
+      '/assets/programs/18-aug-2023-first-agm/03.jpg',
+      '/assets/programs/18-aug-2023-first-agm/04.jpg',
+    ],
     photoSlotLabel: 'Work #10 · 18 Aug 2023 First Annual Meet',
   },
   {
@@ -619,6 +695,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Two-day free medical screening and specialist consultation camp marking Sewa Diwas with free medicines for rural families.',
     summaryHi: '17 व 18 सितम्बर को सेवा दिवस के अवसर पर दो दिवसीय निःशुल्क स्वास्थ्य जाँच एवं औषधि वितरण शिविर।',
+    image: '/assets/programs/17-sep-2023-health-camp/01.jpg',
+    gallery: [
+      '/assets/programs/17-sep-2023-health-camp/01.jpg',
+      '/assets/programs/17-sep-2023-health-camp/02.jpg',
+      '/assets/programs/17-sep-2023-health-camp/03.jpg',
+      '/assets/programs/17-sep-2023-health-camp/04.jpg',
+    ],
     photoSlotLabel: 'Work #11 · 17–18 Sept 2023 Health Camp',
   },
   {
@@ -636,6 +719,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Flagship free coaching center preparing rural aspirants for MPPSC, MP Police, SSC, and Banking exams, yielding 42 selections in its very first year.',
     summaryHi:
       'एमपीपीएससी, पुलिस, एसएससी व बैंकिंग परीक्षाओं हेतु निःशुल्क कोचिंग केंद्र, जहाँ प्रथम वर्ष में ही 42 विद्यार्थियों का चयन हुआ।',
+    image: '/assets/programs/vidhayak-pathshala/01.jpg',
+    gallery: [
+      '/assets/programs/vidhayak-pathshala/01.jpg',
+      '/assets/programs/vidhayak-pathshala/02.jpg',
+      '/assets/programs/vidhayak-pathshala/03.jpg',
+      '/assets/programs/vidhayak-pathshala/04.jpg',
+      '/assets/programs/vidhayak-pathshala/05.jpg',
+      '/assets/programs/vidhayak-pathshala/06.jpg',
+    ],
     photoSlotLabel: 'Work #12 · Vidhayak Pathshala Center',
   },
   {
@@ -653,27 +745,22 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Week-long birth anniversary celebration honoring Shri Mani Nagendra Singh Patel ("Monu Bhaiya") highlighted by the inaugural Unity Cup Cricket Tournament.',
     summaryHi:
       'श्री मणिनागेंद्र सिंह पटेल (मोनू भैया) की जन्म जयंती पर सात दिवसीय यूनिटी कप क्रिकेट टूर्नामेंट एवं सेवा कार्यक्रम।',
+    image: '/assets/programs/22-dec-2023-unity-cup/01.jpg',
+    gallery: [
+      '/assets/programs/22-dec-2023-unity-cup/01.jpg',
+      '/assets/programs/22-dec-2023-unity-cup/02.jpg',
+      '/assets/programs/22-dec-2023-unity-cup/03.jpg',
+      '/assets/programs/22-dec-2023-unity-cup/04.jpg',
+      '/assets/programs/22-dec-2023-unity-cup/05.jpg',
+      '/assets/programs/22-dec-2023-unity-cup/06.jpg',
+      '/assets/programs/22-dec-2023-unity-cup/07.jpg',
+      '/assets/programs/22-dec-2023-unity-cup/08.jpg',
+    ],
     photoSlotLabel: 'Work #13 · Dec 2023 Unity Cup',
   },
   {
     id: 'work-14',
     serialNo: 14,
-    titleEn: 'School Meritorious Talent Felicitation Ceremony',
-    titleHi: 'विद्यालयीन प्रतिभा सम्मान समारोह',
-    pillar: 'education',
-    year: 2024,
-    dateLabel: 'March 2024',
-    dateLabelHi: 'मार्च 2024',
-    location: 'Gotegaon & Narsinghpur',
-    impactFigure: 'Student Excellence Awards',
-    summaryEn:
-      'Honored top-performing students from local schools with medals, certificates, and academic encouragement awards.',
-    summaryHi: 'क्षेत्र के विद्यालयों में उत्कृष्ट प्रदर्शन करने वाले मेधावी विद्यार्थियों का प्रतिभा सम्मान समारोह आयोजित किया गया।',
-    photoSlotLabel: 'Work #14 · March 2024 Talent Felicitation',
-  },
-  {
-    id: 'work-15',
-    serialNo: 15,
     titleEn: 'Public Health Awareness Campaign',
     titleHi: 'स्वास्थ्य जागरूकता अभियान',
     pillar: 'healthcare',
@@ -685,7 +772,25 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'District-level preventive healthcare awareness drive educating rural households on hygiene, nutrition, and early screening.',
     summaryHi: 'ग्रामीण व शहरी नागरिकों में स्वच्छता, पोषण एवं समय पर स्वास्थ्य परीक्षण हेतु जागरूकता अभियान चलाया गया।',
-    photoSlotLabel: 'Work #15 · 24 Jan 2024 Health Awareness',
+    image: '/assets/programs/24-jan-2024-health-awareness/01.jpg',
+    photoSlotLabel: 'Work #14 · 24 Jan 2024 Health Awareness',
+  },
+  {
+    id: 'work-15',
+    serialNo: 15,
+    titleEn: 'School Meritorious Talent Felicitation Ceremony',
+    titleHi: 'विद्यालयीन प्रतिभा सम्मान समारोह',
+    pillar: 'education',
+    year: 2024,
+    dateLabel: 'March 2024',
+    dateLabelHi: 'मार्च 2024',
+    location: 'Gotegaon & Narsinghpur',
+    impactFigure: 'Student Excellence Awards',
+    summaryEn:
+      'Honored top-performing students from local schools with medals, certificates, and academic encouragement awards.',
+    summaryHi: 'क्षेत्र के विद्यालयों में उत्कृष्ट प्रदर्शन करने वाले मेधावी विद्यार्थियों का प्रतिभा सम्मान समारोह आयोजित किया गया।',
+    image: '/assets/programs/mar-2024-talent-felicitation/01.jpg',
+    photoSlotLabel: 'Work #15 · March 2024 Talent Felicitation',
   },
   {
     id: 'work-16',
@@ -701,6 +806,8 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Distributed copies of Shrimad Bhagavad Gita to Class 10th and 12th board students to nurture ethical strength, clarity, and cultural values.',
     summaryHi: 'कक्षा 10वीं एवं 12वीं के छात्र-छात्राओं में नैतिक व सांस्कृतिक मूल्यों के विकास हेतु श्रीमद्भगवद्गीता का वितरण किया गया।',
+    image: '/assets/programs/01-may-2024-gita-distribution/01.jpg',
+    imageFit: 'contain',
     photoSlotLabel: 'Work #16 · 1 May 2024 Gita Distribution',
   },
   {
@@ -718,6 +825,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Intensive ghat cleaning, environmental awareness, and community participation drive protecting the sacred waters of Maa Narmada.',
     summaryHi:
       'पवित्र नर्मदा नदी के संरक्षण हेतु महादेव पिपरिया घाट पर सफाई, पर्यावरणीय जागरूकता एवं जनसहभागिता अभियान।',
+    image: '/assets/programs/07-may-2024-mahadev-pipariya/01.jpg',
     photoSlotLabel: 'Work #17 · 7 May 2024 Mahadev Pipariya',
   },
   {
@@ -734,6 +842,15 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Second annual residential summer kabaddi coaching camp offering structured mat drills, conditioning, meals, and lodging to rural players.',
     summaryHi: 'ग्रामीण युवाओं के खेल कौशल निखारने हेतु 1 से 8 मई 2024 तक ग्रीष्मकालीन कबड्डी प्रशिक्षण शिविर का सफल आयोजन।',
+    image: '/assets/programs/08-may-2024-kabaddi-camp/01.jpg',
+    gallery: [
+      '/assets/programs/08-may-2024-kabaddi-camp/01.jpg',
+      '/assets/programs/08-may-2024-kabaddi-camp/02.jpg',
+      '/assets/programs/08-may-2024-kabaddi-camp/03.jpg',
+      '/assets/programs/08-may-2024-kabaddi-camp/04.jpg',
+      '/assets/programs/08-may-2024-kabaddi-camp/05.jpg',
+      '/assets/programs/08-may-2024-kabaddi-camp/06.jpg',
+    ],
     photoSlotLabel: 'Work #18 · May 2024 Kabaddi Camp',
   },
   {
@@ -750,6 +867,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Celebrated the traditional Rakshabandhan Kajliyan folk festival with a grand community Bhandara fostering regional brotherhood.',
     summaryHi: 'पारंपरिक कजलियां पर्व के अवसर पर सामाजिक समरसता को समर्पित समारोह एवं विशाल भंडारे का आयोजन।',
+    image: '/assets/programs/19-aug-2024-kajliyan/01.jpg',
     photoSlotLabel: 'Work #19 · 19 Aug 2024 Kajliyan Bhandara',
   },
   {
@@ -766,6 +884,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Fitted bright reflective radium safety belts on stray cattle across road corridors to protect Gau Mata from night-time traffic accidents.',
     summaryHi: 'रात्रि में सड़क दुर्घटनाओं से गौवंश की रक्षा हेतु गौसेवा अभियान के अंतर्गत गौमाता को रेडियम बेल्ट बांधे गए।',
+    image: '/assets/programs/25-sep-2024-gau-seva/01.jpg',
     photoSlotLabel: 'Work #20 · 25 Sept 2024 Gau Seva Belts',
   },
   {
@@ -782,6 +901,8 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Donated sturdy new steel almirahs and storage fixtures to rural Anganwadi centers to safeguard child nutrition and teaching records.',
     summaryHi: 'ग्रामीण आंगनवाड़ी केंद्रों के सुदृढ़ीकरण हेतु फाउंडेशन द्वारा नवीन अलमारियों का वितरण किया गया।',
+    image: '/assets/programs/07-oct-2024-anganwadi/01.jpg',
+    imageFit: 'contain',
     photoSlotLabel: 'Work #21 · 7 Oct 2024 Anganwadi Aid',
   },
   {
@@ -798,6 +919,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Felicitated meritorious girl students and inspiring women achievers under the Nari Shakti Abhinandan initiative.',
     summaryHi: 'नारी शक्ति अभिनंदन अभियान के अंतर्गत शिक्षा व समाज में उत्कृष्ट स्थान पाने वाली मेधावी कन्याओं का सम्मान किया गया।',
+    image: '/assets/programs/12-oct-2024-nari-shakti/01.jpg',
     photoSlotLabel: 'Work #22 · 12 Oct 2024 Nari Shakti',
   },
   {
@@ -814,6 +936,8 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Preserved traditional equestrian culture by organizing a celebrated horseback gait competition at Gotegaon Bypass.',
     summaryHi: 'क्षेत्र की पारंपरिक लोक विरासत को सहेजते हुए गोटेगांव बाईपास पर पीठ सवारी घोड़ा चाल प्रतियोगिता का आयोजन।',
+    image: '/assets/programs/16-oct-2024-horse-riding/01.jpg',
+    imageFit: 'contain',
     photoSlotLabel: 'Work #23 · 16 Oct 2024 Horse Riding',
   },
   {
@@ -830,6 +954,8 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Hosted an exciting traditional horse-and-buggy race at Kareli Bypass drawing enthusiastic rural spectators from across the district.',
     summaryHi: 'करेली बाईपास पर पारंपरिक घोड़ा बग्गी दौड़ प्रतियोगिता का भव्य आयोजन जिसमें हजारों दर्शक सम्मिलित हुए।',
+    image: '/assets/programs/07-nov-2024-horse-buggy/01.jpg',
+    imageFit: 'contain',
     photoSlotLabel: 'Work #24 · 7 Nov 2024 Horse-Buggy Race',
   },
   {
@@ -846,6 +972,8 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Distributed warm winter sweaters and woollens to underprivileged students across local rural schools ahead of peak winter.',
     summaryHi: 'शीतकालीन सेवा कार्यक्रम के अंतर्गत विद्यालयों के जरूरतमंद बच्चों को गर्म वस्त्र व स्वेटर वितरित किए गए।',
+    image: '/assets/programs/20-dec-2024-winter-seva/01.jpg',
+    imageFit: 'contain',
     photoSlotLabel: 'Work #25 · 20 Dec 2024 Winter Clothes',
   },
   {
@@ -862,11 +990,50 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Dedicated two-day women’s cricket tournament encouraging young women athletes from Narsinghpur and neighboring districts.',
     summaryHi: 'महिला खेल प्रतिभाओं को प्रोत्साहित करने हेतु 21 से 22 दिसम्बर 2024 तक महिला क्रिकेट प्रतियोगिता का आयोजन।',
+    image: '/assets/programs/22-dec-2024-women-cricket/01.jpg',
+    imageFit: 'contain',
     photoSlotLabel: 'Work #26 · Dec 2024 Women Cricket',
   },
   {
     id: 'work-27',
     serialNo: 27,
+    titleEn: "Two-Day Free Medical Camp — Paras Garden, Gotegaon",
+    titleHi: "दो दिवसीय निःशुल्क चिकित्सा शिविर (पारस गार्डन, गोटेगांव)",
+    pillar: 'healthcare',
+    year: 2024,
+    dateLabel: "23–24 December 2024",
+    dateLabelHi: "23–24 दिसम्बर 2024",
+    location: "Paras Garden, Gotegaon",
+    impactFigure: "950+ Citizens Benefited",
+    summaryEn: "Organized a two-day free multispecialty medical and health consultation camp at Paras Garden benefiting 950+ women, seniors, children, and workers.",
+    summaryHi: "पारस गार्डन, गोटेगांव में आयोजित दो दिवसीय निःशुल्क चिकित्सा शिविर में 950 से अधिक महिलाओं, वरिष्ठ नागरिकों, बच्चों व श्रमिकों को विशेषज्ञ परामर्श एवं लाभ मिला।",
+    image: '/assets/programs/23-dec-2024-medical-camp/01.jpg',
+    imageFit: 'contain',
+    photoSlotLabel: 'Work #27 · 23–24 Dec 2024 Medical Camp',
+  },
+  {
+    id: 'work-28',
+    serialNo: 28,
+    titleEn: "Grand Kavi Sammelan (Good Governance Day — Atal Ji Birth Anniversary)",
+    titleHi: "भव्य कवि सम्मेलन (सुशासन दिवस — अटल जी जयंती)",
+    pillar: 'social',
+    year: 2024,
+    dateLabel: "25 December 2024",
+    dateLabelHi: "25 दिसम्बर 2024",
+    location: "Gotegaon, Madhya Pradesh",
+    impactFigure: "300+ Literary Attendees",
+    summaryEn: "Hosted a grand Kavi Sammelan celebrating Good Governance Day and the birth anniversary of Bharat Ratna Shri Atal Bihari Vajpayee Ji with over 300 attendees.",
+    summaryHi: "सुशासन दिवस एवं पूर्व प्रधानमंत्री श्रद्धेय श्री अटल बिहारी वाजपेयी जी की जयंती पर गोटेगांव में 300+ साहित्यप्रेमियों व युवाओं की सहभागिता के साथ भव्य कवि सम्मेलन।",
+    image: '/assets/programs/25-dec-2024-kavi-sammelan/01.jpg',
+    gallery: [
+      '/assets/programs/25-dec-2024-kavi-sammelan/01.jpg',
+      '/assets/programs/25-dec-2024-kavi-sammelan/02.jpg',
+    ],
+    photoSlotLabel: 'Work #28 · 25 Dec 2024 Kavi Sammelan',
+  },
+  {
+    id: 'work-29',
+    serialNo: 29,
     titleEn: 'Monu Bhaiya Janm Jayanti Sewa Saptah (7-Day Mega Festival 2024)',
     titleHi: 'मोनू भैया जन्म जयंती सेवा सप्ताह (7 दिवसीय महाआयोजन 2024)',
     pillar: 'social',
@@ -879,12 +1046,16 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       '22 Dec Men’s Cricket; 23–24 Dec Free Medical Camp; 25 Dec Kavi Sammelan; 26 Dec Gau Sanrakshak Seminar; 27 Dec Painting Competition & Mega Blood Donation Camp; 28 Dec Fruit & Blanket Distribution to the Needy, Arrival of Vivek Lodhi’s 135 KM Run, and Unity Cup Final.',
     summaryHi:
       '22 दिसम्बर पुरुष क्रिकेट, 23–24 निःशुल्क चिकित्सा शिविर, 25 कवि सम्मेलन, 26 गौ-संरक्षक संगोष्ठी, 27 पेंटिंग व विशाल रक्तदान शिविर, 28 गरीबों को फल-कंबल वितरण, विवेक लोधी की 135 किमी दौड़ का आगमन एवं यूनिटी कप फाइनल।',
-    image: FOUNDATION_IMAGES.social,
-    photoSlotLabel: 'Work #27 · 22–28 Dec 2024 Sewa Saptah',
+    image: '/assets/programs/22-dec-2024-sewa-saptah/01.jpg',
+    gallery: [
+      '/assets/programs/22-dec-2024-sewa-saptah/01.jpg',
+      '/assets/programs/22-dec-2024-sewa-saptah/02.jpg',
+    ],
+    photoSlotLabel: 'Work #29 · 22–28 Dec 2024 Sewa Saptah',
   },
   {
-    id: 'work-28',
-    serialNo: 28,
+    id: 'work-30',
+    serialNo: 30,
     titleEn: 'High-Mast Pole Restoration at Barman Ghat',
     titleHi: 'बरमान घाट में हाई-मास्ट पोल का सुधार कार्य',
     pillar: 'environment',
@@ -896,11 +1067,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Completed technical repair and illumination restoration of the high-mast lighting tower at sacred Barman Ghat for pilgrim safety.',
     summaryHi: 'नरसिंहपुर जिले के पावन बरमान घाट पर श्रद्धालुओं की सुविधा हेतु हाई-मास्ट पोल एवं प्रकाश व्यवस्था का सुधार कार्य।',
-    photoSlotLabel: 'Work #28 · 04 Jan 2025 Barman Ghat',
+    image: '/assets/programs/04-jan-2025-barman-ghat/01.jpg',
+    imageFit: 'contain',
+    photoSlotLabel: 'Work #30 · 04 Jan 2025 Barman Ghat',
   },
   {
-    id: 'work-29',
-    serialNo: 29,
+    id: 'work-31',
+    serialNo: 31,
     titleEn: 'Civic Furniture Contribution — 100 Chairs & 2 Center Tables',
     titleHi: 'नरसिंहपुर कार्यालय में 100 कुर्सियाँ एवं 2 सेंटर टेबल भेंट',
     pillar: 'social',
@@ -912,27 +1085,30 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Presented 100 chairs and 2 center tables to support public meetings and community gatherings at the BJP Office, Narsinghpur.',
     summaryHi: 'भारतीय जनता पार्टी कार्यालय, नरसिंहपुर में जनबैठकों हेतु 100 कुर्सियाँ एवं 2 सेंटर टेबल भेंट स्वरूप प्रदान की गईं।',
-    photoSlotLabel: 'Work #29 · 09 Feb 2025 Furniture Gift',
+    image: '/assets/programs/09-feb-2025-chairs-donation/01.jpg',
+    imageFit: 'contain',
+    photoSlotLabel: 'Work #31 · 09 Feb 2025 Furniture Gift',
   },
   {
-    id: 'work-30',
-    serialNo: 30,
+    id: 'work-32',
+    serialNo: 32,
     titleEn: 'Women’s Health Campaign & Specialist Consultation Camp',
     titleHi: 'महिला स्वास्थ्य अभियान एवं परामर्श शिविर',
     pillar: 'healthcare',
     year: 2025,
     dateLabel: '23 February 2025',
     dateLabelHi: '23 फरवरी 2025',
-    location: 'Gotegaon / Narsinghpur',
-    impactFigure: 'Dedicated Women’s OPD',
+    location: 'Gram Panchayat Neguwan, Gotegaon',
+    impactFigure: '180+ Women & Girls Served',
     summaryEn:
       'Successfully organized a specialized women’s healthcare campaign providing private gynecological checkups, counseling, and medicines.',
     summaryHi: 'महिलाओं के स्वास्थ्य संरक्षण हेतु विशेष महिला स्वास्थ्य अभियान एवं निःशुल्क चिकित्सकीय परामर्श शिविर का सफल आयोजन।',
-    photoSlotLabel: 'Work #30 · 23 Feb 2025 Women Health',
+    image: '/assets/programs/23-feb-2025-women-health/01.jpg',
+    photoSlotLabel: 'Work #32 · 23 Feb 2025 Women Health',
   },
   {
-    id: 'work-31',
-    serialNo: 31,
+    id: 'work-33',
+    serialNo: 33,
     titleEn: 'Grand Rangotsav Holi Milan Samaroh',
     titleHi: 'विशाल रंगोत्सव होली मिलन समारोह',
     pillar: 'social',
@@ -944,11 +1120,12 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Vibrant community Rangotsav Holi Milan celebration uniting families, artists, and citizens in joyous cultural harmony.',
     summaryHi: 'फाउंडेशन की ओर से सामाजिक समरसता व पारंपरिक उत्सव के रूप में विशाल रंगोत्सव होली मिलन समारोह का आयोजन।',
-    photoSlotLabel: 'Work #31 · 19 Mar 2025 Holi Milan',
+    image: '/assets/programs/19-mar-2025-holi-milan/01.jpg',
+    photoSlotLabel: 'Work #33 · 19 Mar 2025 Holi Milan',
   },
   {
-    id: 'work-32',
-    serialNo: 32,
+    id: 'work-34',
+    serialNo: 34,
     titleEn: 'Free Osteopathy Pain-Relief Camp — AYUSH Hospital, Narsinghpur',
     titleHi: 'निःशुल्क ऑस्टियोपैथी दर्द निवारक चिकित्सा शिविर (आयुष चिकित्सालय)',
     pillar: 'healthcare',
@@ -961,11 +1138,20 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Hosted a free osteopathy manual therapy camp at AYUSH Hospital Narsinghpur offering non-surgical relief for spine and joint pain.',
     summaryHi:
       'आयुष चिकित्सालय, नरसिंहपुर में जोड़ व कमर दर्द से पीड़ित नागरिकों हेतु निःशुल्क ऑस्टियोपैथी दर्द निवारक चिकित्सा शिविर।',
-    photoSlotLabel: 'Work #32 · 22 Mar 2025 Osteopathy Camp',
+    image: '/assets/programs/22-mar-2025-osteopathy/01.jpg',
+    gallery: [
+      '/assets/programs/22-mar-2025-osteopathy/01.jpg',
+      '/assets/programs/22-mar-2025-osteopathy/02.jpg',
+      '/assets/programs/22-mar-2025-osteopathy/03.jpg',
+      '/assets/programs/22-mar-2025-osteopathy/04.jpg',
+      '/assets/programs/22-mar-2025-osteopathy/05.jpg',
+      '/assets/programs/22-mar-2025-osteopathy/06.jpg',
+    ],
+    photoSlotLabel: 'Work #34 · 22 Mar 2025 Osteopathy Camp',
   },
   {
-    id: 'work-33',
-    serialNo: 33,
+    id: 'work-35',
+    serialNo: 35,
     titleEn: 'Three-Day Maa Narmada Cleanliness Campaign (2025)',
     titleHi: 'तीन दिवसीय माँ नर्मदा सफाई अभियान (2025)',
     pillar: 'environment',
@@ -977,11 +1163,20 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Three consecutive days of volunteer shramdaan removing waste and promoting zero-plastic stewardship along Maa Narmada ghats.',
     summaryHi: '01 से 03 मई 2025 तक माँ नर्मदा के पावन तटों पर निरंतर स्वच्छता एवं जन-जागरूकता अभियान चलाया गया।',
-    photoSlotLabel: 'Work #33 · May 2025 Narmada Cleanliness',
+    image: '/assets/programs/01-may-2025-narmada-clean/01.jpg',
+    gallery: [
+      '/assets/programs/01-may-2025-narmada-clean/01.jpg',
+      '/assets/programs/01-may-2025-narmada-clean/02.jpg',
+      '/assets/programs/01-may-2025-narmada-clean/03.jpg',
+      '/assets/programs/01-may-2025-narmada-clean/04.jpg',
+      '/assets/programs/01-may-2025-narmada-clean/05.jpg',
+      '/assets/programs/01-may-2025-narmada-clean/06.jpg',
+    ],
+    photoSlotLabel: 'Work #35 · May 2025 Narmada Cleanliness',
   },
   {
-    id: 'work-34',
-    serialNo: 34,
+    id: 'work-36',
+    serialNo: 36,
     titleEn: 'Annual Summer Kabaddi Training Camp (2025)',
     titleHi: 'ग्रीष्मकालीन कबड्डी प्रशिक्षण शिविर (2025)',
     pillar: 'sports',
@@ -993,11 +1188,20 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Third consecutive annual summer residential kabaddi camp advancing rural youth athletes toward district and state selections.',
     summaryHi: '02 से 09 मई 2025 तक युवा खिलाड़ियों के लिए उच्च-स्तरीय ग्रीष्मकालीन कबड्डी प्रशिक्षण शिविर का आयोजन।',
-    photoSlotLabel: 'Work #34 · May 2025 Kabaddi Camp',
+    image: '/assets/programs/02-may-2025-kabaddi-camp/02.jpg',
+    gallery: [
+      '/assets/programs/02-may-2025-kabaddi-camp/02.jpg',
+      '/assets/programs/02-may-2025-kabaddi-camp/01.jpg',
+      '/assets/programs/02-may-2025-kabaddi-camp/03.jpg',
+      '/assets/programs/02-may-2025-kabaddi-camp/04.jpg',
+      '/assets/programs/02-may-2025-kabaddi-camp/05.jpg',
+      '/assets/programs/02-may-2025-kabaddi-camp/06.jpg',
+    ],
+    photoSlotLabel: 'Work #36 · May 2025 Kabaddi Camp',
   },
   {
-    id: 'work-35',
-    serialNo: 35,
+    id: 'work-37',
+    serialNo: 37,
     titleEn: 'Singri River 6 KM Rejuvenation Campaign (₹9.5 Lakh Project)',
     titleHi: 'सींगरी नदी पुनरुद्धार अभियान (6 किमी · लगभग ₹9.5 लाख व्यय)',
     pillar: 'environment',
@@ -1011,11 +1215,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'लगभग ₹9.5 लाख व्यय व जनसहभागिता से 6 किमी सींगरी नदी पुनर्जीवन कार्य पूर्ण, जिससे नदी का प्रवाह पुनः समनापुर क्षेत्र तक पहुँचा।',
     image: FOUNDATION_IMAGES.environment,
-    photoSlotLabel: 'Work #35 · May 2025 Singri River Revival',
+    photoSlotLabel: 'Work #37 · May 2025 Singri River Revival',
   },
   {
-    id: 'work-36',
-    serialNo: 36,
+    id: 'work-38',
+    serialNo: 38,
     titleEn: 'Foundation Day, AGM & Meritorious Student Felicitation (2025)',
     titleHi: 'फाउंडेशन स्थापना दिवस, वार्षिक साधारण सभा एवं मेधावी छात्र सम्मान',
     pillar: 'education',
@@ -1023,15 +1227,24 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     dateLabel: '25 May 2025',
     dateLabelHi: '25 मई 2025',
     location: 'Gotegaon',
-    impactFigure: '2nd Foundation Anniversary',
+    impactFigure: '30 Meritorious Students Honored',
     summaryEn:
       'Celebrated Foundation Day with the Annual General Meeting and grand felicitation of meritorious Class 10th and 12th students.',
     summaryHi: '25 मई 2025 को स्थापना दिवस व वार्षिक साधारण सभा के साथ मेधावी छात्र-छात्राओं का भव्य सम्मान किया गया।',
-    photoSlotLabel: 'Work #36 · 25 May 2025 Foundation Day',
+    image: '/assets/programs/26-may-2025-agm-2025/01.jpg',
+    gallery: [
+      '/assets/programs/26-may-2025-agm-2025/01.jpg',
+      '/assets/programs/26-may-2025-agm-2025/02.jpg',
+      '/assets/programs/26-may-2025-agm-2025/03.jpg',
+      '/assets/programs/26-may-2025-agm-2025/04.jpg',
+      '/assets/programs/26-may-2025-agm-2025/05.jpg',
+      '/assets/programs/26-may-2025-agm-2025/06.jpg',
+    ],
+    photoSlotLabel: 'Work #38 · 25 May 2025 Foundation Day',
   },
   {
-    id: 'work-37',
-    serialNo: 37,
+    id: 'work-39',
+    serialNo: 39,
     titleEn: 'Inauguration of Mani Nagendra Singh Sainik School',
     titleHi: 'मणिनागेंद्र सिंह सैनिक स्कूल का ऐतिहासिक शुभारंभ',
     pillar: 'education',
@@ -1044,12 +1257,20 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Historic inauguration of Mani Nagendra Singh Sainik School on 28 June 2025 on the occasion of Shri Prahlad Singh Patel Ji’s birthday, bringing disciplined CBSE education and SSB training to rural Madhya Pradesh.',
     summaryHi:
       '28 जून 2025 को श्री प्रहलाद सिंह पटेल जी के जन्मदिवस के अवसर पर गोटेगांव में आधुनिक मणिनागेंद्र सिंह सैनिक स्कूल परिसर का ऐतिहासिक शुभारंभ।',
-    image: FOUNDATION_IMAGES.education,
-    photoSlotLabel: 'Work #37 · 28 June 2025 School Launch',
+    image: '/assets/programs/29-jun-2025-school-launch/01.jpg',
+    gallery: [
+      '/assets/programs/29-jun-2025-school-launch/01.jpg',
+      '/assets/programs/29-jun-2025-school-launch/02.jpg',
+      '/assets/programs/29-jun-2025-school-launch/03.jpg',
+      '/assets/programs/29-jun-2025-school-launch/04.jpg',
+      '/assets/programs/29-jun-2025-school-launch/05.jpg',
+      '/assets/programs/29-jun-2025-school-launch/06.jpg',
+    ],
+    photoSlotLabel: 'Work #39 · 28 June 2025 School Launch',
   },
   {
-    id: 'work-38',
-    serialNo: 38,
+    id: 'work-40',
+    serialNo: 40,
     titleEn: 'Dholak-Tabla & Dance Competition Support (Studio Music Station)',
     titleHi: 'ढोलक-तबला एवं डांस प्रतियोगिता में सहयोग (स्टूडियो म्यूज़िक स्टेशन)',
     pillar: 'social',
@@ -1062,11 +1283,41 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Supported young regional percussionists and dancers in the two-day Dholak-Tabla & Dance Competition hosted under Studio Music Station.',
     summaryHi:
       'स्टूडियो म्यूज़िक स्टेशन के तत्वावधान में आयोजित ढोलक-तबला एवं डांस प्रतियोगिता में युवा कलाकारों को फाउंडेशन का सहयोग।',
-    photoSlotLabel: 'Work #38 · July 2025 Cultural Competition',
+    image: '/assets/programs/08-jul-2025-dholak-dance/01.jpg',
+    gallery: [
+      '/assets/programs/08-jul-2025-dholak-dance/01.jpg',
+      '/assets/programs/08-jul-2025-dholak-dance/02.jpg',
+    ],
+    imageFit: 'contain',
+    photoSlotLabel: 'Work #40 · July 2025 Cultural Competition',
   },
   {
-    id: 'work-39',
-    serialNo: 39,
+    id: 'work-41',
+    serialNo: 41,
+    titleEn: "Tree Plantation Drive — Mani Nagendra Singh Smriti Sthal",
+    titleHi: "मणिनागेंद्र सिंह स्मृति स्थल पर विशाल वृक्षारोपण कार्यक्रम",
+    pillar: 'environment',
+    year: 2025,
+    dateLabel: "18 July 2025",
+    dateLabelHi: "18 जुलाई 2025",
+    location: "Smriti Sthal, Gotegaon",
+    impactFigure: "Joint Drive · Nagar Palika",
+    summaryEn: "Organized a green plantation drive at Mani Nagendra Singh Smriti Sthal in collaboration with Nagar Palika Gotegaon in the presence of Secretary Er. Sardar Singh Patel Ji, MLA Shri Mahendra Nagesh Ji, and Nagar Palika President Smt. Poonam Jitendra Thakur Ji.",
+    summaryHi: "नगर पालिका गोटेगांव के सहयोग से मणिनागेंद्र सिंह स्मृति स्थल पर वृक्षारोपण कार्यक्रम आयोजित हुआ, जिसमें सचिव इंजी. सरदार सिंह पटेल जी, विधायक श्री महेन्द्र नागेश जी एवं नपा अध्यक्ष श्रीमती पूनम जितेन्द्र ठाकुर जी उपस्थित रहे।",
+    image: '/assets/programs/18-jul-2025-vriksharopan/01.jpg',
+    gallery: [
+      '/assets/programs/18-jul-2025-vriksharopan/01.jpg',
+      '/assets/programs/18-jul-2025-vriksharopan/02.jpg',
+      '/assets/programs/18-jul-2025-vriksharopan/03.jpg',
+      '/assets/programs/18-jul-2025-vriksharopan/04.jpg',
+      '/assets/programs/18-jul-2025-vriksharopan/05.jpg',
+      '/assets/programs/18-jul-2025-vriksharopan/06.jpg',
+    ],
+    photoSlotLabel: 'Work #41 · 18 July 2025 Plantation Drive',
+  },
+  {
+    id: 'work-42',
+    serialNo: 42,
     titleEn: 'Rakshabandhan Kajliyan "Vishal Bhandara" (2025)',
     titleHi: 'रक्षाबंधन कजलियां पावन पर्व पर "विशाल भंडारा"',
     pillar: 'social',
@@ -1078,11 +1329,17 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Organized the grand annual Vishal Bhandara on the sacred occasion of Rakshabandhan Kajliyan welcoming thousands of devotees and residents.',
     summaryHi: 'रक्षाबंधन कजलियां के पावन पर्व पर 10 अगस्त 2025 को श्रद्धालुओं व नागरिकों हेतु विशाल भंडारे का आयोजन।',
-    photoSlotLabel: 'Work #39 · 10 Aug 2025 Vishal Bhandara',
+    image: '/assets/programs/10-aug-2025-vishal-bhandara/01.jpg',
+    gallery: [
+      '/assets/programs/10-aug-2025-vishal-bhandara/01.jpg',
+      '/assets/programs/10-aug-2025-vishal-bhandara/02.jpg',
+      '/assets/programs/10-aug-2025-vishal-bhandara/03.jpg',
+    ],
+    photoSlotLabel: 'Work #42 · 10 Aug 2025 Vishal Bhandara',
   },
   {
-    id: 'work-40',
-    serialNo: 40,
+    id: 'work-43',
+    serialNo: 43,
     titleEn: 'Mega Blood Donation & Testing Camp — PM Narendra Modi’s 75th Birthday',
     titleHi: 'प्रधानमंत्री जी के 75वें जन्मदिन पर विशाल रक्तदान एवं रक्त परीक्षण शिविर',
     pillar: 'healthcare',
@@ -1095,11 +1352,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Jointly organized a mega voluntary blood donation and blood testing camp with Sahyog Kreeda Mandal commemorating Hon’ble PM Shri Narendra Modi Ji’s 75th birthday.',
     summaryHi:
       'आदरणीय प्रधानमंत्री श्री नरेंद्र मोदी जी के 75वें जन्मदिन पर सहयोग क्रीड़ा मंडल के साथ संयुक्त विशाल रक्तदान एवं रक्त परीक्षण शिविर।',
-    photoSlotLabel: 'Work #40 · 17 Sept 2025 Mega Blood Camp',
+    photoSlotLabel: 'Work #43 · 17 Sept 2025 Mega Blood Camp',
   },
   {
-    id: 'work-41',
-    serialNo: 41,
+    id: 'work-44',
+    serialNo: 44,
     titleEn: '58th State-Level Senior Open Kho-Kho Championship',
     titleHi: '58वीं राज्य स्तरीय सीनियर ओपन स्टेट खो-खो प्रतियोगिता',
     pillar: 'sports',
@@ -1112,11 +1369,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Successfully staged Madhya Pradesh’s 58th State-Level Senior Open Kho-Kho Championship at Stadium Ground, Narsinghpur.',
     summaryHi:
       'स्टेडियम ग्राउंड, नरसिंहपुर में 24 से 26 अक्टूबर 2025 तक 58वीं राज्य स्तरीय सीनियर ओपन खो-खो प्रतियोगिता का सफल आयोजन।',
-    photoSlotLabel: 'Work #41 · Oct 2025 58th State Kho-Kho',
+    photoSlotLabel: 'Work #44 · Oct 2025 58th State Kho-Kho',
   },
   {
-    id: 'work-42',
-    serialNo: 42,
+    id: 'work-45',
+    serialNo: 45,
     titleEn: 'Zinda Dil Cup Cricket Tournament (₹31,000 Incentive Award)',
     titleHi: 'जिंदा दिल कप क्रिकेट टूर्नामेंट (₹31,000 प्रोत्साहन राशि)',
     pillar: 'sports',
@@ -1129,11 +1386,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Organized the Zinda Dil Cup Cricket Tournament at Narsinghpur Stadium Ground, presenting ₹31,000 in incentive prize money at the closing ceremony.',
     summaryHi:
       'स्टेडियम ग्राउंड नरसिंहपुर में जिंदा दिल कप क्रिकेट टूर्नामेंट का आयोजन एवं समापन पर ₹31,000/- की प्रोत्साहन राशि प्रदान की गई।',
-    photoSlotLabel: 'Work #42 · 3 Nov 2025 Zinda Dil Cup',
+    photoSlotLabel: 'Work #45 · 3 Nov 2025 Zinda Dil Cup',
   },
   {
-    id: 'work-43',
-    serialNo: 43,
+    id: 'work-46',
+    serialNo: 46,
     titleEn: '₹15,000 Scholarship to 3000m Gold Medalist Pushpendra Paraswal',
     titleHi: '3000 मीटर गोल्ड मेडलिस्ट धावक पुष्पेंद्र परसवाल को ₹15,000 सहयोग राशि',
     pillar: 'sports',
@@ -1146,11 +1403,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Awarded ₹15,000 to Sahyog Kreeda Mandal sprinter Pushpendra Paraswal—3000m Gold Medalist at MP State Athletics Bhopal—for national-level preparation.',
     summaryHi:
       'मध्यप्रदेश राज्यस्तरीय एथलेटिक्स प्रतियोगिता भोपाल में 3000 मीटर गोल्ड मेडल विजेता धावक पुष्पेंद्र परसवाल को राष्ट्रीय तैयारी हेतु ₹15,000 सहयोग।',
-    photoSlotLabel: 'Work #43 · 4 Nov 2025 Athlete Award',
+    photoSlotLabel: 'Work #46 · 4 Nov 2025 Athlete Award',
   },
   {
-    id: 'work-44',
-    serialNo: 44,
+    id: 'work-47',
+    serialNo: 47,
     titleEn: 'State-Level Junior Volleyball Championship',
     titleHi: 'राज्य स्तरीय जूनियर वॉलीबॉल प्रतियोगिता',
     pillar: 'sports',
@@ -1162,11 +1419,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Hosted the State-Level Junior Volleyball Championship across three days at Narsinghpur Stadium Ground bringing together top youth squads.',
     summaryHi: '6 से 8 दिसम्बर 2025 तक नरसिंहपुर स्टेडियम ग्राउंड में राज्य स्तरीय जूनियर वॉलीबॉल प्रतियोगिता का सफल आयोजन।',
-    photoSlotLabel: 'Work #44 · Dec 2025 State Volleyball',
+    photoSlotLabel: 'Work #47 · Dec 2025 State Volleyball',
   },
   {
-    id: 'work-45',
-    serialNo: 45,
+    id: 'work-48',
+    serialNo: 48,
     titleEn: '5-Day State-Level Hockey Championship',
     titleHi: '5 दिवसीय राज्य स्तरीय हॉकी प्रतियोगिता',
     pillar: 'sports',
@@ -1178,11 +1435,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Organized a five-day state-level hockey tournament celebrating India’s national sporting legacy and rural hockey clubs.',
     summaryHi: 'दिनांक 10 दिसम्बर 2025 से फाउंडेशन के तत्वावधान में 5 दिवसीय राज्य स्तरीय हॉकी प्रतियोगिता का आयोजन।',
-    photoSlotLabel: 'Work #45 · 10 Dec 2025 State Hockey',
+    photoSlotLabel: 'Work #48 · 10 Dec 2025 State Hockey',
   },
   {
-    id: 'work-46',
-    serialNo: 46,
+    id: 'work-49',
+    serialNo: 49,
     titleEn: 'Martyr Ashish Sharma Tribute & ₹1 Lakh Family Assistance',
     titleHi: 'अमर शहीद आशीष शर्मा श्रद्धांजलि सभा एवं परिवार को ₹1 लाख सहायता',
     pillar: 'social',
@@ -1195,11 +1452,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'On Monu Bhaiya’s Birth Anniversary at Netaji Subhash Chandra Bose Stadium, held a solemn tribute to Amar Shaheed Ashish Sharma and presented ₹1 Lakh to his family.',
     summaryHi:
       'नेताजी सुभाषचंद्र बोस स्टेडियम गोटेगांव में मोनू भैया जन्मजयंती पर अमर शहीद आशीष शर्मा श्रद्धांजलि सभा एवं परिजनों को ₹1 लाख की सहायता राशि।',
-    photoSlotLabel: 'Work #46 · 28 Dec 2025 Martyr Tribute',
+    photoSlotLabel: 'Work #49 · 28 Dec 2025 Martyr Tribute',
   },
   {
-    id: 'work-47',
-    serialNo: 47,
+    id: 'work-50',
+    serialNo: 50,
     titleEn: 'New Year Free Health Consultation Camp',
     titleHi: 'नववर्ष निःशुल्क स्वास्थ्य परामर्श शिविर',
     pillar: 'healthcare',
@@ -1211,11 +1468,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Welcomed 2026 with a free community health consultation camp providing doctor checkups and preventive advice.',
     summaryHi: 'नववर्ष के प्रथम दिन 1 जनवरी 2026 को नागरिकों के लिए निःशुल्क स्वास्थ्य परामर्श शिविर का आयोजन।',
-    photoSlotLabel: 'Work #47 · 1 Jan 2026 Health Camp',
+    photoSlotLabel: 'Work #50 · 1 Jan 2026 Health Camp',
   },
   {
-    id: 'work-48',
-    serialNo: 48,
+    id: 'work-51',
+    serialNo: 51,
     titleEn: 'Rewa Unit — Sacred Ganga Snan Pilgrim Send-Off',
     titleHi: 'रीवा यूनिट में श्रद्धालुओं को गंगा स्नान हेतु रवाना',
     pillar: 'social',
@@ -1227,11 +1484,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Facilitated and flagged off devotees for sacred Ganga Snan pilgrimage through the Foundation’s Rewa Unit.',
     summaryHi: 'मणिनागेंद्र सिंह फाउंडेशन की रीवा यूनिट के माध्यम से श्रद्धालुओं को पावन गंगा स्नान हेतु ससम्मान रवाना किया गया।',
-    photoSlotLabel: 'Work #48 · 31 Jan 2026 Rewa Unit Yatra',
+    photoSlotLabel: 'Work #51 · 31 Jan 2026 Rewa Unit Yatra',
   },
   {
-    id: 'work-49',
-    serialNo: 49,
+    id: 'work-52',
+    serialNo: 52,
     titleEn: 'Mass Marriage Convention Financial Support — Rajgarh',
     titleHi: 'ग्राम सिठौलिया, जिला राजगढ़ सामूहिक विवाह सम्मेलन सहयोग राशि',
     pillar: 'social',
@@ -1243,11 +1500,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Extended direct financial contribution supporting dignified community mass marriages at Village Sithauliya in District Rajgarh.',
     summaryHi: 'ग्राम सिठौलिया, जिला राजगढ़ में आयोजित सामूहिक विवाह सम्मेलन हेतु फाउंडेशन द्वारा आर्थिक सहयोग राशि प्रदान की गई।',
-    photoSlotLabel: 'Work #49 · 6 Feb 2026 Rajgarh Mass Marriage',
+    photoSlotLabel: 'Work #52 · 6 Feb 2026 Rajgarh Mass Marriage',
   },
   {
-    id: 'work-50',
-    serialNo: 50,
+    id: 'work-53',
+    serialNo: 53,
     titleEn: 'Amgaon Chhota Leather Ball Cricket Tournament',
     titleHi: 'आमगांव छोटा लेदर बॉल क्रिकेट प्रतियोगिता',
     pillar: 'sports',
@@ -1259,11 +1516,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Sponsored and organized a competitive rural leather-ball cricket tournament at Amgaon Chhota promoting village cricketers.',
     summaryHi: 'ग्रामीण क्रिकेट खिलाड़ियों को मंच देने हेतु 23 फरवरी 2026 को आमगांव छोटा में लेदर बॉल क्रिकेट प्रतियोगिता का आयोजन।',
-    photoSlotLabel: 'Work #50 · 23 Feb 2026 Amgaon Cricket',
+    photoSlotLabel: 'Work #53 · 23 Feb 2026 Amgaon Cricket',
   },
   {
-    id: 'work-51',
-    serialNo: 51,
+    id: 'work-54',
+    serialNo: 54,
     titleEn: '“Sindoor Cup – Season 1” Women’s Night Cricket Tournament',
     titleHi: '“सिंदूर कप – सीज़न 1” रात्रिकालीन महिला क्रिकेट टूर्नामेंट',
     pillar: 'sports',
@@ -1276,11 +1533,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Landmark floodlit women’s night cricket championship held at Narsinghpur Stadium Ground celebrating female sporting leadership.',
     summaryHi:
       'नरसिंहपुर स्टेडियम ग्राउंड में 14–15 मार्च को भव्य “सिंदूर कप – सीज़न 1” रात्रिकालीन महिला क्रिकेट टूर्नामेंट का सफल आयोजन।',
-    photoSlotLabel: 'Work #51 · March 2026 Sindoor Cup',
+    photoSlotLabel: 'Work #54 · March 2026 Sindoor Cup',
   },
   {
-    id: 'work-52',
-    serialNo: 52,
+    id: 'work-55',
+    serialNo: 55,
     titleEn: 'District-Level Night Kabaddi Tournament — Singhpur Bada',
     titleHi: 'जिला स्तरीय रात्रिकालीन कबड्डी प्रतियोगिता — सिंहपुर बड़ा',
     pillar: 'sports',
@@ -1292,11 +1549,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Hosted a vibrant district-level floodlit night kabaddi competition at Singhpur Bada drawing top rural teams from across Narsinghpur.',
     summaryHi: '4 अप्रैल 2026 को सिंहपुर बड़ा में भव्य जिला स्तरीय रात्रिकालीन कबड्डी प्रतियोगिता का आयोजन।',
-    photoSlotLabel: 'Work #52 · 4 April 2026 Night Kabaddi',
+    photoSlotLabel: 'Work #55 · 4 April 2026 Night Kabaddi',
   },
   {
-    id: 'work-53',
-    serialNo: 53,
+    id: 'work-56',
+    serialNo: 56,
     titleEn: 'Monu Bhaiya Death Anniversary Tribute, Blood Camp, Plantation & Sunderkand',
     titleHi: 'मोनू भैया पुण्यतिथि — श्रद्धांजलि सभा, रक्तदान, सैनिक स्कूल वृक्षारोपण व सुंदरकांड',
     pillar: 'social',
@@ -1309,11 +1566,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Observed the remembrance day of Shri Mani Nagendra Singh Patel ("Monu Bhaiya") through a tribute assembly, blood donation camp, tree plantation at Sainik School, and Sunderkand Path.',
     summaryHi:
       'श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) की पुण्यतिथि पर श्रद्धांजलि सभा, रक्तदान शिविर, सैनिक स्कूल में वृक्षारोपण एवं सुंदरकांड पाठ।',
-    photoSlotLabel: 'Work #53 · 1 May 2026 Memorial Seva',
+    photoSlotLabel: 'Work #56 · 1 May 2026 Memorial Seva',
   },
   {
-    id: 'work-54',
-    serialNo: 54,
+    id: 'work-57',
+    serialNo: 57,
     titleEn: 'Narsingh Temple Renovation & Construction Work (₹12 Lakh)',
     titleHi: '₹12 लाख की लागत से नरसिंह मंदिर जीर्णोद्धार एवं निर्माण कार्य',
     pillar: 'social',
@@ -1325,11 +1582,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Undertook major ₹12 Lakh renovation and structural construction work preserving the historic Narsingh Temple heritage for devotees.',
     summaryHi: 'आस्था एवं सांस्कृतिक विरासत के संरक्षण हेतु ₹12 लाख की लागत से नरसिंह मंदिर जीर्णोद्धार एवं निर्माण कार्य।',
-    photoSlotLabel: 'Work #54 · ₹12 Lakh Narsingh Temple',
+    photoSlotLabel: 'Work #57 · ₹12 Lakh Narsingh Temple',
   },
   {
-    id: 'work-55',
-    serialNo: 55,
+    id: 'work-58',
+    serialNo: 58,
     titleEn: 'Financial Assistance to Rifle Shooter Ms. Pratigya Patel',
     titleHi: 'सुश्री प्रतिज्ञा पटेल को राइफल शूटिंग हेतु आर्थिक सहयोग',
     pillar: 'sports',
@@ -1341,11 +1598,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryEn:
       'Provided direct financial assistance to rising rifle shooter Ms. Pratigya Patel supporting high-level shooting training and championship participation.',
     summaryHi: 'प्रतिभाशाली निशानेबाज सुश्री प्रतिज्ञा पटेल को राइफल शूटिंग के प्रशिक्षण एवं प्रतियोगिताओं हेतु प्रत्यक्ष आर्थिक सहयोग प्रदान किया गया।',
-    photoSlotLabel: 'Work #55 · Rifle Shooting Scholarship',
+    photoSlotLabel: 'Work #58 · Rifle Shooting Scholarship',
   },
   {
-    id: 'work-56',
-    serialNo: 56,
+    id: 'work-59',
+    serialNo: 59,
     titleEn: 'Vishal Inami Dangal 2026 (Narsingh Khel Mahotsav)',
     titleHi: 'विशाल ईनामी दंगल 2026 (नरसिंह खेल महोत्सव)',
     pillar: 'sports',
@@ -1358,12 +1615,12 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Grand floodlit Vishal Inami Dangal held under Narsingh Khel Mahotsav 2026 at Shivaji Ground (Church Ground), Narsinghpur, featuring 87 wrestler bouts, championship trophies, shields, and huge public turnout.',
     summaryHi:
       'नरसिंह खेल महोत्सव 2026 के अंतर्गत शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर में रात्रिकालीन विशाल ईनामी दंगल का भव्य आयोजन (87 जोड़े पहलवान)। विजेताओं को शील्ड, गदा, मेडल व ट्रॉफी से सम्मानित किया गया।',
-    photoSlotLabel: 'Work #56 · Vishal Inami Dangal 2026',
+    photoSlotLabel: 'Work #59 · Vishal Inami Dangal 2026',
     image: FOUNDATION_IMAGES.dangal,
   },
   {
-    id: 'work-57',
-    serialNo: 57,
+    id: 'work-60',
+    serialNo: 60,
     titleEn: 'State-Level Hockey Tournament 2026 (Narsingh Khel Mahotsav)',
     titleHi: 'राज्य स्तरीय हॉकी टूर्नामेंट 2026 (नरसिंह खेल महोत्सव)',
     pillar: 'sports',
@@ -1376,12 +1633,12 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'State-level Hockey Championship conducted under Narsingh Khel Mahotsav 2026 in Narsinghpur, bringing together premier hockey teams from across Madhya Pradesh.',
     summaryHi:
       'नरसिंह खेल महोत्सव 2026 के अंतर्गत नरसिंहपुर में राज्य स्तरीय हॉकी टूर्नामेंट का सफल आयोजन, जिसमें प्रदेशभर की प्रमुख हॉकी टीमों ने भाग लिया।',
-    photoSlotLabel: 'Work #57 · State-Level Hockey Tournament 2026',
+    photoSlotLabel: 'Work #60 · State-Level Hockey Tournament 2026',
     image: FOUNDATION_IMAGES.hockey,
   },
   {
-    id: 'work-58',
-    serialNo: 58,
+    id: 'work-61',
+    serialNo: 61,
     titleEn: 'District-Level Kho-Kho Tournament (Narsingh Khel Mahotsav 2026–27)',
     titleHi: 'जिला स्तरीय खो-खो प्रतियोगिता (नरसिंह खेल महोत्सव 2026–27)',
     pillar: 'sports',
@@ -1394,11 +1651,11 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Completed district-level Kho-Kho championship under Narsingh Khel Mahotsav 2026–27. Girls Winner: Shivaji Club Barman, Runner-up: Unity Club; Boys Winner: Senior Unity Club Narsinghpur, Runner-up: Junior Unity Club Narsinghpur.',
     summaryHi:
       'नरसिंह खेल महोत्सव 2026–27 के अंतर्गत जिला स्तरीय खो-खो प्रतियोगिता सम्पन्न। बालिका वर्ग विजेता: शिवाजी क्लब बरमान, उपविजेता: यूनिटी क्लब; बालक वर्ग विजेता: सीनियर यूनिटी क्लब नरसिंहपुर, उपविजेता: जूनियर यूनिटी क्लब नरसिंहपुर।',
-    photoSlotLabel: 'Work #58 · District Kho-Kho Tournament',
+    photoSlotLabel: 'Work #61 · District Kho-Kho Tournament',
   },
   {
-    id: 'work-59',
-    serialNo: 59,
+    id: 'work-62',
+    serialNo: 62,
     titleEn: 'Virat Kavi Sammelan — 102nd Birth Anniversary of Shri Atal Bihari Vajpayee Ji',
     titleHi: 'विराट कवि सम्मेलन — श्रद्धेय अटल बिहारी वाजपेयी जी 102वीं जन्म जयंती',
     pillar: 'social',
@@ -1411,13 +1668,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Grand Akhil Bhartiya Virat Kavi Sammelan held at Atal Path, Narsinghpur under Mani Nagendra Singh Foundation, graced by Former Minister of State Hon’ble Shri Jalam Singh Ji Patel.',
     summaryHi:
       'मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में अटल पथ, नरसिंहपुर में विराट कवि सम्मेलन सम्पन्न, जिसमें पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल ने कवियों का सम्मान किया।',
-    photoSlotLabel: 'Work #59 · Virat Kavi Sammelan',
+    photoSlotLabel: 'Work #62 · Virat Kavi Sammelan',
     image: '/assets/kavi-sammelan/kavi-01.jpg',
     gallery: Array.from({ length: 24 }, (_, i) => `/assets/kavi-sammelan/kavi-${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
-    id: 'work-60',
-    serialNo: 60,
+    id: 'work-63',
+    serialNo: 63,
     titleEn: 'Smriti Sthal Floral Tribute Program — Birth Anniversary',
     titleHi: 'स्मृति स्थल पर श्रद्धांजलि कार्यक्रम — जन्म जयंती',
     pillar: 'social',
@@ -1430,13 +1687,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Solemn tribute program at the Smriti Sthal on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya), attended by Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation), family members, and dignitaries.',
     summaryHi:
       'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती (28 दिसंबर 2026) पर स्मृति स्थल पर श्रद्धांजलि कार्यक्रम सम्पन्न। इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन), परिवारजन एवं गणमान्यजनों ने पुष्पांजलि अर्पित की।',
-    photoSlotLabel: 'Work #60 · Smriti Sthal Tribute',
+    photoSlotLabel: 'Work #63 · Smriti Sthal Tribute',
     image: '/assets/jayanti-2026/01-tribute.jpg',
     gallery: ['/assets/jayanti-2026/01-tribute.jpg', '/assets/jayanti-2026/02-pushpanjali.jpg', '/assets/jayanti-2026/03-smriti-sthal.jpg', '/assets/jayanti-2026/04-portrait.jpg', '/assets/jayanti-2026/05-group.jpg'],
   },
   {
-    id: 'work-61',
-    serialNo: 61,
+    id: 'work-64',
+    serialNo: 64,
     titleEn: 'Poojan & Statue Garlanding at Shri Dev Thakur Baba Mandir',
     titleHi: 'श्री देव ठाकुर बाबा मंदिर में पूजन-अर्चन एवं प्रतिमा माल्यार्पण',
     pillar: 'social',
@@ -1449,13 +1706,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Poojan of Shri Dev Thakur Baba Maharaj and floral garlanding of Monu Bhaiya’s statue with Engineer Shri Sardar Singh Ji Patel (Secretary) and Monu Bhaiya Mitra Mandal.',
     summaryHi:
       'नगर देवता श्री देव ठाकुर बाबा मंदिर, गोटेगाँव में पूजन-अर्चन एवं मोनू भैया की प्रतिमा पर माल्यार्पण। इंजीनियर श्री सरदार सिंह जी पटेल (सचिव) एवं समस्त मोनू भैया मित्र मंडल उपस्थित रहे।',
-    photoSlotLabel: 'Work #61 · Thakur Baba Mandir Tribute',
+    photoSlotLabel: 'Work #64 · Thakur Baba Mandir Tribute',
     image: '/assets/jayanti-2026/thakur-baba/01.jpg',
     gallery: Array.from({ length: 6 }, (_, i) => `/assets/jayanti-2026/thakur-baba/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
-    id: 'work-62',
-    serialNo: 62,
+    id: 'work-65',
+    serialNo: 65,
     titleEn: 'Mega Blood Donation & Free Physiotherapy Camp',
     titleHi: 'विशाल रक्तदान एवं निःशुल्क फिजियोथैरेपी शिविर',
     pillar: 'healthcare',
@@ -1468,13 +1725,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Continuing a 15-year tradition by Monu Bhaiya Mitra Mandal and Mani Nagendra Singh Foundation with Om Physiotherapy Clinic. 82 units of blood donated and 125 citizens examined. Special continuous support from Municipal Council (Nagar Palika) staff, Police Administration, Revenue Department, and Health Department team.',
     summaryHi:
       'विगत 15 वर्षों की परंपरा के अनुसार मोनू भैया मित्र मंडल, मणिनागेंद्र सिंह फाउंडेशन व ओम फिजियोथैरेपी क्लिनिक के सहयोग से 82 यूनिट रक्तदान एवं 125 नागरिकों का निःशुल्क फिजियोथैरेपी परीक्षण सम्पन्न। नगर पालिका कर्मचारियों का विशेष एवं निरंतर सहयोग रहा।',
-    photoSlotLabel: 'Work #62 · Blood Donation & Physio Camp',
+    photoSlotLabel: 'Work #65 · Blood Donation & Physio Camp',
     image: '/assets/jayanti-2026/blood-physio/01.jpg',
     gallery: Array.from({ length: 19 }, (_, i) => `/assets/jayanti-2026/blood-physio/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
-    id: 'work-63',
-    serialNo: 63,
+    id: 'work-66',
+    serialNo: 66,
     titleEn: 'Grand Tennis Ball Cricket Tournament Inauguration (16 Teams)',
     titleHi: 'विशाल टेनिस बॉल क्रिकेट टूर्नामेंट शुभारंभ (16 टीमों का महा मुकाबला)',
     pillar: 'sports',
@@ -1487,13 +1744,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Inaugurated by Former Minister of State Hon’ble Shri Jalam Singh Ji Patel on 28 Dec 2026. Winner: ₹2,00,000/- & Trophy; Runner-Up: ₹1,00,000/- & Trophy.',
     summaryHi:
       'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल के करकमलों से शुभारंभ। विजेता – ₹2,00,000/- एवं ट्रॉफी, उपविजेता – ₹1,00,000/- एवं ट्रॉफी।',
-    photoSlotLabel: 'Work #63 · Tennis Ball Cricket Tournament',
+    photoSlotLabel: 'Work #66 · Tennis Ball Cricket Tournament',
     image: '/assets/jayanti-2026/cricket/01.jpg',
     gallery: Array.from({ length: 10 }, (_, i) => `/assets/jayanti-2026/cricket/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
-    id: 'work-64',
-    serialNo: 64,
+    id: 'work-67',
+    serialNo: 67,
     titleEn: 'Tribute & Garlanding at Mani Nagendra Singh Agriculture FPO Ltd.',
     titleHi: 'मणिनागेंद्र सिंह एग्रीकल्चर फार्मर प्रोड्यूसर कंपनी लिमिटेड में श्रद्धांजलि',
     pillar: 'social',
@@ -1506,13 +1763,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Floral tribute and portrait garlanding attended by Engineer Shri Sardar Singh Ji Patel (Secretary), former MLA Shri Hakam Singh Ji Chadhar (Joint Secretary), Eng. Shri Devdatt Pachouri Ji, and all FPO members.',
     summaryHi:
       'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव), सह सचिव एवं पूर्व विधायक श्री हाकम सिंह जी चढ़ार, इंजी. श्री देवदत्त पचौरी जी सहित समस्त सदस्यों द्वारा श्रद्धांजलि एवं माल्यार्पण।',
-    photoSlotLabel: 'Work #64 · Agriculture FPO Tribute',
+    photoSlotLabel: 'Work #67 · Agriculture FPO Tribute',
     image: '/assets/jayanti-2026/fpo/01.jpg',
     gallery: Array.from({ length: 5 }, (_, i) => `/assets/jayanti-2026/fpo/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
-    id: 'work-65',
-    serialNo: 65,
+    id: 'work-68',
+    serialNo: 68,
     titleEn: 'Birth Anniversary Tribute by Mani Nagendra Singh Sainik School (Senior & Junior Wing)',
     titleHi: 'मणिनागेंद्र सिंह सैनिक स्कूल (सीनियर एवं जूनियर विंग) द्वारा श्रद्धांजलि',
     pillar: 'education',
@@ -1525,13 +1782,13 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Senior Wing tribute by Captain Shri Bharat Kumar Sharma and school staff at Smriti Sthal, alongside remembrance glimpses from Mani Nagendra Singh Sainik School Junior Wing, Gotegaon.',
     summaryHi:
       'कैप्टन श्री भरत कुमार शर्मा व सीनियर विंग स्टाफ द्वारा स्मृति स्थल पर श्रद्धांजलि तथा जूनियर विंग गोटेगाँव में जन्म जयंती की सुंदर झलकियाँ।',
-    photoSlotLabel: 'Work #65 · Sainik School Tribute',
+    photoSlotLabel: 'Work #68 · Sainik School Tribute',
     image: '/assets/jayanti-2026/sainik-school/01.jpg',
     gallery: Array.from({ length: 7 }, (_, i) => `/assets/jayanti-2026/sainik-school/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
-    id: 'work-66',
-    serialNo: 66,
+    id: 'work-69',
+    serialNo: 69,
     titleEn: 'Sneh Bhoj (Vati-Bharta) Community Feast',
     titleHi: 'स्नेह भोज (वाटी-भर्ता) कार्यक्रम',
     pillar: 'social',
@@ -1544,7 +1801,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'Community feast (Vati-Bharta) held at Shri Parshuram Bhawan, near Jila Phatak, Gohchar (Gotegaon) on Monu Bhaiya’s birth anniversary, attended by Engineer Shri Sardar Singh Ji Patel (Secretary).',
     summaryHi:
       'श्री परशुराम भवन, जिला फाटक के पास, गोंहचर (गोटेगाँव) में जन्म जयंती के अवसर पर स्नेह भोज (वाटी-भर्ता) कार्यक्रम सम्पन्न। सचिव इंजीनियर श्री सरदार सिंह जी पटेल शामिल रहे।',
-    photoSlotLabel: 'Work #66 · Sneh Bhoj (Vati-Bharta)',
+    photoSlotLabel: 'Work #69 · Sneh Bhoj (Vati-Bharta)',
     image: '/assets/jayanti-2026/sneh-bhoj/01.jpg',
     gallery: Array.from({ length: 4 }, (_, i) => `/assets/jayanti-2026/sneh-bhoj/${String(i + 1).padStart(2, '0')}.jpg`),
   },

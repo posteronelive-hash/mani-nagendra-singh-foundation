@@ -533,12 +533,25 @@ export function PillarsAndArchive({
                       <div>
                         <div className="aspect-[16/10] bg-stone-100 border-b border-stone-200 overflow-hidden relative">
                           {previewImg ? (
-                            <img
-                              src={previewImg}
-                              alt={item.titleEn}
-                              referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                            />
+                            <>
+                              <img
+                                src={previewImg}
+                                alt={lang === 'hi' ? item.titleHi : item.titleEn}
+                                referrerPolicy="no-referrer"
+                                loading="lazy"
+                                className={`w-full h-full transition-transform duration-300 ${
+                                  item.imageFit === 'contain'
+                                    ? 'object-contain bg-stone-50 p-1 group-hover:scale-[1.02]'
+                                    : 'object-cover group-hover:scale-[1.03]'
+                                }`}
+                              />
+                              {item.gallery && item.gallery.length > 1 && (
+                                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/65 text-white text-[11px] font-semibold tabular-nums backdrop-blur-xs">
+                                  <Camera className="w-3 h-3" aria-hidden="true" />
+                                  {item.gallery.length}
+                                </span>
+                              )}
+                            </>
                           ) : (
                             <div className="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-[#FAFAFA] via-[#F4F2EE] to-stone-200/70">
                               <Camera
@@ -751,7 +764,11 @@ export function PillarsAndArchive({
                             src={allPhotos[0]}
                             alt={lang === 'hi' ? selectedInitiative.titleHi : selectedInitiative.titleEn}
                             referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                            className={`w-full h-full transition-transform duration-200 ${
+                              selectedInitiative.imageFit === 'contain'
+                                ? 'object-contain bg-stone-50 p-1 group-hover:scale-[1.01]'
+                                : 'object-cover group-hover:scale-[1.02]'
+                            }`}
                           />
                           <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-bold backdrop-blur-sm">
                             <Camera className="w-3.5 h-3.5" aria-hidden="true" />
