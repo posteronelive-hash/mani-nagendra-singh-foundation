@@ -272,7 +272,59 @@ export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ 
                 )}
 
                 <p className="text-sm sm:text-base text-stone-700 leading-relaxed font-devanagari">
-                  {lang === 'hi' ? program.summaryHi : program.summaryEn}
+                  {(() => {
+                    const text = lang === 'hi' ? program.summaryHi : program.summaryEn;
+                    const rules: { phrase: string; className: string }[] = [
+                      // Numbers & key impact stats (crimson bold)
+                      { phrase: '82 यूनिट रक्तदान', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: '82 units of blood donated', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: '125 नागरिकों का निःशुल्क फिजियोथैरेपी स्वास्थ्य परीक्षण एवं परामर्श', className: 'font-extrabold text-[#1A237E]' },
+                      { phrase: '125 citizens examined', className: 'font-extrabold text-[#1A237E]' },
+                      { phrase: 'विगत 15 वर्षों', className: 'font-extrabold text-amber-800' },
+                      { phrase: '15-year tradition', className: 'font-extrabold text-amber-800' },
+                      // Special support & municipal staff (emerald bold)
+                      { phrase: 'नगर पालिका कर्मचारियों का विशेष एवं सदैव निरंतर सहयोग', className: 'font-extrabold text-emerald-700' },
+                      { phrase: 'Municipal Council (Nagar Palika) staff extended special and continuous support', className: 'font-extrabold text-emerald-700' },
+                      // Key dates & occasion (crimson bold)
+                      { phrase: '28 दिसंबर 2026', className: 'font-bold text-[#B91C1C]' },
+                      { phrase: '28 December 2026', className: 'font-bold text-[#B91C1C]' },
+                      // Respectful names & leaders (indigo bold)
+                      { phrase: 'श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\')', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: 'Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\')', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: 'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन)', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation)', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'मोनू भैया मित्र मंडल', className: 'font-bold text-[#E65100]' },
+                      { phrase: 'Monu Bhaiya Mitra Mandal', className: 'font-bold text-[#E65100]' },
+                      { phrase: 'मणिनागेंद्र सिंह फाउंडेशन', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'Mani Nagendra Singh Foundation', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'श्री देव ठाकुर बाबा मंदिर, गोटेगाँव', className: 'font-bold text-[#E65100]' },
+                      { phrase: 'Shri Dev Thakur Baba Mandir, Gotegaon', className: 'font-bold text-[#E65100]' },
+                      { phrase: 'ओम फिजियोथैरेपी क्लिनिक, गोटेगाँव', className: 'font-bold text-emerald-700' },
+                      { phrase: 'Om Physiotherapy Clinic, Gotegaon', className: 'font-bold text-emerald-700' },
+                      { phrase: 'शिविर प्रभारी नगर पालिका अध्यक्ष प्रतिनिधि श्री जितेंद्र ठाकुर जी', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'Camp In-charge Shri Jitendra Thakur Ji', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'मोनू भैया अमर रहें।', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: 'भावपूर्ण श्रद्धांजलि एवं शत्-शत् नमन।', className: 'font-extrabold text-[#B91C1C]' },
+                    ];
+
+                    const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const pattern = new RegExp(`(${rules.map((r) => escapeRegExp(r.phrase)).join('|')})`, 'g');
+                    const parts = text.split(pattern);
+                    const lookup = new Map(rules.map((r) => [r.phrase, r.className]));
+
+                    return parts.map((part, i) => {
+                      const cls = lookup.get(part);
+                      return cls ? (
+                        <span key={i} className={cls}>
+                          {part}
+                        </span>
+                      ) : (
+                        <React.Fragment key={i}>{part}</React.Fragment>
+                      );
+                    });
+                  })()}
                 </p>
 
                 {program.hashtags && program.hashtags.length > 0 && (
