@@ -1375,6 +1375,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में अटल पथ, नरसिंहपुर में विराट कवि सम्मेलन सम्पन्न, जिसमें पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल ने कवियों का सम्मान किया।',
     photoSlotLabel: 'Work #57 · Virat Kavi Sammelan',
+    image: '/assets/kavi-sammelan/kavi-01.jpg',
   },
   {
     id: 'work-58',
@@ -1392,6 +1393,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती (28 दिसंबर 2026) पर स्मृति स्थल पर श्रद्धांजलि कार्यक्रम सम्पन्न। इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन), परिवारजन एवं गणमान्यजनों ने पुष्पांजलि अर्पित की।',
     photoSlotLabel: 'Work #58 · Smriti Sthal Tribute',
+    image: '/assets/jayanti-2026/01-tribute.jpg',
   },
   {
     id: 'work-59',
@@ -1409,6 +1411,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'नगर देवता श्री देव ठाकुर बाबा मंदिर, गोटेगाँव में पूजन-अर्चन एवं मोनू भैया की प्रतिमा पर माल्यार्पण। इंजीनियर श्री सरदार सिंह जी पटेल (सचिव) एवं समस्त मोनू भैया मित्र मंडल उपस्थित रहे।',
     photoSlotLabel: 'Work #59 · Thakur Baba Mandir Tribute',
+    image: '/assets/jayanti-2026/thakur-baba/01.jpg',
   },
   {
     id: 'work-60',
@@ -1426,6 +1429,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'विगत 15 वर्षों की परंपरा के अनुसार मोनू भैया मित्र मंडल, मणिनागेंद्र सिंह फाउंडेशन व ओम फिजियोथैरेपी क्लिनिक के सहयोग से 82 यूनिट रक्तदान एवं 125 नागरिकों का निःशुल्क फिजियोथैरेपी परीक्षण सम्पन्न। नगर पालिका कर्मचारियों का विशेष एवं निरंतर सहयोग रहा।',
     photoSlotLabel: 'Work #60 · Blood Donation & Physio Camp',
+    image: '/assets/jayanti-2026/blood-physio/01.jpg',
   },
   {
     id: 'work-61',
@@ -1443,6 +1447,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल के करकमलों से शुभारंभ। विजेता – ₹2,00,000/- एवं ट्रॉफी, उपविजेता – ₹1,00,000/- एवं ट्रॉफी।',
     photoSlotLabel: 'Work #61 · Tennis Ball Cricket Tournament',
+    image: '/assets/jayanti-2026/cricket/01.jpg',
   },
   {
     id: 'work-62',
@@ -1460,6 +1465,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव), सह सचिव एवं पूर्व विधायक श्री हाकम सिंह जी चढ़ार, इंजी. श्री देवदत्त पचौरी जी सहित समस्त सदस्यों द्वारा श्रद्धांजलि एवं माल्यार्पण।',
     photoSlotLabel: 'Work #62 · Agriculture FPO Tribute',
+    image: '/assets/jayanti-2026/fpo/01.jpg',
   },
   {
     id: 'work-63',
@@ -1477,6 +1483,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'कैप्टन श्री भरत कुमार शर्मा व सीनियर विंग स्टाफ द्वारा स्मृति स्थल पर श्रद्धांजलि तथा जूनियर विंग गोटेगाँव में जन्म जयंती की सुंदर झलकियाँ।',
     photoSlotLabel: 'Work #63 · Sainik School Tribute',
+    image: '/assets/jayanti-2026/sainik-school/01.jpg',
   },
   {
     id: 'work-64',
@@ -1494,6 +1501,43 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     summaryHi:
       'श्री परशुराम भवन, जिला फाटक के पास, गोंहचर (गोटेगाँव) में जन्म जयंती के अवसर पर स्नेह भोज (वाटी-भर्ता) कार्यक्रम सम्पन्न। सचिव इंजीनियर श्री सरदार सिंह जी पटेल शामिल रहे।',
     photoSlotLabel: 'Work #64 · Sneh Bhoj (Vati-Bharta)',
+    image: '/assets/jayanti-2026/sneh-bhoj/01.jpg',
+  },
+  {
+    id: 'work-65',
+    serialNo: 65,
+    titleEn: 'Vishal Inami Dangal 2026 (Narsingh Khel Mahotsav)',
+    titleHi: 'विशाल ईनामी दंगल 2026 (नरसिंह खेल महोत्सव)',
+    pillar: 'sports',
+    year: 2026,
+    dateLabel: 'Dec 2026',
+    dateLabelHi: 'दिसंबर 2026',
+    location: 'Shivaji Ground (Church Ground), Narsinghpur',
+    impactFigure: '87 Wrestler Bouts · Floodlit Championship',
+    summaryEn:
+      'Grand floodlit Vishal Inami Dangal held under Narsingh Khel Mahotsav 2026 at Shivaji Ground (Church Ground), Narsinghpur, featuring 87 wrestler bouts, championship trophies, shields, and huge public turnout.',
+    summaryHi:
+      'नरसिंह खेल महोत्सव 2026 के अंतर्गत शिवाजी मैदान (चर्च ग्राउंड), नरसिंहपुर में रात्रिकालीन विशाल ईनामी दंगल का भव्य आयोजन (87 जोड़े पहलवान)। विजेताओं को शील्ड, गदा, मेडल व ट्रॉफी से सम्मानित किया गया।',
+    photoSlotLabel: 'Work #65 · Vishal Inami Dangal 2026',
+    image: FOUNDATION_IMAGES.dangal,
+  },
+  {
+    id: 'work-66',
+    serialNo: 66,
+    titleEn: 'State-Level Hockey Tournament 2026 (Narsingh Khel Mahotsav)',
+    titleHi: 'राज्य स्तरीय हॉकी टूर्नामेंट 2026 (नरसिंह खेल महोत्सव)',
+    pillar: 'sports',
+    year: 2026,
+    dateLabel: 'Dec 2026',
+    dateLabelHi: 'दिसंबर 2026',
+    location: 'Narsinghpur',
+    impactFigure: 'State-Level Teams & Matchday Action',
+    summaryEn:
+      'State-level Hockey Championship conducted under Narsingh Khel Mahotsav 2026 in Narsinghpur, bringing together premier hockey teams from across Madhya Pradesh.',
+    summaryHi:
+      'नरसिंह खेल महोत्सव 2026 के अंतर्गत नरसिंहपुर में राज्य स्तरीय हॉकी टूर्नामेंट का सफल आयोजन, जिसमें प्रदेशभर की प्रमुख हॉकी टीमों ने भाग लिया।',
+    photoSlotLabel: 'Work #66 · State-Level Hockey Tournament 2026',
+    image: FOUNDATION_IMAGES.hockey,
   },
 ];
 
