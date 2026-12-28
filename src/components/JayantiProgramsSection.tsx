@@ -282,6 +282,34 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
       },
     ],
   },
+  {
+    id: 'sneh-bhoj-2026',
+    timeHi: '28 दिसंबर 2026',
+    timeEn: '28 December 2026',
+    status: 'completed',
+    titleHi: 'स्नेह भोज (वाटी-भर्ता) कार्यक्रम',
+    titleEn: 'Sneh Bhoj (Vati-Bharta) Community Feast',
+    venueHi: 'श्री परशुराम भवन, जिला फाटक के पास, गोंहचर (गोटेगाँव)',
+    venueEn: 'Shri Parshuram Bhawan, near Jila Phatak, Gohchar (Gotegaon)',
+    summaryHi:
+      'दिनांक 28 दिसंबर 2026 को श्री परशुराम भवन, जिला फाटक के पास, गोंहचर (गोटेगाँव) में कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर आयोजित स्नेह भोज (वाटी-भर्ता) कार्यक्रम सम्पन्न हुआ। इस अवसर पर मणिनागेंद्र सिंह फाउंडेशन के सचिव आदरणीय इंजीनियर श्री सरदार सिंह जी पटेल शामिल रहे। मोनू भैया की स्मृतियों को आत्मीयता से संजोते हुए सभी ने स्नेह एवं श्रद्धा के साथ सहभागिता की।',
+    summaryEn:
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), a Sneh Bhoj (Vati-Bharta) community feast was held at Shri Parshuram Bhawan, near Jila Phatak, Gohchar (Gotegaon). Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) attended the program along with local residents and well-wishers, cherishing Monu Bhaiya’s memories with warmth and reverence.',
+    hashtags: ['#मोनूभैया_जन्मजयंती', '#स्नेहभोज'],
+    highlights: [
+      { labelHi: 'स्नेह भोज (वाटी-भर्ता)', labelEn: 'Sneh Bhoj (Vati-Bharta)', tone: 'amber' },
+      { labelHi: 'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव)', labelEn: 'Eng. Shri Sardar Singh Ji Patel (Secretary)', tone: 'indigo' },
+      { labelHi: 'श्री परशुराम भवन, गोंहचर (गोटेगाँव)', labelEn: 'Shri Parshuram Bhawan, Gohchar', tone: 'emerald' },
+    ],
+    photos: Array.from({ length: 4 }, (_, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      return {
+        src: `/assets/jayanti-2026/sneh-bhoj/${num}.jpg`,
+        captionHi: `स्नेह भोज (वाटी-भर्ता) — श्री परशुराम भवन, गोंहचर (गोटेगाँव) (28 दिसंबर 2026) · झलक ${i + 1}`,
+        captionEn: `Sneh Bhoj (Vati-Bharta) — Shri Parshuram Bhawan, Gohchar (Gotegaon) (28 Dec 2026) · Photo ${i + 1}`,
+      };
+    }),
+  },
 ];
 
 export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ lang }) => {
