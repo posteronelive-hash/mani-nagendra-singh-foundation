@@ -58,16 +58,16 @@ const JAYANTI_TRIBUTE_GALLERY: {
   {
     src: '/assets/jayanti-2026/01-tribute.jpg',
     captionHi:
-      'जन्म जयंती श्रद्धांजलि (28 दिसंबर 2026) — पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल स्मृति स्थल पर पुष्प अर्पित कर नमन करते हुए',
+      'जन्म जयंती श्रद्धांजलि (28 दिसंबर 2026) — इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन) स्मृति स्थल पर पुष्प अर्पित कर नमन करते हुए',
     captionEn:
-      'Birth Anniversary Tribute (28 Dec 2026) — Former Minister of State Hon’ble Shri Jalam Singh Ji Patel paying floral tribute at Smriti Sthal',
+      'Birth Anniversary Tribute (28 Dec 2026) — Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) paying floral tribute at Smriti Sthal',
   },
   {
     src: '/assets/jayanti-2026/02-pushpanjali.jpg',
     captionHi:
-      'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल स्मृति स्थल पर मोनू भैया को पुष्पांजलि अर्पित करते हुए',
+      'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन) स्मृति स्थल पर मोनू भैया को पुष्पांजलि अर्पित करते हुए',
     captionEn:
-      'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel offering rose petals at the Smriti Sthal',
+      'Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) offering rose petals at the Smriti Sthal',
   },
   {
     src: '/assets/jayanti-2026/03-smriti-sthal.jpg',
@@ -86,9 +86,9 @@ const JAYANTI_TRIBUTE_GALLERY: {
   {
     src: '/assets/jayanti-2026/05-group.jpg',
     captionHi:
-      'स्मृति स्थल पर श्रद्धांजलि कार्यक्रम में पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल, परिवारजन व उपस्थित गणमान्यजन',
+      'स्मृति स्थल पर श्रद्धांजलि कार्यक्रम में इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन), परिवारजन व उपस्थित गणमान्यजन',
     captionEn:
-      'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel with family members and dignitaries at the Smriti Sthal tribute program',
+      'Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) with family members and dignitaries at the Smriti Sthal tribute program',
   },
 ];
 
@@ -1984,7 +1984,7 @@ export function HighlightsAndUpdatesSection({
                             दिनांक <strong>28 दिसंबर 2026</strong> को कीर्तिशेष{' '}
                             <strong>श्री मणिनागेंद्र सिंह जी पटेल ('मोनू भैया')</strong> की जन्म जयंती के
                             पावन अवसर पर स्मृति स्थल पर श्रद्धांजलि कार्यक्रम सम्पन्न हुआ। कार्यक्रम में{' '}
-                            <strong>पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल</strong>, परिवारजन एवं
+                            <strong>इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन)</strong>, परिवारजन एवं
                             गणमान्यजनों ने पुष्पांजलि अर्पित कर भावपूर्ण नमन किया।
                           </p>
                           <p>
@@ -2004,7 +2004,7 @@ export function HighlightsAndUpdatesSection({
                             On <strong>28 December 2026</strong>, a heartfelt tribute program was held at
                             the Smriti Sthal on the birth anniversary of{' '}
                             <strong>Shri Mani Nagendra Singh Ji Patel ('Monu Bhaiya')</strong>.{' '}
-                            <strong>Former Minister of State Hon’ble Shri Jalam Singh Ji Patel</strong>,
+                            <strong>Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation)</strong>,
                             family members, and dignitaries offered floral tributes in solemn remembrance.
                           </p>
                           <p>

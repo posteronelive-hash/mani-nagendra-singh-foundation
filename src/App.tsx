@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { HeroAndStats } from './components/HeroAndStats';
 import { HighlightsAndUpdatesSection } from './components/HighlightsAndUpdatesSection';
+import { JayantiProgramsSection } from './components/JayantiProgramsSection';
 import { NarsinghKhelMahotsavSection } from './components/NarsinghKhelMahotsavSection';
 import { AboutSection } from './components/AboutSection';
 import { InitiativesCarousel } from './components/InitiativesCarousel';
@@ -238,6 +239,7 @@ function AppContent() {
                 lang={lang}
                 onOpenDonateModal={() => openDonationModal('general-fund')}
               />
+              <JayantiProgramsSection lang={lang} />
               <HighlightsAndUpdatesSection
                 lang={lang}
                 onVolunteerForEvent={handleVolunteerForEvent}

@@ -1,0 +1,221 @@
+import React, { useState } from 'react';
+import { Calendar, CheckCircle2, MapPin, Images } from 'lucide-react';
+type Language = 'hi' | 'en';
+import { PhotoLightbox, type LightboxPhoto } from './PhotoLightbox';
+
+interface JayantiProgramsSectionProps {
+  lang: Language;
+}
+
+interface JayantiProgramPhoto {
+  src: string;
+  captionHi: string;
+  captionEn: string;
+}
+
+interface JayantiProgramItem {
+  id: string;
+  timeHi: string;
+  timeEn: string;
+  status: 'completed' | 'ongoing' | 'upcoming';
+  titleHi: string;
+  titleEn: string;
+  venueHi: string;
+  venueEn: string;
+  summaryHi: string;
+  summaryEn: string;
+  hashtags?: string[];
+  photos: JayantiProgramPhoto[];
+}
+
+const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
+  {
+    id: 'smriti-sthal-tribute',
+    timeHi: 'प्रातः 9:00 बजे · 28 दिसंबर 2026',
+    timeEn: '9:00 AM · 28 December 2026',
+    status: 'completed',
+    titleHi: 'स्मृति स्थल पर श्रद्धांजलि कार्यक्रम',
+    titleEn: 'Floral Tribute Program at Smriti Sthal',
+    venueHi: 'स्मृति स्थल, गोटेगाँव',
+    venueEn: 'Smriti Sthal, Gotegaon',
+    summaryHi:
+      'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती (28 दिसंबर 2026) के पावन अवसर पर स्मृति स्थल पर श्रद्धांजलि कार्यक्रम सम्पन्न हुआ। कार्यक्रम में इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन), परिवारजन एवं गणमान्यजनों ने पुष्पांजलि अर्पित कर भावपूर्ण नमन किया। मोनू भैया की स्मृतियाँ, उनका स्नेह और जनमानस के हृदय में बसा उनका स्थान सदैव अमर रहेगा। भावपूर्ण श्रद्धांजलि एवं शत्-शत् नमन।',
+    summaryEn:
+      'On the auspicious birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\') on 28 December 2026, a solemn tribute program was held at the Smriti Sthal. Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation), family members, and dignitaries offered floral tributes in loving remembrance. Monu Bhaiya’s memories, affection, and place in the hearts of the people will remain immortal forever.',
+    hashtags: ['#मोनूभैया_अमररहें', '#जन्मजयंती_श्रद्धांजलि'],
+    photos: [
+      {
+        src: '/assets/jayanti-2026/01-tribute.jpg',
+        captionHi:
+          'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन) स्मृति स्थल पर पुष्प अर्पित कर नमन करते हुए (28 दिसंबर 2026)',
+        captionEn:
+          'Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) paying floral tribute at Smriti Sthal (28 Dec 2026)',
+      },
+      {
+        src: '/assets/jayanti-2026/02-pushpanjali.jpg',
+        captionHi:
+          'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन) स्मृति स्थल पर मोनू भैया को पुष्पांजलि अर्पित करते हुए',
+        captionEn:
+          'Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) offering rose petals at the Smriti Sthal',
+      },
+      {
+        src: '/assets/jayanti-2026/03-smriti-sthal.jpg',
+        captionHi:
+          'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') का पुष्पमालाओं से सुसज्जित स्मृति स्थल',
+        captionEn:
+          'Smriti Sthal of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\') adorned with floral garlands',
+      },
+      {
+        src: '/assets/jayanti-2026/04-portrait.jpg',
+        captionHi:
+          'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') — जन्म जयंती पर भावपूर्ण श्रद्धांजलि एवं शत्-शत् नमन',
+        captionEn:
+          'Heartfelt tribute and humble homage to Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\') on his birth anniversary',
+      },
+      {
+        src: '/assets/jayanti-2026/05-group.jpg',
+        captionHi:
+          'स्मृति स्थल पर श्रद्धांजलि कार्यक्रम में इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन), परिवारजन व उपस्थित गणमान्यजन',
+        captionEn:
+          'Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) with family members and dignitaries at the Smriti Sthal tribute program',
+      },
+    ],
+  },
+];
+
+export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ lang }) => {
+  const [lightboxState, setLightboxState] = useState<{
+    photos: LightboxPhoto[];
+    index: number;
+  } | null>(null);
+
+  const openProgramLightbox = (program: JayantiProgramItem, idx: number) => {
+    setLightboxState({
+      photos: program.photos.map((p, i) => ({
+        src: p.src,
+        caption: lang === 'hi' ? p.captionHi : p.captionEn,
+        subCaption: lang === 'hi' ? program.titleHi : program.titleEn,
+        downloadName: `${program.id}-${String(i + 1).padStart(2, '0')}.jpg`,
+      })),
+      index: idx,
+    });
+  };
+
+  return (
+    <section
+      id="jayanti-2026-programs"
+      className="py-12 lg:py-16 bg-gradient-to-b from-amber-50/70 via-white to-stone-50 border-b border-amber-200/80"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B91C1C]/10 border border-[#B91C1C]/20 text-[#B91C1C] text-xs font-bold tracking-wide mb-3">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>{lang === 'hi' ? '28 दिसंबर 2026 · जन्म जयंती विशेष' : '28 December 2026 · Birth Anniversary Special'}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A237E] font-devanagari tracking-tight">
+              {lang === 'hi'
+                ? 'जन्म जयंती कार्यक्रम — 28 दिसंबर 2026'
+                : 'Birth Anniversary Programs — 28 December 2026'}
+            </h2>
+            <p className="mt-1.5 text-sm sm:text-base text-stone-600 font-devanagari max-w-3xl">
+              {lang === 'hi'
+                ? 'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर आयोजित कार्यक्रमों की झलकियाँ व ताज़ा अपडेट।'
+                : 'Highlights and updates from programs organized on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\').'}
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-6">
+          {JAYANTI_2026_PROGRAMS.map((program) => (
+            <article
+              key={program.id}
+              className="rounded-2xl border border-amber-200 bg-white shadow-sm overflow-hidden"
+            >
+              <div className="p-5 sm:p-6 lg:p-7 space-y-5">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        {lang === 'hi' ? 'सम्पन्न' : 'Completed'}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-stone-600">
+                        <Calendar className="w-3.5 h-3.5 text-[#B91C1C]" />
+                        {lang === 'hi' ? program.timeHi : program.timeEn}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-stone-600">
+                        <MapPin className="w-3.5 h-3.5 text-[#1A237E]" />
+                        {lang === 'hi' ? program.venueHi : program.venueEn}
+                      </span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-stone-900 font-devanagari">
+                      {lang === 'hi' ? program.titleHi : program.titleEn}
+                    </h3>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 shrink-0">
+                    <Images className="w-4 h-4 text-[#B91C1C]" />
+                    <span>
+                      {lang === 'hi'
+                        ? `${program.photos.length} फ़ोटो`
+                        : `${program.photos.length} Photos`}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-sm sm:text-base text-stone-700 leading-relaxed font-devanagari">
+                  {lang === 'hi' ? program.summaryHi : program.summaryEn}
+                </p>
+
+                {program.hashtags && program.hashtags.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {program.hashtags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs font-bold text-[#1A237E] bg-[#1A237E]/5 border border-[#1A237E]/15 px-2.5 py-1 rounded-full"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {program.photos.length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-1">
+                    {program.photos.map((photo, idx) => (
+                      <button
+                        key={photo.src}
+                        type="button"
+                        onClick={() => openProgramLightbox(program, idx)}
+                        className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-stone-200 bg-stone-100 hover:border-[#B91C1C] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                      >
+                        <img
+                          src={photo.src}
+                          alt={lang === 'hi' ? photo.captionHi : photo.captionEn}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-200"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {lightboxState && (
+        <PhotoLightbox
+          photos={lightboxState.photos}
+          index={lightboxState.index}
+          onChangeIndex={(nextIdx) =>
+            setLightboxState((prev) => (prev ? { ...prev, index: nextIdx } : null))
+          }
+          onClose={() => setLightboxState(null)}
+          lang={lang}
+        />
+      )}
+    </section>
+  );
+};
