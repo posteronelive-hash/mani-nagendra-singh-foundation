@@ -25,6 +25,11 @@ interface JayantiProgramItem {
   summaryHi: string;
   summaryEn: string;
   hashtags?: string[];
+  highlights?: {
+    labelHi: string;
+    labelEn: string;
+    tone: 'red' | 'indigo' | 'amber' | 'emerald';
+  }[];
   photos: JayantiProgramPhoto[];
 }
 
@@ -244,6 +249,27 @@ export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ 
                     </span>
                   </div>
                 </div>
+
+                {program.highlights && program.highlights.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {program.highlights.map((item) => {
+                      const toneClasses: Record<typeof item.tone, string> = {
+                        red: 'bg-[#B91C1C]/10 text-[#991B1B] border-[#B91C1C]/30',
+                        indigo: 'bg-[#1A237E]/10 text-[#1A237E] border-[#1A237E]/25',
+                        amber: 'bg-amber-100 text-amber-900 border-amber-300',
+                        emerald: 'bg-emerald-50 text-emerald-800 border-emerald-300',
+                      };
+                      return (
+                        <span
+                          key={item.labelHi}
+                          className={`inline-flex items-center px-3 py-1 rounded-full border text-xs sm:text-sm font-extrabold font-devanagari ${toneClasses[item.tone]}`}
+                        >
+                          {lang === 'hi' ? item.labelHi : item.labelEn}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
 
                 <p className="text-sm sm:text-base text-stone-700 leading-relaxed font-devanagari">
                   {lang === 'hi' ? program.summaryHi : program.summaryEn}
