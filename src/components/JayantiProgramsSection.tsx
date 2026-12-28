@@ -140,6 +140,29 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
       },
     ],
   },
+  {
+    id: 'blood-physio-camp-2026',
+    timeHi: 'प्रातः 10:00 बजे · 28 दिसंबर 2026',
+    timeEn: '10:00 AM · 28 December 2026',
+    status: 'completed',
+    titleHi: 'रक्तदान शिविर एवं निःशुल्क फिजियोथैरेपी शिविर',
+    titleEn: 'Blood Donation & Free Physiotherapy Camp',
+    venueHi: 'शासकीय प्राथमिक स्वास्थ्य केंद्र, गोटेगाँव',
+    venueEn: 'Govt. Primary Health Center, Gotegaon',
+    summaryHi:
+      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर प्रतिवर्ष की भांति इस वर्ष भी शासकीय प्राथमिक स्वास्थ्य केंद्र, गोटेगाँव में रक्तदान शिविर एवं फिजियोथैरेपी शिविर का आयोजन किया गया। इस अवसर पर मणिनागेंद्र सिंह फाउंडेशन के सचिव आदरणीय इंजीनियर श्री सरदार सिंह जी पटेल, पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल (मध्यप्रदेश शासन), गोटेगाँव विधायक श्री महेंद्र नागेश जी, पूर्व विधायक श्री हाकम सिंह चढ़ार जी सहित श्री पंकज चौकसे जी (सांसद प्रतिनिधि एवं जिला अध्यक्ष, कल्चुरी कलार समाज नरसिंहपुर), श्री राजकुमार जैन जी, श्री संतोष दुबे जी, श्री पंडित जितेंद्र चौबे जी (पार्षद), नगर मंडल अध्यक्ष श्रीमती अंजनी दीपक सोनी जी, नगर पालिका अध्यक्ष श्रीमती पूनम जितेंद्र ठाकुर जी, श्रीमती श्रद्धा चौकसे जी, श्रीमती प्रियंका राहुल खेमरिया जी (सरपंच), श्री देवदत्त पचौरी जी, श्री अर्जुन मालगुजार जी एवं समस्त मोनू भैया मित्र मंडल, क्षेत्रवासी, मातृशक्ति गण एवं वरिष्ठजन उपस्थित रहे। शिविर के सुव्यवस्थित एवं सफल आयोजन में शिविर प्रभारी श्री जितेंद्र ठाकुर जी का विशेष योगदान रहा।',
+    summaryEn:
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), a Blood Donation Camp and Free Physiotherapy Camp were organized at the Govt. Primary Health Center, Gotegaon. Attendees included Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation), Former Minister of State Hon’ble Shri Jalam Singh Ji Patel (Govt. of MP), Gotegaon MLA Shri Mahendra Nagesh Ji, former MLA Shri Hakam Singh Chadhar Ji, Shri Pankaj Chouksey Ji, Shri Rajkumar Jain Ji, Shri Santosh Dubey Ji, Shri Pandit Jitendra Choubey Ji, Smt. Anjani Deepak Soni Ji, Smt. Poonam Jitendra Thakur Ji, Smt. Shraddha Chouksey Ji, Smt. Priyanka Rahul Khemariya Ji, Shri Devdatt Pachouri Ji, Shri Arjun Malguzar Ji, Monu Bhaiya Mitra Mandal, and local residents. Camp in-charge Shri Jitendra Thakur Ji played a special role in the smooth and successful organization of the camp.',
+    hashtags: ['#मोनूभैया_जन्मजयंती', '#सेवा_और_समर्पण'],
+    photos: Array.from({ length: 10 }, (_, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      return {
+        src: `/assets/jayanti-2026/blood-physio/${num}.jpg`,
+        captionHi: `रक्तदान एवं निःशुल्क फिजियोथैरेपी शिविर — शासकीय प्राथमिक स्वास्थ्य केंद्र, गोटेगाँव (28 दिसंबर 2026) · झलक ${i + 1}`,
+        captionEn: `Blood Donation & Free Physiotherapy Camp — Govt. Primary Health Center, Gotegaon (28 Dec 2026) · Photo ${i + 1}`,
+      };
+    }),
+  },
 ];
 
 export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ lang }) => {
