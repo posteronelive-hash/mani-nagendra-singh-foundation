@@ -197,6 +197,34 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
       };
     }),
   },
+  {
+    id: 'fpo-tribute-2026',
+    timeHi: '28 दिसंबर 2026',
+    timeEn: '28 December 2026',
+    status: 'completed',
+    titleHi: 'मणिनागेंद्र सिंह एग्रीकल्चर फार्मर प्रोड्यूसर कंपनी लिमिटेड में श्रद्धांजलि एवं माल्यार्पण',
+    titleEn: 'Tribute & Garlanding at Mani Nagendra Singh Agriculture FPO Ltd.',
+    venueHi: 'मणिनागेंद्र सिंह एग्रीकल्चर फार्मर प्रोड्यूसर कंपनी लिमिटेड, गोटेगाँव',
+    venueEn: 'Mani Nagendra Singh Agriculture Farmer Producer Co. Ltd., Gotegaon',
+    summaryHi:
+      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर मणिनागेंद्र सिंह एग्रीकल्चर फार्मर प्रोड्यूसर कंपनी लिमिटेड में उनके चित्र पर माल्यार्पण कर श्रद्धासुमन अर्पित किए गए। इस अवसर पर मणिनागेंद्र सिंह फाउंडेशन के सचिव आदरणीय इंजीनियर श्री सरदार सिंह जी पटेल, फाउंडेशन के सह सचिव एवं पूर्व विधायक श्री हाकम सिंह जी चढ़ार, इंजी. श्री देवदत्त पचौरी जी, श्री राजेंद्र पटेल जी, श्री सतीश पटेल जी, श्री अशोक पटेल जी सहित एग्रीकल्चर फार्मर प्रोड्यूसर कंपनी लिमिटेड के समस्त सदस्यगण उपस्थित रहे।',
+    summaryEn:
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), floral tributes and garlanding were offered at his portrait at Mani Nagendra Singh Agriculture Farmer Producer Company Limited, Gotegaon. Attendees included Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation), former MLA Shri Hakam Singh Ji Chadhar (Joint Secretary), Eng. Shri Devdatt Pachouri Ji, Shri Rajendra Patel Ji, Shri Satish Patel Ji, Shri Ashok Patel Ji, and all members of the Agriculture Farmer Producer Company Limited.',
+    hashtags: ['#MonuBhaiya', '#जन्मजयंती', '#श्रद्धांजलि', '#ManinagendraSinghFoundation', '#समाजसेवा', '#Gotegaon'],
+    highlights: [
+      { labelHi: 'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव)', labelEn: 'Eng. Shri Sardar Singh Ji Patel (Secretary)', tone: 'indigo' },
+      { labelHi: 'श्री हाकम सिंह जी चढ़ार (सह सचिव एवं पूर्व विधायक)', labelEn: 'Shri Hakam Singh Ji Chadhar (Joint Secretary)', tone: 'amber' },
+      { labelHi: 'मणिनागेंद्र सिंह एग्रीकल्चर FPO लिमिटेड', labelEn: 'Mani Nagendra Singh Agriculture FPO Ltd.', tone: 'emerald' },
+    ],
+    photos: Array.from({ length: 5 }, (_, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      return {
+        src: `/assets/jayanti-2026/fpo/${num}.jpg`,
+        captionHi: `मणिनागेंद्र सिंह एग्रीकल्चर फार्मर प्रोड्यूसर कंपनी लिमिटेड, गोटेगाँव में श्रद्धांजलि एवं माल्यार्पण (28 दिसंबर 2026) · झलक ${i + 1}`,
+        captionEn: `Tribute & garlanding at Mani Nagendra Singh Agriculture FPO Ltd., Gotegaon (28 Dec 2026) · Photo ${i + 1}`,
+      };
+    }),
+  },
 ];
 
 export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ lang }) => {
@@ -345,6 +373,10 @@ export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ 
                       { phrase: '16 टीमों का महा मुकाबला', className: 'font-extrabold text-amber-800' },
                       { phrase: 'नेताजी सुभाषचंद्र बोस मिनी स्टेडियम, गोटेगाँव, जिला नरसिंहपुर (म.प्र.)', className: 'font-bold text-[#E65100]' },
                       { phrase: 'Netaji Subhash Chandra Bose Mini Stadium, Gotegaon, District Narsinghpur (M.P.)', className: 'font-bold text-[#E65100]' },
+                      { phrase: 'मणिनागेंद्र सिंह एग्रीकल्चर फार्मर प्रोड्यूसर कंपनी लिमिटेड', className: 'font-bold text-emerald-700' },
+                      { phrase: 'Mani Nagendra Singh Agriculture Farmer Producer Company Limited', className: 'font-bold text-emerald-700' },
+                      { phrase: 'श्री हाकम सिंह जी चढ़ार', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'Shri Hakam Singh Ji Chadhar', className: 'font-bold text-[#1A237E]' },
                     ];
 
                     const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
