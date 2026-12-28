@@ -188,7 +188,7 @@ ${pillarsText}
   2. Narsingh Khel Mahotsav 2026-27 (Theme: "युवाओं की शक्ति – नशामुक्ति", Dec 2026 – Jan 2027 at Narsinghpur HQ): ${liveTournaments.length} tournaments (${liveTournaments.filter((t) => t.status === 'ongoing').length} ongoing, ${liveTournaments.filter((t) => t.status === 'completed').length} completed, ${liveTournaments.filter((t) => t.status === 'upcoming').length} upcoming). District Kho-Kho (20 Dec) is completed — Girls Winner: Shivaji Club Barman, Runner-up: Unity Club; Boys Winner: Senior Unity Club Narsinghpur, Runner-up: Junior Unity Club Narsinghpur.
   3. National Pro Kabaddi Tournament (20–23 January, Sahyog Kreeda Mandal, Gotegaon): 4-day floodlit championship with Pro Kabaddi star players.
   4. Vidhayak Cup Hockey Tournament (Recent Narsinghpur success).
-  5. Past & Ongoing Facebook/Field Chronological Updates (2023 to 2026 — Complete 55-Work Archive):
+  5. Past & Ongoing Facebook/Field Chronological Updates (2023 to Present — Complete ${INITIATIVES_ARCHIVE.length}-Work Archive):
 ${archiveText}
 
 Ongoing Continuous Initiatives:

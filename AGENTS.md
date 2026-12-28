@@ -37,6 +37,7 @@ Whenever the user says **"Facebook check karo"** / **"फेसबुक चे�
 - **Navigation & Modals:** Browser refresh resets to Home at top (after welcome popup); direct shared event deep-links (`#monu-bhaiya-jayanti`, `#kavi-sammelan`, `#blood-physio`, `#tennis-cricket`, `#khel-mahotsav/<id>`) skip the welcome popup and open straight to the event modal. Avoid `transform` with `animation-fill-mode: both` on ancestors of `position: fixed` modals.
 - **Admin Routes:** Keep `#editor` / `#builder` working, but keep the Office Admin Portal button hidden from the public footer.
 - **AI Assistant:** Always keep `server/ramjiKnowledge.ts` in sync when adding or updating events, schedules, winners, or venues.
+- **Living Chronological Archive (`INITIATIVES_ARCHIVE`):** Whenever any program is completed (Narsingh Khel Mahotsav, birth anniversary events, social/medical camps, inaugurations, school programs, etc.), **always append it** to `INITIATIVES_ARCHIVE` in `src/data/foundationData.ts` with the next sequential `serialNo`. **Never hardcode `55`** in headings or labels — always use **"क्रमवार जनकल्याणकारी प्रकल्प एवं कार्यक्रम"** and dynamic `INITIATIVES_ARCHIVE.length`.
 
 ## Build, Git & Verification
 - Always run `npm run lint` (`tsc --noEmit`) and `npm run build` (`vite build && esbuild server.ts`) before committing and pushing to `origin main`.

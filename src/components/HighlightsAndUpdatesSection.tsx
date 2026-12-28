@@ -813,8 +813,8 @@ export function HighlightsAndUpdatesSection({
                 >
                   <span>
                     {lang === 'hi'
-                      ? '55 क्रमवार कार्यों का आधिकारिक अभिलेख'
-                      : '55-Work Official Chronological Register'}
+                      ? 'क्रमवार कार्यों का आधिकारिक अभिलेख'
+                      : 'Official Chronological Register of Works'}
                   </span>
                   <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" aria-hidden="true" />
                 </a>

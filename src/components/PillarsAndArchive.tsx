@@ -248,17 +248,17 @@ export function PillarsAndArchive({
               <p className="text-xs font-semibold tracking-wider text-[#2E7D32]">
                 {lang === 'hi'
                   ? '03. मणिनागेंद्र सिंह फाउंडेशन द्वारा किए गए अब तक के कार्य (क्रमवार विवरण)'
-                  : '03. Official Chronological Register of Works (May 2023 – May 2026)'}
+                  : '03. Official Chronological Register of Works (May 2023 – Present)'}
               </p>
               <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#1A237E] tracking-tight">
                 {lang === 'hi'
-                  ? '55 क्रमवार जनकल्याणकारी प्रकल्प एवं कार्यक्रम'
-                  : '55 Documented Works Completed by the Foundation'}
+                  ? 'क्रमवार जनकल्याणकारी प्रकल्प एवं कार्यक्रम'
+                  : 'Chronological Welfare Projects & Programs'}
               </h2>
               <p className="mt-2 text-sm text-stone-600">
                 {lang === 'hi'
-                  ? 'मई 2023 से मई 2026 तक संपन्न समस्त 55 कार्यों का दिनांक सहित क्रमवार अभिलेख। किसी भी प्रविष्टि पर क्लिक कर पूर्ण विवरण देखें।'
-                  : 'Complete chronological record of all 55 official programs from 13 May 2023 through May 2026. Switch between the Chronological Register and Photo Card Gallery or click any work for full program details.'}
+                  ? `मई 2023 से अब तक संपन्न समस्त ${INITIATIVES_ARCHIVE.length} कार्यों का दिनांक सहित क्रमवार अभिलेख। किसी भी प्रविष्टि पर क्लिक कर पूर्ण विवरण देखें।`
+                  : `Complete chronological record of all ${INITIATIVES_ARCHIVE.length} official programs from 13 May 2023 to date. Switch between the Chronological Register and Photo Card Gallery or click any work for full program details.`}
               </p>
             </div>
 
