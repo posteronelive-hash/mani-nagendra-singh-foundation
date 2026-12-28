@@ -293,6 +293,8 @@ export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ 
                       { phrase: 'Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\')', className: 'font-extrabold text-[#B91C1C]' },
                       { phrase: 'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन)', className: 'font-bold text-[#1A237E]' },
                       { phrase: 'Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation)', className: 'font-bold text-[#1A237E]' },
+                      { phrase: 'इंजीनियर श्री सरदार सिंह जी पटेल', className: 'font-extrabold text-[#1A237E]' },
+                      { phrase: 'Engineer Shri Sardar Singh Ji Patel', className: 'font-extrabold text-[#1A237E]' },
                       { phrase: 'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल', className: 'font-bold text-[#1A237E]' },
                       { phrase: 'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel', className: 'font-bold text-[#1A237E]' },
                       { phrase: 'मोनू भैया मित्र मंडल', className: 'font-bold text-[#E65100]' },

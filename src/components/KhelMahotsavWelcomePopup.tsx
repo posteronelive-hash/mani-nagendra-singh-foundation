@@ -301,6 +301,47 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
 
         {/* Monu Bhaiya Janm Jayanti Sewa Saptah + Khel Mahotsav Preview */}
         <div className="px-5 sm:px-7 py-5 bg-[#FFFDF9] space-y-4">
+          {/* TOP FEATURED: 28 DEC 2026 BIRTH ANNIVERSARY PROGRAMS */}
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              window.history.replaceState(null, '', '#jayanti-2026-programs');
+              window.setTimeout(() => {
+                document
+                  .getElementById('jayanti-2026-programs')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 80);
+            }}
+            className="w-full text-left rounded-xl bg-gradient-to-r from-[#B91C1C] via-[#C62828] to-[#1A237E] p-3.5 sm:p-4 text-white shadow-md hover:brightness-110 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB300]"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FFB300] text-[#1A237E] text-[10px] font-extrabold uppercase tracking-wide">
+                    {isHi ? 'नया अपडेट · 28 दिसंबर 2026' : 'NEW UPDATE · 28 DEC 2026'}
+                  </span>
+                  <span className="text-[11px] font-bold text-amber-100">
+                    {isHi ? '3 कार्यक्रम · 30 फ़ोटो' : '3 Programs · 30 Photos'}
+                  </span>
+                </div>
+                <p className={`text-sm sm:text-base font-extrabold leading-snug ${isHi ? 'font-devanagari' : ''}`}>
+                  {isHi
+                    ? 'मोनू भैया जन्म जयंती कार्यक्रम — 28 दिसंबर 2026 (सम्पन्न)'
+                    : 'Monu Bhaiya Birth Anniversary Programs — 28 Dec 2026'}
+                </p>
+                <p className={`text-xs text-white/90 leading-relaxed ${isHi ? 'font-devanagari' : ''}`}>
+                  {isHi
+                    ? 'स्मृति स्थल श्रद्धांजलि • श्री देव ठाकुर बाबा मंदिर पूजन • 82 यूनिट रक्तदान व 125 निःशुल्क फिजियोथैरेपी परीक्षण'
+                    : 'Smriti Sthal Tribute • Thakur Baba Mandir Poojan • 82 Units Blood Donated & 125 Free Physio Checkups'}
+                </p>
+              </div>
+              <span className="shrink-0 inline-flex items-center px-2.5 py-1.5 rounded-lg bg-white/15 border border-white/30 text-xs font-extrabold whitespace-nowrap">
+                {isHi ? 'देखें →' : 'View →'}
+              </span>
+            </div>
+          </button>
+
           {/* MONU BHAIYA JANM JAYANTI SEWA SAPTAH */}
           <div className="rounded-xl bg-gradient-to-br from-[#FFFBEB] via-white to-[#FEF2F2] border border-[#FFB300]/70 p-3.5 sm:p-4">
             <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-[#B91C1C]">
