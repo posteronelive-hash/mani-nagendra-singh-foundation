@@ -48,6 +48,7 @@ export interface InitiativeItem {
   summaryEn: string;
   summaryHi: string;
   image?: string;
+  gallery?: string[];
   photoSlotLabel: string;
 }
 
@@ -1412,6 +1413,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में अटल पथ, नरसिंहपुर में विराट कवि सम्मेलन सम्पन्न, जिसमें पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल ने कवियों का सम्मान किया।',
     photoSlotLabel: 'Work #59 · Virat Kavi Sammelan',
     image: '/assets/kavi-sammelan/kavi-01.jpg',
+    gallery: Array.from({ length: 24 }, (_, i) => `/assets/kavi-sammelan/kavi-${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-60',
@@ -1430,6 +1432,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती (28 दिसंबर 2026) पर स्मृति स्थल पर श्रद्धांजलि कार्यक्रम सम्पन्न। इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन), परिवारजन एवं गणमान्यजनों ने पुष्पांजलि अर्पित की।',
     photoSlotLabel: 'Work #60 · Smriti Sthal Tribute',
     image: '/assets/jayanti-2026/01-tribute.jpg',
+    gallery: ['/assets/jayanti-2026/01-tribute.jpg', '/assets/jayanti-2026/02-pushpanjali.jpg', '/assets/jayanti-2026/03-smriti-sthal.jpg', '/assets/jayanti-2026/04-portrait.jpg', '/assets/jayanti-2026/05-group.jpg'],
   },
   {
     id: 'work-61',
@@ -1448,6 +1451,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'नगर देवता श्री देव ठाकुर बाबा मंदिर, गोटेगाँव में पूजन-अर्चन एवं मोनू भैया की प्रतिमा पर माल्यार्पण। इंजीनियर श्री सरदार सिंह जी पटेल (सचिव) एवं समस्त मोनू भैया मित्र मंडल उपस्थित रहे।',
     photoSlotLabel: 'Work #61 · Thakur Baba Mandir Tribute',
     image: '/assets/jayanti-2026/thakur-baba/01.jpg',
+    gallery: Array.from({ length: 6 }, (_, i) => `/assets/jayanti-2026/thakur-baba/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-62',
@@ -1466,6 +1470,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'विगत 15 वर्षों की परंपरा के अनुसार मोनू भैया मित्र मंडल, मणिनागेंद्र सिंह फाउंडेशन व ओम फिजियोथैरेपी क्लिनिक के सहयोग से 82 यूनिट रक्तदान एवं 125 नागरिकों का निःशुल्क फिजियोथैरेपी परीक्षण सम्पन्न। नगर पालिका कर्मचारियों का विशेष एवं निरंतर सहयोग रहा।',
     photoSlotLabel: 'Work #62 · Blood Donation & Physio Camp',
     image: '/assets/jayanti-2026/blood-physio/01.jpg',
+    gallery: Array.from({ length: 19 }, (_, i) => `/assets/jayanti-2026/blood-physio/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-63',
@@ -1484,6 +1489,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल के करकमलों से शुभारंभ। विजेता – ₹2,00,000/- एवं ट्रॉफी, उपविजेता – ₹1,00,000/- एवं ट्रॉफी।',
     photoSlotLabel: 'Work #63 · Tennis Ball Cricket Tournament',
     image: '/assets/jayanti-2026/cricket/01.jpg',
+    gallery: Array.from({ length: 10 }, (_, i) => `/assets/jayanti-2026/cricket/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-64',
@@ -1502,6 +1508,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव), सह सचिव एवं पूर्व विधायक श्री हाकम सिंह जी चढ़ार, इंजी. श्री देवदत्त पचौरी जी सहित समस्त सदस्यों द्वारा श्रद्धांजलि एवं माल्यार्पण।',
     photoSlotLabel: 'Work #64 · Agriculture FPO Tribute',
     image: '/assets/jayanti-2026/fpo/01.jpg',
+    gallery: Array.from({ length: 5 }, (_, i) => `/assets/jayanti-2026/fpo/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-65',
@@ -1520,6 +1527,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'कैप्टन श्री भरत कुमार शर्मा व सीनियर विंग स्टाफ द्वारा स्मृति स्थल पर श्रद्धांजलि तथा जूनियर विंग गोटेगाँव में जन्म जयंती की सुंदर झलकियाँ।',
     photoSlotLabel: 'Work #65 · Sainik School Tribute',
     image: '/assets/jayanti-2026/sainik-school/01.jpg',
+    gallery: Array.from({ length: 7 }, (_, i) => `/assets/jayanti-2026/sainik-school/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-66',
@@ -1538,6 +1546,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'श्री परशुराम भवन, जिला फाटक के पास, गोंहचर (गोटेगाँव) में जन्म जयंती के अवसर पर स्नेह भोज (वाटी-भर्ता) कार्यक्रम सम्पन्न। सचिव इंजीनियर श्री सरदार सिंह जी पटेल शामिल रहे।',
     photoSlotLabel: 'Work #66 · Sneh Bhoj (Vati-Bharta)',
     image: '/assets/jayanti-2026/sneh-bhoj/01.jpg',
+    gallery: Array.from({ length: 4 }, (_, i) => `/assets/jayanti-2026/sneh-bhoj/${String(i + 1).padStart(2, '0')}.jpg`),
   },
 ];
 

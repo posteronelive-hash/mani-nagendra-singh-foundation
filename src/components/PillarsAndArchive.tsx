@@ -19,6 +19,7 @@ import {
   type InitiativeItem,
   type PillarId,
 } from '../data/foundationData';
+import { PhotoLightbox, type LightboxPhoto } from './PhotoLightbox';
 
 interface PillarsAndArchiveProps {
   lang: 'en' | 'hi';
@@ -45,6 +46,10 @@ export function PillarsAndArchive({
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [showAllArchive, setShowAllArchive] = useState(false);
   const [selectedInitiative, setSelectedInitiative] = useState<InitiativeItem | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    photos: LightboxPhoto[];
+    index: number;
+  } | null>(null);
 
   useEffect(() => {
     if (!externalCategoryRequest) return;
@@ -706,31 +711,110 @@ export function PillarsAndArchive({
             </div>
 
             <div className="p-6">
-              {/* Official Program Photo */}
-              <div className="aspect-[16/9] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 mb-6 relative">
-                {selectedInitiative.image ? (
-                  <img
-                    src={selectedInitiative.image}
-                    alt={lang === 'hi' ? selectedInitiative.titleHi : selectedInitiative.titleEn}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#FAFAFA] to-stone-200/70">
-                    <Camera className="w-8 h-8 text-[#1A237E]/50 mb-2" aria-hidden="true" />
-                    <p className="text-sm font-semibold text-[#1A237E]">
-                      {lang === 'hi'
-                        ? `कार्य #${String(selectedInitiative.serialNo).padStart(2, '0')} · ${selectedInitiative.dateLabelHi}`
-                        : selectedInitiative.photoSlotLabel}
-                    </p>
-                    <p className="mt-1 text-xs text-stone-500 max-w-sm">
-                      {lang === 'hi'
-                        ? 'आधिकारिक कार्यक्रम अभिलेख — मणिनागेंद्र सिंह फाउंडेशन'
-                        : 'Official program archive record — Mani Nagendra Singh Foundation'}
-                    </p>
+              {/* Official Program Photo & Full Gallery */}
+              {(() => {
+                const allPhotos =
+                  selectedInitiative.gallery && selectedInitiative.gallery.length > 0
+                    ? selectedInitiative.gallery
+                    : selectedInitiative.image
+                      ? [selectedInitiative.image]
+                      : [];
+                const openArchiveLightbox = (idx: number) => {
+                  if (allPhotos.length === 0) return;
+                  setLightboxState({
+                    photos: allPhotos.map((src, i) => ({
+                      src,
+                      caption:
+                        lang === 'hi'
+                          ? `${selectedInitiative.titleHi} (${i + 1}/${allPhotos.length})`
+                          : `${selectedInitiative.titleEn} (${i + 1}/${allPhotos.length})`,
+                      subCaption:
+                        lang === 'hi'
+                          ? selectedInitiative.dateLabelHi
+                          : selectedInitiative.dateLabel,
+                      downloadName: `work-${selectedInitiative.serialNo}-${String(i + 1).padStart(2, '0')}.jpg`,
+                    })),
+                    index: idx,
+                  });
+                };
+
+                return (
+                  <div className="mb-6 space-y-3">
+                    <div className="aspect-[16/9] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 relative">
+                      {allPhotos.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => openArchiveLightbox(0)}
+                          className="group w-full h-full relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65100]"
+                        >
+                          <img
+                            src={allPhotos[0]}
+                            alt={lang === 'hi' ? selectedInitiative.titleHi : selectedInitiative.titleEn}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                          />
+                          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-bold backdrop-blur-sm">
+                            <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+                            {allPhotos.length > 1
+                              ? lang === 'hi'
+                                ? `सभी ${allPhotos.length} फ़ोटो देखें`
+                                : `View all ${allPhotos.length} photos`
+                              : lang === 'hi'
+                                ? 'बड़ा देखें'
+                                : 'Enlarge'}
+                          </span>
+                        </button>
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#FAFAFA] to-stone-200/70">
+                          <Camera className="w-8 h-8 text-[#1A237E]/50 mb-2" aria-hidden="true" />
+                          <p className="text-sm font-semibold text-[#1A237E]">
+                            {lang === 'hi'
+                              ? `कार्य #${String(selectedInitiative.serialNo).padStart(2, '0')} · ${selectedInitiative.dateLabelHi}`
+                              : selectedInitiative.photoSlotLabel}
+                          </p>
+                          <p className="mt-1 text-xs text-stone-500 max-w-sm">
+                            {lang === 'hi'
+                              ? 'आधिकारिक कार्यक्रम अभिलेख — मणिनागेंद्र सिंह फाउंडेशन'
+                              : 'Official program archive record — Mani Nagendra Singh Foundation'}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    {allPhotos.length > 1 && (
+                      <div>
+                        <div className="flex items-center justify-between text-xs text-stone-600 mb-2">
+                          <span className="font-bold">
+                            {lang === 'hi'
+                              ? `कार्यक्रम की सभी फ़ोटो (${allPhotos.length})`
+                              : `All Program Photos (${allPhotos.length})`}
+                          </span>
+                          <span className="text-stone-500">
+                            {lang === 'hi' ? 'किसी भी फ़ोटो पर क्लिक करें' : 'Click any photo to open'}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-48 overflow-y-auto pr-1">
+                          {allPhotos.map((src, idx) => (
+                            <button
+                              key={`${src}-${idx}`}
+                              type="button"
+                              onClick={() => openArchiveLightbox(idx)}
+                              className="group aspect-[4/3] rounded-md overflow-hidden border border-stone-200 bg-stone-100 hover:border-[#E65100] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65100]"
+                            >
+                              <img
+                                src={src}
+                                alt={`${lang === 'hi' ? selectedInitiative.titleHi : selectedInitiative.titleEn} - ${idx + 1}`}
+                                loading="lazy"
+                                className="w-full h-full object-cover object-top group-hover:scale-[1.05] transition-transform duration-150"
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
+                );
+              })()}
 
               <h3
                 id="initiative-modal-title"
@@ -772,6 +856,18 @@ export function PillarsAndArchive({
             </div>
           </div>
         </div>
+      )}
+
+      {lightboxState && (
+        <PhotoLightbox
+          photos={lightboxState.photos}
+          index={lightboxState.index}
+          onChangeIndex={(nextIdx) =>
+            setLightboxState((prev) => (prev ? { ...prev, index: nextIdx } : null))
+          }
+          onClose={() => setLightboxState(null)}
+          lang={lang}
+        />
       )}
     </>
   );
