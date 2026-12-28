@@ -81,6 +81,65 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
       },
     ],
   },
+  {
+    id: 'thakur-baba-mandir-tribute',
+    timeHi: 'प्रातः 9:30 बजे · 28 दिसंबर 2026',
+    timeEn: '9:30 AM · 28 December 2026',
+    status: 'completed',
+    titleHi: 'श्री देव ठाकुर बाबा मंदिर में पूजन-अर्चन एवं प्रतिमा माल्यार्पण',
+    titleEn: 'Poojan & Statue Garlanding at Shri Dev Thakur Baba Mandir',
+    venueHi: 'श्री देव ठाकुर बाबा मंदिर, गोटेगाँव',
+    venueEn: 'Shri Dev Thakur Baba Mandir, Gotegaon',
+    summaryHi:
+      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर नगर देवता श्री देव ठाकुर बाबा मंदिर, गोटेगाँव में ठाकुर बाबा महाराज का पूजन-अर्चन कर मोनू भैया की प्रतिमा पर माल्यार्पण कर श्रद्धांजलि कार्यक्रम सम्पन्न हुआ। इस अवसर पर मणिनागेंद्र सिंह फाउंडेशन के सचिव आदरणीय इंजीनियर श्री सरदार सिंह जी पटेल एवं समस्त मोनू भैया मित्र मंडल उपस्थित रहा। मोनू भैया अमर रहें।',
+    summaryEn:
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), a solemn poojan of Shri Dev Thakur Baba Maharaj and floral garlanding of Monu Bhaiya’s statue was held at Shri Dev Thakur Baba Mandir, Gotegaon. Respected Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) and the entire Monu Bhaiya Mitra Mandal were present on the occasion.',
+    hashtags: ['#मोनूभैया_जन्मजयंती', '#मणिनागेंद्रसिंहपटेल'],
+    photos: [
+      {
+        src: '/assets/jayanti-2026/thakur-baba/01.jpg',
+        captionHi:
+          'श्री देव ठाकुर बाबा मंदिर, गोटेगाँव में जन्म जयंती पूजन-अर्चन एवं श्रद्धांजलि (28 दिसंबर 2026)',
+        captionEn:
+          'Birth anniversary poojan and tribute at Shri Dev Thakur Baba Mandir, Gotegaon (28 Dec 2026)',
+      },
+      {
+        src: '/assets/jayanti-2026/thakur-baba/02.jpg',
+        captionHi:
+          'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव, मणिनागेंद्र सिंह फाउंडेशन) व मोनू भैया मित्र मंडल की उपस्थिति में कार्यक्रम',
+        captionEn:
+          'Program in the presence of Engineer Shri Sardar Singh Ji Patel (Secretary) and Monu Bhaiya Mitra Mandal',
+      },
+      {
+        src: '/assets/jayanti-2026/thakur-baba/03.jpg',
+        captionHi:
+          'मोनू भैया की प्रतिमा पर माल्यार्पण एवं पुष्पांजलि अर्पण',
+        captionEn:
+          'Garlanding and floral tribute at Monu Bhaiya’s statue',
+      },
+      {
+        src: '/assets/jayanti-2026/thakur-baba/04.jpg',
+        captionHi:
+          'नगर देवता श्री देव ठाकुर बाबा मंदिर में श्रद्धांजलि कार्यक्रम की झलक',
+        captionEn:
+          'Glimpse of the tribute program at Shri Dev Thakur Baba Mandir',
+      },
+      {
+        src: '/assets/jayanti-2026/thakur-baba/05.jpg',
+        captionHi:
+          'मोनू भैया मित्र मंडल व उपस्थित श्रद्धालुओं द्वारा भावपूर्ण नमन',
+        captionEn:
+          'Heartfelt homage offered by Monu Bhaiya Mitra Mandal and attendees',
+      },
+      {
+        src: '/assets/jayanti-2026/thakur-baba/06.jpg',
+        captionHi:
+          'श्री देव ठाकुर बाबा मंदिर, गोटेगाँव में आयोजित श्रद्धांजलि कार्यक्रम (28 दिसंबर 2026)',
+        captionEn:
+          'Tribute program held at Shri Dev Thakur Baba Mandir, Gotegaon (28 Dec 2026)',
+      },
+    ],
+  },
 ];
 
 export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ lang }) => {
