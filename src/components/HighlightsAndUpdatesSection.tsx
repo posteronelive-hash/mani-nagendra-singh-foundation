@@ -50,6 +50,48 @@ const KAVI_SAMMELAN_LIVE_VIDEO_URL =
 const BLOOD_PHYSIO_POSTER = '/assets/events/monu-bhaiya-blood-physio-2026.jpg';
 const TENNIS_CRICKET_POSTER = '/assets/events/monu-bhaiya-cricket-2026.jpg';
 
+const JAYANTI_TRIBUTE_GALLERY: {
+  src: string;
+  captionHi: string;
+  captionEn: string;
+}[] = [
+  {
+    src: '/assets/jayanti-2026/01-tribute.jpg',
+    captionHi:
+      'जन्म जयंती श्रद्धांजलि (28 दिसंबर 2026) — पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल स्मृति स्थल पर पुष्प अर्पित कर नमन करते हुए',
+    captionEn:
+      'Birth Anniversary Tribute (28 Dec 2026) — Former Minister of State Hon’ble Shri Jalam Singh Ji Patel paying floral tribute at Smriti Sthal',
+  },
+  {
+    src: '/assets/jayanti-2026/02-pushpanjali.jpg',
+    captionHi:
+      'पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल स्मृति स्थल पर मोनू भैया को पुष्पांजलि अर्पित करते हुए',
+    captionEn:
+      'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel offering rose petals at the Smriti Sthal',
+  },
+  {
+    src: '/assets/jayanti-2026/03-smriti-sthal.jpg',
+    captionHi:
+      'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) का पुष्पमालाओं से सुसज्जित स्मृति स्थल',
+    captionEn:
+      'Smriti Sthal of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya) adorned with floral garlands',
+  },
+  {
+    src: '/assets/jayanti-2026/04-portrait.jpg',
+    captionHi:
+      'कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (मोनू भैया) — जन्म जयंती पर भावपूर्ण श्रद्धांजलि एवं शत्-शत् नमन',
+    captionEn:
+      'Heartfelt tribute and humble homage to Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya) on his birth anniversary',
+  },
+  {
+    src: '/assets/jayanti-2026/05-group.jpg',
+    captionHi:
+      'स्मृति स्थल पर श्रद्धांजलि कार्यक्रम में पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल, परिवारजन व उपस्थित गणमान्यजन',
+    captionEn:
+      'Former Minister of State Hon’ble Shri Jalam Singh Ji Patel with family members and dignitaries at the Smriti Sthal tribute program',
+  },
+];
+
 const KAVI_SAMMELAN_GALLERY: {
   src: string;
   captionHi: string;
@@ -134,6 +176,21 @@ export function HighlightsAndUpdatesSection({
     if (!externalEventRequest?.id) return;
     setActiveModal(externalEventRequest.id);
   }, [externalEventRequest]);
+
+  const openJayantiLightbox = (idx: number) => {
+    setLightboxState({
+      photos: JAYANTI_TRIBUTE_GALLERY.map((p, i) => ({
+        src: p.src,
+        caption: lang === 'hi' ? p.captionHi : p.captionEn,
+        subCaption:
+          lang === 'hi'
+            ? 'स्मृति स्थल श्रद्धांजलि · 28 दिसंबर 2026'
+            : 'Smriti Sthal Tribute · 28 Dec 2026',
+        downloadName: `monu-bhaiya-jayanti-2026-${String(i + 1).padStart(2, '0')}.jpg`,
+      })),
+      index: idx,
+    });
+  };
 
   const openKaviLightbox = (idx: number) => {
     setLightboxState({
@@ -1915,6 +1972,79 @@ export function HighlightsAndUpdatesSection({
                       </p>
                     </>
                   )}
+
+                  <div className="mt-4 pt-4 border-t border-stone-200 space-y-3">
+                    <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-2">
+                      {lang === 'hi' ? (
+                        <>
+                          <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">
+                            स्मृति स्थल श्रद्धांजलि अपडेट · 28 दिसंबर 2026
+                          </p>
+                          <p>
+                            दिनांक <strong>28 दिसंबर 2026</strong> को कीर्तिशेष{' '}
+                            <strong>श्री मणिनागेंद्र सिंह जी पटेल ('मोनू भैया')</strong> की जन्म जयंती के
+                            पावन अवसर पर स्मृति स्थल पर श्रद्धांजलि कार्यक्रम सम्पन्न हुआ। कार्यक्रम में{' '}
+                            <strong>पूर्व राज्य मंत्री माननीय श्री जालम सिंह जी पटेल</strong>, परिवारजन एवं
+                            गणमान्यजनों ने पुष्पांजलि अर्पित कर भावपूर्ण नमन किया।
+                          </p>
+                          <p>
+                            मोनू भैया की स्मृतियाँ, उनका स्नेह और जनमानस के हृदय में बसा उनका स्थान सदैव
+                            अमर रहेगा। भावपूर्ण श्रद्धांजलि एवं शत्-शत् नमन।
+                          </p>
+                          <p className="font-bold text-[#1A237E] text-xs">
+                            #मोनूभैया_अमररहें #जन्मजयंती_श्रद्धांजलि
+                          </p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">
+                            Smriti Sthal Tribute Update · 28 Dec 2026
+                          </p>
+                          <p>
+                            On <strong>28 December 2026</strong>, a heartfelt tribute program was held at
+                            the Smriti Sthal on the birth anniversary of{' '}
+                            <strong>Shri Mani Nagendra Singh Ji Patel ('Monu Bhaiya')</strong>.{' '}
+                            <strong>Former Minister of State Hon’ble Shri Jalam Singh Ji Patel</strong>,
+                            family members, and dignitaries offered floral tributes in solemn remembrance.
+                          </p>
+                          <p>
+                            Monu Bhaiya’s memories, affection, and place in the hearts of the people will
+                            remain immortal forever.
+                          </p>
+                        </>
+                      )}
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                          {lang === 'hi'
+                            ? `स्मृति स्थल श्रद्धांजलि गैलरी (${JAYANTI_TRIBUTE_GALLERY.length} फ़ोटो)`
+                            : `Smriti Sthal Tribute Gallery (${JAYANTI_TRIBUTE_GALLERY.length} Photos)`}
+                        </h4>
+                        <span className="text-[11px] text-stone-500">
+                          {lang === 'hi' ? 'बड़ा देखने हेतु क्लिक करें' : 'Click any photo to enlarge'}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {JAYANTI_TRIBUTE_GALLERY.map((photo, idx) => (
+                          <button
+                            key={photo.src}
+                            type="button"
+                            onClick={() => openJayantiLightbox(idx)}
+                            className="group relative aspect-[16/10] rounded-lg overflow-hidden border border-stone-200 bg-stone-100 hover:border-[#B91C1C] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                          >
+                            <img
+                              src={photo.src}
+                              alt={lang === 'hi' ? photo.captionHi : photo.captionEn}
+                              loading="lazy"
+                              className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-200"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               ) : activeModal === 'blood-physio' ? (
                 <div className="mt-4 space-y-2.5 text-sm text-stone-700 leading-relaxed font-devanagari">
