@@ -32,7 +32,7 @@ export function MediaAndTestimonialsSection({ lang }: MediaAndTestimonialsSectio
     },
   ];
 
-  const waMediaHref = `https://wa.me/${ORGANIZATION_INFO.whatsappNumber}?text=${encodeURIComponent(
+  const waMediaHref = `https://wa.me/917354673999?text=${encodeURIComponent(
     isHi
       ? 'नमस्ते जी, मैं मणिनागेंद्र सिंह फाउंडेशन के समाचार कटिंग / अनुभव (Testimonial) साझा करना चाहता/चाहती हूँ।'
       : 'Hello, I would like to share a press clipping / community testimonial for Mani Nagendra Singh Foundation.'
