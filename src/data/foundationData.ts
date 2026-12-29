@@ -1812,14 +1812,14 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     dateLabel: '28 Dec 2026',
     dateLabelHi: '28 दिसंबर 2026',
     location: 'Shri Parshuram Bhawan, Gohchar (Gotegaon)',
-    impactFigure: '4 Event Photos',
+    impactFigure: '9 Event Photos',
     summaryEn:
       'Community feast (Vati-Bharta) held at Shri Parshuram Bhawan, near Jila Phatak, Gohchar (Gotegaon) on Monu Bhaiya’s birth anniversary, attended by Engineer Shri Sardar Singh Ji Patel (Secretary).',
     summaryHi:
       'श्री परशुराम भवन, जिला फाटक के पास, गोंहचर (गोटेगाँव) में जन्म जयंती के अवसर पर स्नेह भोज (वाटी-भर्ता) कार्यक्रम सम्पन्न। सचिव इंजीनियर श्री सरदार सिंह जी पटेल शामिल रहे।',
     photoSlotLabel: 'Work #69 · Sneh Bhoj (Vati-Bharta)',
     image: '/assets/jayanti-2026/sneh-bhoj/01.jpg',
-    gallery: Array.from({ length: 4 }, (_, i) => `/assets/jayanti-2026/sneh-bhoj/${String(i + 1).padStart(2, '0')}.jpg`),
+    gallery: Array.from({ length: 9 }, (_, i) => `/assets/jayanti-2026/sneh-bhoj/${String(i + 1).padStart(2, '0')}.jpg`),
   },
 ];
 

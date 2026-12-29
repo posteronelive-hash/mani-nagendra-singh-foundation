@@ -322,7 +322,7 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                     {isHi ? 'नया अपडेट · 28 दिसंबर 2026' : 'NEW UPDATE · 28 DEC 2026'}
                   </span>
                   <span className="text-[11px] font-bold text-amber-100">
-                    {isHi ? '7 कार्यक्रम · 56 फ़ोटो' : '7 Programs · 56 Photos'}
+                    {isHi ? '7 कार्यक्रम · 61 फ़ोटो' : '7 Programs · 61 Photos'}
                   </span>
                 </div>
                 <p className={`text-sm sm:text-base font-extrabold leading-snug ${isHi ? 'font-devanagari' : ''}`}>

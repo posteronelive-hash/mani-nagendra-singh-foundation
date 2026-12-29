@@ -301,7 +301,7 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
       { labelHi: 'इंजीनियर श्री सरदार सिंह जी पटेल (सचिव)', labelEn: 'Eng. Shri Sardar Singh Ji Patel (Secretary)', tone: 'indigo' },
       { labelHi: 'श्री परशुराम भवन, गोंहचर (गोटेगाँव)', labelEn: 'Shri Parshuram Bhawan, Gohchar', tone: 'emerald' },
     ],
-    photos: Array.from({ length: 4 }, (_, i) => {
+    photos: Array.from({ length: 9 }, (_, i) => {
       const num = String(i + 1).padStart(2, '0');
       return {
         src: `/assets/jayanti-2026/sneh-bhoj/${num}.jpg`,
