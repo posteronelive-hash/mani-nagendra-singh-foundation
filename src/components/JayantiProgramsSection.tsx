@@ -155,14 +155,14 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
     venueHi: 'परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम',
     venueEn: 'Vriddhashram (Old Age Home), Paramhansi (Jhoteshwar)',
     summaryHi:
-      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम में मोनू भैया मित्र मंडल द्वारा वृद्धजनों को कंबल वितरित किए गए। इस सेवा कार्य के माध्यम से वृद्धजनों के प्रति स्नेह, सम्मान एवं संवेदनशीलता व्यक्त करते हुए मोनू भैया की स्मृतियों को आत्मीयता के साथ नमन किया गया।',
+      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम में मणिनागेंद्र सिंह एग्रीकल्चर फॉर्मर प्रोड्यूसर कंपनी द्वारा वृद्धजनों को कंबल वितरित किए गए। इस सेवा कार्य के माध्यम से वृद्धजनों के प्रति स्नेह, सम्मान एवं संवेदनशीलता व्यक्त करते हुए मोनू भैया की स्मृतियों को आत्मीयता के साथ नमन किया गया।',
     summaryEn:
-      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), blankets were distributed to elderly residents at the Vriddhashram (Old Age Home) in Paramhansi (Jhoteshwar) by Monu Bhaiya Mitra Mandal. Through this act of service, affection, respect, and compassion were expressed in loving remembrance of Monu Bhaiya.',
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), blankets were distributed to elderly residents at the Vriddhashram (Old Age Home) in Paramhansi (Jhoteshwar) by Mani Nagendra Singh Agriculture Farmer Producer Company. Through this act of service, affection, respect, and compassion were expressed in loving remembrance of Monu Bhaiya.',
     hashtags: ['#मोनूभैया_जन्मजयंती', '#सेवा_ही_संकल्प'],
     highlights: [
       { labelHi: 'प्रातः 9:45 बजे · 28 दिसंबर 2026', labelEn: '9:45 AM · 28 Dec 2026', tone: 'amber' },
       { labelHi: 'वृद्धजनों को कंबल वितरण सेवा', labelEn: 'Blanket Distribution for Elderly', tone: 'emerald' },
-      { labelHi: 'मोनू भैया मित्र मंडल', labelEn: 'Monu Bhaiya Mitra Mandal', tone: 'indigo' },
+      { labelHi: 'मणिनागेंद्र सिंह एग्रीकल्चर फॉर्मर प्रोड्यूसर कंपनी', labelEn: 'Mani Nagendra Singh Agriculture Farmer Producer Co.', tone: 'indigo' },
     ],
     photos: Array.from({ length: 7 }, (_, i) => {
       const num = String(i + 1).padStart(2, '0');

@@ -1738,9 +1738,9 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     location: 'Vriddhashram, Paramhansi (Jhoteshwar)',
     impactFigure: '7 Event Photos',
     summaryEn:
-      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya), blankets were distributed to elderly residents at the Vriddhashram (Old Age Home) in Paramhansi (Jhoteshwar) by Monu Bhaiya Mitra Mandal.',
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (Monu Bhaiya), blankets were distributed to elderly residents at the Vriddhashram (Old Age Home) in Paramhansi (Jhoteshwar) by Mani Nagendra Singh Agriculture Farmer Producer Company.',
     summaryHi:
-      '28 दिसंबर 2026 (प्रातः 9:45 बजे) को मोनू भैया की जन्म जयंती पर परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम में मोनू भैया मित्र मंडल द्वारा वृद्धजनों को कंबल वितरित किए गए।',
+      '28 दिसंबर 2026 (प्रातः 9:45 बजे) को मोनू भैया की जन्म जयंती पर परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम में मणिनागेंद्र सिंह एग्रीकल्चर फॉर्मर प्रोड्यूसर कंपनी द्वारा वृद्धजनों को कंबल वितरित किए गए।',
     photoSlotLabel: 'Work #65 · Paramhansi Vriddhashram Blanket Distribution',
     image: '/assets/jayanti-2026/vriddhashram/01.jpg',
     gallery: Array.from({ length: 7 }, (_, i) => `/assets/jayanti-2026/vriddhashram/${String(i + 1).padStart(2, '0')}.jpg`),
