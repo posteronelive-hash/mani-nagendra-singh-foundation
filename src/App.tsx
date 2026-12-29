@@ -6,6 +6,7 @@ import { HeroAndStats } from './components/HeroAndStats';
 import { HighlightsAndUpdatesSection } from './components/HighlightsAndUpdatesSection';
 import { JayantiProgramsSection } from './components/JayantiProgramsSection';
 import { TransparencyAndCsrSection } from './components/TransparencyAndCsrSection';
+import { MediaAndTestimonialsSection } from './components/MediaAndTestimonialsSection';
 import { NarsinghKhelMahotsavSection } from './components/NarsinghKhelMahotsavSection';
 import { AboutSection } from './components/AboutSection';
 import { InitiativesCarousel } from './components/InitiativesCarousel';
@@ -257,6 +258,7 @@ function AppContent() {
                 </div>
               </section>
               <TransparencyAndCsrSection lang={lang} />
+              <MediaAndTestimonialsSection lang={lang} />
             </>
           )}
 
