@@ -5,6 +5,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { HeroAndStats } from './components/HeroAndStats';
 import { HighlightsAndUpdatesSection } from './components/HighlightsAndUpdatesSection';
 import { JayantiProgramsSection } from './components/JayantiProgramsSection';
+import { TransparencyAndCsrSection } from './components/TransparencyAndCsrSection';
 import { NarsinghKhelMahotsavSection } from './components/NarsinghKhelMahotsavSection';
 import { AboutSection } from './components/AboutSection';
 import { InitiativesCarousel } from './components/InitiativesCarousel';
@@ -255,6 +256,7 @@ function AppContent() {
                   <OrganizationHierarchyTree lang={lang} highlighted={true} />
                 </div>
               </section>
+              <TransparencyAndCsrSection lang={lang} />
             </>
           )}
 
