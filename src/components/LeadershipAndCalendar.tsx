@@ -158,7 +158,7 @@ export function LeadershipAndCalendar({
                         type="button"
                         onClick={() => setSelectedPortrait(member)}
                         aria-label={`View larger photo of ${member.name}`}
-                        className="relative z-0 hover:z-30 w-16 h-16 rounded-xl overflow-hidden border border-stone-200 bg-white shrink-0 shadow-xs transition-transform duration-200 ease-out hover:scale-[2.25] hover:shadow-xl hover:ring-2 hover:ring-[#1A237E]/25 origin-left cursor-zoom-in motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65100]"
+                        className="relative z-0 hover:z-30 w-16 h-[82px] rounded-lg overflow-hidden border border-stone-200 bg-white shrink-0 shadow-xs transition-transform duration-200 ease-out hover:scale-[2.25] hover:shadow-xl hover:ring-2 hover:ring-[#1A237E]/25 origin-left cursor-zoom-in motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65100]"
                       >
                         <img
                           src={member.photo}
@@ -169,7 +169,7 @@ export function LeadershipAndCalendar({
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="w-16 h-16 rounded-xl bg-[#F4F2EE] border border-stone-200 text-[#1A237E] font-bold text-sm tracking-wide flex items-center justify-center shrink-0"
+                        className="w-16 h-[82px] rounded-lg bg-[#F4F2EE] border border-stone-200 text-[#1A237E] font-bold text-sm tracking-wide flex items-center justify-center shrink-0"
                       >
                         {member.initials}
                       </div>
