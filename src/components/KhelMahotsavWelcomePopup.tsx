@@ -322,7 +322,7 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                     {isHi ? 'नया अपडेट · 28 दिसंबर 2026' : 'NEW UPDATE · 28 DEC 2026'}
                   </span>
                   <span className="text-[11px] font-bold text-amber-100">
-                    {isHi ? '7 कार्यक्रम · 61 फ़ोटो' : '7 Programs · 61 Photos'}
+                    {isHi ? '8 कार्यक्रम · 68 फ़ोटो' : '8 Programs · 68 Photos'}
                   </span>
                 </div>
                 <p className={`text-sm sm:text-base font-extrabold leading-snug ${isHi ? 'font-devanagari' : ''}`}>
@@ -332,7 +332,7 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
                 </p>
                 <p className={`text-xs text-white/90 leading-relaxed ${isHi ? 'font-devanagari' : ''}`}>
                   {isHi
-                    ? 'स्मृति स्थल • ठाकुर बाबा • रक्तदान • क्रिकेट • FPO • सैनिक स्कूल • स्नेह भोज (वाटी-भर्ता)'
+                    ? 'स्मृति स्थल • ठाकुर बाबा • वृद्धाश्रम कंबल वितरण • रक्तदान • क्रिकेट • FPO • सैनिक स्कूल • स्नेह भोज'
                     : 'Smriti Sthal • Thakur Baba • Blood Camp • Cricket • FPO • Sainik School • Sneh Bhoj'}
                 </p>
               </div>

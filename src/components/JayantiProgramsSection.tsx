@@ -146,6 +146,34 @@ const JAYANTI_2026_PROGRAMS: JayantiProgramItem[] = [
     ],
   },
   {
+    id: 'vriddhashram-blanket-distribution-2026',
+    timeHi: 'प्रातः 9:45 बजे · 28 दिसंबर 2026',
+    timeEn: '9:45 AM · 28 December 2026',
+    status: 'completed',
+    titleHi: 'परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम में कंबल वितरण सेवा कार्य',
+    titleEn: 'Blanket Distribution at Paramhansi (Jhoteshwar) Old Age Home',
+    venueHi: 'परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम',
+    venueEn: 'Vriddhashram (Old Age Home), Paramhansi (Jhoteshwar)',
+    summaryHi:
+      'दिनांक 28 दिसंबर 2026 को कीर्तिशेष श्री मणिनागेंद्र सिंह जी पटेल (\'मोनू भैया\') की जन्म जयंती के पावन अवसर पर परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम में मोनू भैया मित्र मंडल द्वारा वृद्धजनों को कंबल वितरित किए गए। इस सेवा कार्य के माध्यम से वृद्धजनों के प्रति स्नेह, सम्मान एवं संवेदनशीलता व्यक्त करते हुए मोनू भैया की स्मृतियों को आत्मीयता के साथ नमन किया गया।',
+    summaryEn:
+      'On 28 December 2026, on the birth anniversary of Shri Mani Nagendra Singh Ji Patel (\'Monu Bhaiya\'), blankets were distributed to elderly residents at the Vriddhashram (Old Age Home) in Paramhansi (Jhoteshwar) by Monu Bhaiya Mitra Mandal. Through this act of service, affection, respect, and compassion were expressed in loving remembrance of Monu Bhaiya.',
+    hashtags: ['#मोनूभैया_जन्मजयंती', '#सेवा_ही_संकल्प'],
+    highlights: [
+      { labelHi: 'प्रातः 9:45 बजे · 28 दिसंबर 2026', labelEn: '9:45 AM · 28 Dec 2026', tone: 'amber' },
+      { labelHi: 'वृद्धजनों को कंबल वितरण सेवा', labelEn: 'Blanket Distribution for Elderly', tone: 'emerald' },
+      { labelHi: 'मोनू भैया मित्र मंडल', labelEn: 'Monu Bhaiya Mitra Mandal', tone: 'indigo' },
+    ],
+    photos: Array.from({ length: 7 }, (_, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      return {
+        src: `/assets/jayanti-2026/vriddhashram/${num}.jpg`,
+        captionHi: `परमहंसी (झोतेश्वर) वृद्धाश्रम में कंबल वितरण सेवा कार्य (28 दिसंबर 2026) · झलक ${i + 1}`,
+        captionEn: `Blanket distribution at Paramhansi (Jhoteshwar) Vriddhashram (28 Dec 2026) · Photo ${i + 1}`,
+      };
+    }),
+  },
+  {
     id: 'blood-physio-camp-2026',
     timeHi: 'प्रातः 10:00 बजे · 28 दिसंबर 2026',
     timeEn: '10:00 AM · 28 December 2026',
@@ -468,6 +496,9 @@ export const JayantiProgramsSection: React.FC<JayantiProgramsSectionProps> = ({ 
                       { phrase: 'Mani Nagendra Singh Sainik School, Junior Wing, Gotegaon', className: 'font-bold text-emerald-700' },
                       { phrase: 'कैप्टन श्री भरत कुमार शर्मा', className: 'font-extrabold text-[#1A237E]' },
                       { phrase: 'Captain Shri Bharat Kumar Sharma', className: 'font-extrabold text-[#1A237E]' },
+                      { phrase: 'परमहंसी (झोतेश्वर) स्थित वृद्धाश्रम', className: 'font-bold text-emerald-700' },
+                      { phrase: 'कंबल वितरित', className: 'font-extrabold text-[#B91C1C]' },
+                      { phrase: 'Vriddhashram (Old Age Home) in Paramhansi (Jhoteshwar)', className: 'font-bold text-emerald-700' },
                     ];
 
                     const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
