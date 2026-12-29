@@ -115,7 +115,7 @@ export function FacebookFeedPage({ lang }: FacebookFeedPageProps) {
               >
                 <span className="flex items-center gap-2.5 text-sm font-semibold text-[#1A237E]">
                   <Users className="w-4 h-4 text-[#1A237E] shrink-0" aria-hidden="true" />
-                  <span>{isHi ? '55 क्रमवार सेवा कार्य अभिलेख' : '55 Chronological Works Archive'}</span>
+                  <span>{isHi ? 'क्रमवार जनकल्याणकारी प्रकल्प एवं कार्यक्रम' : 'Chronological Works Archive'}</span>
                 </span>
                 <ArrowRight className="w-4 h-4 text-stone-400 shrink-0" aria-hidden="true" />
               </a>

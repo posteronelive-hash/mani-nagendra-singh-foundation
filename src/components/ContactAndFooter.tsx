@@ -18,6 +18,7 @@ import { useCms } from '../context/CmsContext';
 import { getTournamentsWithEffectiveStatus } from '../data/khelMahotsavData';
 import { db } from '../firebase';
 import { OfficeLocationMap } from './OfficeLocationMap';
+import { LegalPoliciesLinks } from './LegalPoliciesLinks';
 import { VisitorCounter } from './VisitorCounter';
 import {
   VolunteerDigitalCard,
@@ -846,7 +847,7 @@ export function SiteFooter({ lang }: SiteFooterProps) {
                 </li>
                 <li>
                   <a href="#projects" className="hover:text-white transition-colors">
-                    {lang === 'hi' ? 'सेवा कार्य एवं 55 प्रकल्प अभिलेख' : 'Service Pillars & 55 Projects'}
+                    {lang === 'hi' ? 'क्रमवार जनकल्याणकारी प्रकल्प अभिलेख' : 'Service Pillars & Chronological Projects'}
                   </a>
                 </li>
                 <li>
@@ -951,7 +952,11 @@ export function SiteFooter({ lang }: SiteFooterProps) {
                 8359807175
               </a>
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <LegalPoliciesLinks lang={lang} />
+              <span aria-hidden="true" className="hidden sm:inline text-white/30">
+                |
+              </span>
               <span>{ORGANIZATION_INFO.domain}</span>
             </div>
           </div>

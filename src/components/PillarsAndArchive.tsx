@@ -389,7 +389,11 @@ export function PillarsAndArchive({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-stone-400 rounded cursor-pointer whitespace-nowrap"
               >
                 <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{sortOrder === 'asc' ? '01 → 55' : '55 → 01'}</span>
+                <span>
+                  {sortOrder === 'asc'
+                    ? `01 → ${INITIATIVES_ARCHIVE.length}`
+                    : `${INITIATIVES_ARCHIVE.length} → 01`}
+                </span>
               </button>
             </div>
           </div>
