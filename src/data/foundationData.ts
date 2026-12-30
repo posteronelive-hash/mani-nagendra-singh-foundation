@@ -1762,7 +1762,7 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
       'विगत 15 वर्षों की परंपरा के अनुसार मोनू भैया मित्र मंडल, मणिनागेंद्र सिंह फाउंडेशन व ओम फिजियोथैरेपी क्लिनिक के सहयोग से 82 यूनिट रक्तदान एवं 125 नागरिकों का निःशुल्क फिजियोथैरेपी परीक्षण सम्पन्न। नगर पालिका कर्मचारियों का विशेष एवं निरंतर सहयोग रहा।',
     photoSlotLabel: 'Work #66 · Blood Donation & Physio Camp',
     image: '/assets/jayanti-2026/blood-physio/01.jpg',
-    gallery: Array.from({ length: 19 }, (_, i) => `/assets/jayanti-2026/blood-physio/${String(i + 1).padStart(2, '0')}.jpg`),
+    gallery: Array.from({ length: 20 }, (_, i) => `/assets/jayanti-2026/blood-physio/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-67',
