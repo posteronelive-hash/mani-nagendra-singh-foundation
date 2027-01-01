@@ -1480,11 +1480,14 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     dateLabel: '31 January 2026',
     dateLabelHi: '31 जनवरी 2026',
     location: 'Rewa Unit, Madhya Pradesh',
-    impactFigure: 'Pilgrim Seva Expansion',
+    impactFigure: '8 Event Photos · Rewa Unit',
     summaryEn:
-      'Facilitated and flagged off devotees for sacred Ganga Snan pilgrimage through the Foundation’s Rewa Unit.',
-    summaryHi: 'मणिनागेंद्र सिंह फाउंडेशन की रीवा यूनिट के माध्यम से श्रद्धालुओं को पावन गंगा स्नान हेतु ससम्मान रवाना किया गया।',
+      'On 31 January 2026, through the Rewa Unit of Mani Nagendra Singh Foundation, pilgrims were flagged off by bus for sacred Ganga Snan at Magh Mela (Prayagraj). The bus was flagged off by Engineer Shri Sardar Singh Ji Patel (Secretary, Mani Nagendra Singh Foundation) in the gracious presence of Hon’ble Deputy Chief Minister of Madhya Pradesh Shri Rajendra Shukla Ji. Mani Nagendra Singh Foundation remains committed to community service and preserving religious and cultural values.',
+    summaryHi:
+      'दिनांक 31 जनवरी 2026 को मणिनागेंद्र सिंह फाउंडेशन की रीवा यूनिट द्वारा माघ मेला (प्रयागराज) में पावन गंगा स्नान हेतु श्रद्धालुओं को बस द्वारा शुभ यात्रा के लिए रवाना किया गया। मणिनागेंद्र सिंह फाउंडेशन के सचिव आदरणीय इंजीनियर श्री सरदार सिंह जी पटेल ने हरी झंडी दिखाकर श्रद्धालुओं को शुभ यात्रा हेतु रवाना किया। इस अवसर पर मध्य प्रदेश के माननीय उपमुख्यमंत्री श्री राजेंद्र शुक्ला जी की गरिमामयी उपस्थिति रही। मणिनागेंद्र सिंह फाउंडेशन सदैव समाज सेवा तथा धार्मिक एवं सांस्कृतिक मूल्यों के संरक्षण के लिए प्रतिबद्ध है।',
     photoSlotLabel: 'Work #51 · 31 Jan 2026 Rewa Unit Yatra',
+    image: '/assets/rewa-ganga-snan-2026/01.jpg',
+    gallery: Array.from({ length: 8 }, (_, i) => `/assets/rewa-ganga-snan-2026/${String(i + 1).padStart(2, '0')}.jpg`),
   },
   {
     id: 'work-52',
