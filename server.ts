@@ -17,6 +17,18 @@ import {
   saveCmsImageUpload,
   writeCmsContent,
 } from './server/cmsStore.ts';
+import {
+  buildNewsKnowledgeSnippet,
+  createAdminNewsPost,
+  deleteAdminNewsPost,
+  getPublicNewsBySlugOrId,
+  listAdminNews,
+  patchAdminNewsFlags,
+  queryPublicNews,
+  readAllNewsPosts,
+  saveNewsAssetUpload,
+  updateAdminNewsPost,
+} from './server/newsStore.ts';
 
 interface ChatTurn {
   role: 'user' | 'assistant';
@@ -181,6 +193,156 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  // Upload endpoint for News & Notice Center (supports images up to 8 MB & PDFs up to 15 MB)
+  app.post('/api/admin/news/upload', express.json({ limit: '22mb' }), (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Admin login required.' });
+      return;
+    }
+    const dataUrl = typeof req.body?.dataUrl === 'string' ? req.body.dataUrl : '';
+    const filename = typeof req.body?.filename === 'string' ? req.body.filename : 'file';
+    if (!dataUrl) {
+      res.status(400).json({ error: 'No file data provided.' });
+      return;
+    }
+    try {
+      const saved = saveNewsAssetUpload(dataUrl, filename);
+      res.json({ ok: true, file: saved });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to upload file.';
+      res.status(400).json({ error: msg });
+    }
+  });
+
+  // Public News & Notice Center API (database-backed search, category, date filter, sort & pagination)
+  app.get('/api/news', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const result = queryPublicNews({
+      category: typeof req.query.category === 'string' ? req.query.category : undefined,
+      q: typeof req.query.q === 'string' ? req.query.q : undefined,
+      from: typeof req.query.from === 'string' ? req.query.from : undefined,
+      to: typeof req.query.to === 'string' ? req.query.to : undefined,
+      sort: typeof req.query.sort === 'string' ? req.query.sort : undefined,
+      page: typeof req.query.page === 'string' ? Number(req.query.page) : undefined,
+      limit: typeof req.query.limit === 'string' ? Number(req.query.limit) : undefined,
+    });
+    res.json(result);
+  });
+
+  app.get('/api/news/:slug', (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const slug = typeof req.params.slug === 'string' ? req.params.slug : '';
+    const detail = getPublicNewsBySlugOrId(slug);
+    if (!detail) {
+      res.status(404).json({ error: 'Article not found.' });
+      return;
+    }
+    res.json(detail);
+  });
+
+  // Protected News & Notice Center Admin CMS API
+  app.get('/api/admin/news', (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Admin login required.' });
+      return;
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(
+      listAdminNews({
+        status: typeof req.query.status === 'string' ? req.query.status : undefined,
+        category: typeof req.query.category === 'string' ? req.query.category : undefined,
+        q: typeof req.query.q === 'string' ? req.query.q : undefined,
+      })
+    );
+  });
+
+  app.get('/api/admin/news/uploads', (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Admin login required.' });
+      return;
+    }
+    res.json({ files: listCmsUploads() });
+  });
+
+  app.post('/api/admin/news', express.json({ limit: '512kb' }), (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Admin login required.' });
+      return;
+    }
+    try {
+      const created = createAdminNewsPost((req.body || {}) as Record<string, unknown>);
+      res.status(201).json({ ok: true, post: created });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to create post.';
+      res.status(400).json({ error: msg });
+    }
+  });
+
+  app.put('/api/admin/news/:id', express.json({ limit: '512kb' }), (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Admin login required.' });
+      return;
+    }
+    try {
+      const id = typeof req.params.id === 'string' ? req.params.id : '';
+      const updated = updateAdminNewsPost(id, (req.body || {}) as Record<string, unknown>);
+      if (!updated) {
+        res.status(404).json({ error: 'Post not found.' });
+        return;
+      }
+      res.json({ ok: true, post: updated });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to update post.';
+      res.status(400).json({ error: msg });
+    }
+  });
+
+  app.patch('/api/admin/news/:id/status', (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Admin login required.' });
+      return;
+    }
+    const id = typeof req.params.id === 'string' ? req.params.id : '';
+    const updated = patchAdminNewsFlags(id, (req.body || {}) as Record<string, unknown>);
+    if (!updated) {
+      res.status(404).json({ error: 'Post not found.' });
+      return;
+    }
+    res.json({ ok: true, post: updated });
+  });
+
+  app.delete('/api/admin/news/:id', (req: Request, res: Response) => {
+    if (!isEditorAuthenticated(req)) {
+      res.status(401).json({ error: 'Admin login required.' });
+      return;
+    }
+    const id = typeof req.params.id === 'string' ? req.params.id : '';
+    const deleted = deleteAdminNewsPost(id);
+    if (!deleted) {
+      res.status(404).json({ error: 'Post not found.' });
+      return;
+    }
+    res.json({ ok: true });
+  });
+
+  // Dynamic sitemap including all published News & Notice articles
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    const base = 'https://maninagendrasinghfoundation.in';
+    const staticUrls = ['/', '/#about', '/#news', '/#projects', '/#khel-mahotsav', '/#donate', '/#contact'];
+    const posts = readAllNewsPosts().filter((p) => p.status === 'published');
+    const xmlEntries = [
+      ...staticUrls.map(
+        (u) => `  <url>\n    <loc>${base}${u}</loc>\n    <changefreq>daily</changefreq>\n    <priority>${u === '/' ? '1.0' : '0.8'}</priority>\n  </url>`
+      ),
+      ...posts.map(
+        (p) =>
+          `  <url>\n    <loc>${base}/news/${encodeURIComponent(p.slug)}</loc>\n    <lastmod>${p.publicationDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+      ),
+    ];
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlEntries.join('\n')}\n</urlset>\n`);
+  });
+
   app.get('/api/hero-video', async (req: Request, res: Response) => {
     try {
       const rangeHeader = typeof req.headers.range === 'string' ? req.headers.range : undefined;
@@ -286,7 +448,14 @@ async function startServer() {
 
     try {
       const liveCms = readCmsContent();
-      const systemInstruction = buildRamjiSystemInstruction(liveCms.ramjiCustomKnowledge);
+      const newsSnippet = buildNewsKnowledgeSnippet();
+      const combinedKnowledge = [
+        liveCms.ramjiCustomKnowledge?.trim() || '',
+        newsSnippet ? `LATEST OFFICIAL NEWS & NOTICES (#news):\n${newsSnippet}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+      const systemInstruction = buildRamjiSystemInstruction(combinedKnowledge);
       const stream = await ai.interactions.create({
         model: 'gemini-3.5-flash-lite',
         input: transcriptParts.join('\n'),
@@ -344,6 +513,45 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     app.use(express.static(distDir));
+    app.get('/news/:slug', (req: Request, res: Response) => {
+      const rawSlug = typeof req.params.slug === 'string' ? req.params.slug : '';
+      const detail = getPublicNewsBySlugOrId(rawSlug);
+      let html = fs.readFileSync(distIndex, 'utf8');
+      if (detail) {
+        const escapeAttr = (s: string) =>
+          s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const p = detail.post;
+        const pageTitle = escapeAttr(`${p.titleHi} | Mani Nagendra Singh Foundation`);
+        const pageDesc = escapeAttr(p.shortDescriptionHi || p.shortDescriptionEn || p.titleEn);
+        const pageUrl = `https://maninagendrasinghfoundation.in/news/${encodeURIComponent(p.slug)}`;
+        const imgUrl = p.featuredImage.startsWith('http')
+          ? p.featuredImage
+          : `https://maninagendrasinghfoundation.in${p.featuredImage.startsWith('/') ? '' : '/'}${p.featuredImage}`;
+        html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${pageTitle}</title>`);
+        html = html.replace(
+          /<meta\s+property="og:title"[^>]*>/,
+          `<meta property="og:title" content="${pageTitle}" />`
+        );
+        html = html.replace(
+          /<meta\s+property="og:description"[^>]*>/,
+          `<meta property="og:description" content="${pageDesc}" />`
+        );
+        html = html.replace(
+          /<meta\s+property="og:url"[^>]*>/,
+          `<meta property="og:url" content="${escapeAttr(pageUrl)}" />`
+        );
+        html = html.replace(
+          /<meta\s+property="og:image"[^>]*>/,
+          `<meta property="og:image" content="${escapeAttr(imgUrl)}" />`
+        );
+        html = html.replace(
+          /<link\s+rel="canonical"[^>]*>/,
+          `<link rel="canonical" href="${escapeAttr(pageUrl)}" />`
+        );
+      }
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.send(html);
+    });
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(distIndex);
     });

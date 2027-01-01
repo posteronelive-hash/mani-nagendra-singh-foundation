@@ -43,6 +43,7 @@ const SECTION_TO_FILE: Record<string, string> = {
   pillars: 'src/components/PillarsAndArchive.tsx',
   'initiatives-archive': 'src/components/PillarsAndArchive.tsx',
   'facebook-feed': 'src/components/FacebookFeedPage.tsx',
+  news: 'src/components/NewsPortalPage.tsx',
   donate: 'src/components/DonationSection.tsx',
   contact: 'src/components/ContactAndFooter.tsx',
 };

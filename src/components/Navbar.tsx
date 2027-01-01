@@ -47,7 +47,7 @@ export function Navbar({
         {/* Zone 2: Clean Single-Line Navigation Links (Desktop) */}
         <nav
           aria-label={lang === 'hi' ? 'मुख्य नेविगेशन' : 'Primary Navigation'}
-          className="hidden lg:flex items-center gap-2 xl:gap-4 text-[12px] xl:text-[13.5px] font-medium text-stone-700"
+          className="hidden lg:flex items-center gap-2 xl:gap-3.5 text-[11.5px] xl:text-[13px] font-medium text-stone-700"
         >
           {PRIMARY_NAV_ROUTES.map((item) => {
             const isActive = currentPage === item.id;

@@ -6,6 +6,7 @@ import {
   Home,
   Info,
   Menu,
+  Newspaper,
   PhoneCall,
   Trophy,
   X,
@@ -41,6 +42,7 @@ const ROUTE_ICONS: Record<
 > = {
   home: Home,
   about: Info,
+  news: Newspaper,
   projects: Briefcase,
   'khel-mahotsav': Trophy,
   'facebook-feed': FacebookBrandIcon,
@@ -86,6 +88,7 @@ export function MobileBottomNav({
 
   const isMenuRouteActive =
     currentPage === 'about' ||
+    currentPage === 'news' ||
     currentPage === 'projects' ||
     currentPage === 'contact';
 

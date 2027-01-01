@@ -1,6 +1,7 @@
 export type PageId =
   | 'home'
   | 'about'
+  | 'news'
   | 'khel-mahotsav'
   | 'projects'
   | 'facebook-feed'
@@ -18,6 +19,7 @@ export interface RouteNavItem {
 export const PRIMARY_NAV_ROUTES: RouteNavItem[] = [
   { id: 'home', hash: '#home', labelHi: 'होम', labelEn: 'Home' },
   { id: 'about', hash: '#about', labelHi: 'हमारे बारे में', labelEn: 'About Us' },
+  { id: 'news', hash: '#news', labelHi: 'समाचार व सूचना', labelEn: 'News & Notices' },
   { id: 'projects', hash: '#projects', labelHi: 'सेवा कार्य', labelEn: 'Projects' },
   {
     id: 'khel-mahotsav',
@@ -28,7 +30,7 @@ export const PRIMARY_NAV_ROUTES: RouteNavItem[] = [
   },
   { id: 'facebook-feed', hash: '#facebook-feed', labelHi: 'फेसबुक लाइव', labelEn: 'Facebook Live' },
   { id: 'donate', hash: '#donate', labelHi: 'दान (80G)', labelEn: 'Donate (80G)' },
-  { id: 'contact', hash: '#contact', labelHi: 'स्वयंसेवक व संपर्क', labelEn: 'Volunteer & Contact' },
+  { id: 'contact', hash: '#contact', labelHi: 'संपर्क', labelEn: 'Contact' },
 ];
 
 export interface ResolvedHashRoute {
@@ -40,13 +42,20 @@ const SUB_ANCHOR_TO_PAGE: Record<string, PageId> = {
   // Home
   home: 'home',
   top: 'home',
+  'news-home': 'home',
   highlights: 'home',
   'monu-bhaiya-sewa-saptah': 'home',
   'monu-bhaiya-jayanti': 'home',
+  'jayanti-2026-programs': 'home',
   'kavi-sammelan': 'home',
   'blood-physio': 'home',
   'tennis-cricket': 'home',
   hierarchy: 'home',
+  'transparency-csr': 'home',
+  'media-press': 'home',
+  // News & Notice Center
+  news: 'news',
+  'news-admin': 'news',
   // About Us
   about: 'about',
   'initiatives-gallery': 'about',
@@ -72,6 +81,7 @@ const SUB_ANCHOR_TO_PAGE: Record<string, PageId> = {
 const CANONICAL_PAGE_HASHES = new Set<string>([
   'home',
   'about',
+  'news',
   'khel-mahotsav',
   'projects',
   'facebook-feed',
@@ -80,9 +90,19 @@ const CANONICAL_PAGE_HASHES = new Set<string>([
 ]);
 
 export function resolveHashRoute(rawHash: string): ResolvedHashRoute {
-  const cleaned = rawHash.replace(/^#\/?/, '').trim().toLowerCase();
+  const cleanedRaw = rawHash.replace(/^#\/?/, '').trim();
+  const cleaned = cleanedRaw.toLowerCase();
   if (!cleaned) {
     return { page: 'home', subAnchor: null };
+  }
+
+  if (cleaned === 'news-admin') {
+    return { page: 'news', subAnchor: '__admin__' };
+  }
+
+  if (cleaned.startsWith('news/')) {
+    const slug = cleanedRaw.slice('news/'.length).trim();
+    return { page: 'news', subAnchor: slug || null };
   }
 
   if (cleaned.startsWith('khel-mahotsav/')) {

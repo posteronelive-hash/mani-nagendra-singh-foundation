@@ -74,6 +74,7 @@ const PAGE_LABELS: { value: CmsTargetPage; label: string }[] = [
   { value: 'donate', label: 'Donate (80G)' },
   { value: 'contact', label: 'Volunteer & Contact' },
   { value: 'facebook-feed', label: 'Facebook Live' },
+  { value: 'news', label: 'News & Notices' },
 ];
 
 const WIDGET_PALETTE: {

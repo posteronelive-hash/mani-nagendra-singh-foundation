@@ -3,6 +3,7 @@ import type { BankAccountInfo, ImpactMetric } from '../data/foundationData';
 export type CmsTargetPage =
   | 'home'
   | 'about'
+  | 'news'
   | 'khel-mahotsav'
   | 'projects'
   | 'facebook-feed'

@@ -50,6 +50,7 @@ const PAGE_OPTIONS: { value: CmsTargetPage; label: string }[] = [
   { value: 'donate', label: 'Donate (#donate)' },
   { value: 'contact', label: 'Contact (#contact)' },
   { value: 'facebook-feed', label: 'Facebook Live (#facebook-feed)' },
+  { value: 'news', label: 'News & Notices (#news)' },
 ];
 
 function cloneDraft(cms: CmsContentData): CmsContentData {

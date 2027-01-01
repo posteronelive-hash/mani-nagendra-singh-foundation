@@ -89,8 +89,13 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
       | undefined;
     if (navEntry?.type === 'reload') return true;
     const hash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-    // Skip the welcome popup when a visitor arrives directly via a shared event deep-link
+    const pathname = window.location.pathname.toLowerCase();
+    // Skip the welcome popup when a visitor arrives directly via a shared event or news deep-link
     if (
+      pathname.startsWith('/news/') ||
+      hash === 'news' ||
+      hash === 'news-admin' ||
+      hash.startsWith('news/') ||
       hash === 'monu-bhaiya-jayanti' ||
       hash === 'kavi-sammelan' ||
       hash === 'blood-physio' ||

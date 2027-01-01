@@ -841,6 +841,11 @@ export function SiteFooter({ lang }: SiteFooterProps) {
                   </a>
                 </li>
                 <li>
+                  <a href="#news" className="hover:text-white transition-colors">
+                    {lang === 'hi' ? 'समाचार एवं सूचना केंद्र' : 'News & Notice Center'}
+                  </a>
+                </li>
+                <li>
                   <a href="#khel-mahotsav" className="hover:text-white transition-colors">
                     {lang === 'hi' ? 'नरसिंह खेल महोत्सव 2026-27' : 'Narsingh Khel Mahotsav 2026-27'}
                   </a>

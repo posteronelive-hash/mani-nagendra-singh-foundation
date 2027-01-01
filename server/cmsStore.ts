@@ -21,6 +21,7 @@ const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const VALID_PAGES = new Set<CmsTargetPage>([
   'home',
   'about',
+  'news',
   'khel-mahotsav',
   'projects',
   'facebook-feed',
@@ -168,6 +169,10 @@ function resolveCmsDataDir(): string {
 const CMS_DATA_DIR = resolveCmsDataDir();
 const CMS_CONTENT_FILE = path.join(CMS_DATA_DIR, 'cms-content.json');
 const CMS_UPLOADS_DIR = path.join(CMS_DATA_DIR, 'uploads');
+
+export function getCmsDataDir(): string {
+  return CMS_DATA_DIR;
+}
 
 export function getCmsUploadsDir(): string {
   return CMS_UPLOADS_DIR;

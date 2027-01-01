@@ -3,6 +3,11 @@ import { ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { HeroAndStats } from './components/HeroAndStats';
+import { NewsHomeSection } from './components/NewsHomeSection';
+import { NewsPortalPage } from './components/NewsPortalPage';
+import { NewsArticleDetail } from './components/NewsArticleDetail';
+import { NewsAdminPanel } from './components/NewsAdminPanel';
+import type { NewsCategoryId } from './types/news';
 import { HighlightsAndUpdatesSection } from './components/HighlightsAndUpdatesSection';
 import { JayantiProgramsSection } from './components/JayantiProgramsSection';
 import { TransparencyAndCsrSection } from './components/TransparencyAndCsrSection';
@@ -96,6 +101,15 @@ function AppContent() {
     id: 'monu-bhaiya-jayanti' | 'kavi-sammelan' | 'blood-physio' | 'tennis-cricket';
     nonce: number;
   } | null>(null);
+  const [newsSubView, setNewsSubView] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    if (window.location.pathname.startsWith('/news/')) {
+      return decodeURIComponent(window.location.pathname.slice('/news/'.length)).trim() || null;
+    }
+    const r = resolveHashRoute(window.location.hash);
+    return r.page === 'news' ? r.subAnchor : null;
+  });
+  const [newsInitialCategory, setNewsInitialCategory] = useState<NewsCategoryId | 'all'>('all');
 
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -110,7 +124,7 @@ function AppContent() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Sync active page and sub-anchors with URL hash (#home, #about, #khel-mahotsav, #projects, #donate, #contact)
+  // Sync active page and sub-anchors with URL hash (#home, #about, #news, #khel-mahotsav, #projects, #donate, #contact)
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
@@ -127,6 +141,17 @@ function AppContent() {
     };
 
     const applyHashRoute = (isInitialLoad: boolean) => {
+      // Support direct SEO URLs like /news/<slug>
+      if (isInitialLoad && window.location.pathname.startsWith('/news/')) {
+        const pathSlug = decodeURIComponent(window.location.pathname.slice('/news/'.length)).trim();
+        if (pathSlug) {
+          setCurrentPage('news');
+          setNewsSubView(pathSlug);
+          scrollToTopInstant();
+          return;
+        }
+      }
+
       const cleanedHash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
       if (cleanedHash === 'editor' || cleanedHash === 'builder') {
         setVisualBuilderOpen(true);
@@ -140,12 +165,21 @@ function AppContent() {
         }
         setCurrentPage('home');
         setKhelTournamentReq(null);
+        setNewsSubView(null);
         scrollToTopInstant();
         return;
       }
 
       const { page, subAnchor } = resolveHashRoute(window.location.hash);
       setCurrentPage(page);
+
+      if (page === 'news') {
+        setNewsSubView(subAnchor);
+        scrollToTopInstant();
+        return;
+      } else {
+        setNewsSubView(null);
+      }
 
       if (page === 'khel-mahotsav' && subAnchor) {
         setKhelTournamentReq({ id: subAnchor, nonce: Date.now() });
@@ -241,6 +275,10 @@ function AppContent() {
                 lang={lang}
                 onOpenDonateModal={() => openDonationModal('general-fund')}
               />
+              <NewsHomeSection
+                lang={lang}
+                onOpenCategory={(cat) => setNewsInitialCategory(cat)}
+              />
               <JayantiProgramsSection lang={lang} />
               <HighlightsAndUpdatesSection
                 lang={lang}
@@ -277,6 +315,20 @@ function AppContent() {
                 showCalendar={false}
               />
             </>
+          )}
+
+          {currentPage === 'news' && (
+            newsSubView === '__admin__' ? (
+              <NewsAdminPanel lang={lang} />
+            ) : newsSubView ? (
+              <NewsArticleDetail slug={newsSubView} lang={lang} />
+            ) : (
+              <NewsPortalPage
+                lang={lang}
+                initialCategory={newsInitialCategory}
+                onOpenAdmin={() => navigateToHash('#news-admin')}
+              />
+            )
           )}
 
           {currentPage === 'khel-mahotsav' && (
