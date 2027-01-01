@@ -1843,6 +1843,25 @@ export const INITIATIVES_ARCHIVE: InitiativeItem[] = [
     image: '/assets/jayanti-2026/sneh-bhoj/01.jpg',
     gallery: Array.from({ length: 9 }, (_, i) => `/assets/jayanti-2026/sneh-bhoj/${String(i + 1).padStart(2, '0')}.jpg`),
   },
+  {
+    id: 'work-71',
+    serialNo: 71,
+    titleEn: 'District Level Judo Competition 2026-27 (Narsingh Khel Mahotsav)',
+    titleHi: 'जिला स्तरीय बालक-बालिका जूडो प्रतियोगिता 2026-27 (संपन्न)',
+    pillar: 'sports',
+    year: 2026,
+    dateLabel: '31 December 2026',
+    dateLabelHi: '31 दिसंबर 2026',
+    location: 'Assembly Hall, Narsinghpur',
+    impactFigure: '~90 Players · 10 Event Photos',
+    summaryEn:
+      'On 31 December 2026, the District Level Boys & Girls Judo Competition 2026-27 was successfully completed at Assembly Hall, Narsinghpur under Mani Nagendra Singh Foundation with approximately 90 players participating. All winners, runners-up, and coaches were honored with mementos. Dignitaries included Dr. Anant Dubey Ji (Chairman, Red Cross Society), Eng. Sunil Kothari Ji, Devendra Dubey Ji, Manish Katare Ji, Arpit Saxena Ji, Ashok Namdev Ji, Smt. Preeti Kaurav Ji, Smt. Neetu Shrivastava Ji, Ms. Deepika Dhanak Ji, Smt. Radha Choudhary Ji, Smt. Vijayshree Vishwakarma Ji, Ms. Nisha Mishra Ji, Smt. Jiji Bai Lodhi Ji, Ms. Shivani Mehra Ji, Ms. Kajal Verma Ji, Ms. Radha Noriya Ji, and Ms. Ragini Rajput Ji.',
+    summaryHi:
+      'दिनांक 31 दिसंबर 2026 को असेंबली हॉल, नरसिंहपुर में मणिनागेंद्र सिंह फाउंडेशन के तत्वावधान में आयोजित जिला स्तरीय बालक-बालिका जूडो प्रतियोगिता 2026-27 में लगभग 90 खिलाड़ियों ने उत्साहपूर्वक सहभागिता की। पुरस्कार वितरण समारोह में सभी विजेता एवं उपविजेता खिलाड़ियों तथा समस्त कोचों को स्मृति चिन्ह भेंट कर सम्मानित किया गया। इस अवसर पर श्री डॉ. अनंत दुबे जी (चेयरमैन, रेडक्रॉस सोसायटी), श्री इंजीनियर सुनील कोठारी जी, श्री देवेंद्र दुबे जी, श्री मनीष कटारे जी, श्री अर्पित सक्सेना जी, श्री अशोक नामदेव जी, श्रीमती प्रीति कौरव जी, श्रीमती नीतू श्रीवास्तव जी, सुश्री दीपिका धानक जी, श्रीमती राधा चौधरी जी, श्रीमती विजयश्री विश्वकर्मा जी, सुश्री निशा मिश्रा जी, श्रीमती जीजी बाई लोधी जी, सुश्री शिवानी मेहरा जी, सुश्री काजल वर्मा जी, सुश्री राधा नोरिया जी एवं सुश्री रागिनी राजपूत जी की गरिमामयी उपस्थिति रही।',
+    photoSlotLabel: 'Work #71 · 31 Dec 2026 District Judo Competition',
+    image: '/assets/judo-2026/01.jpg',
+    gallery: Array.from({ length: 10 }, (_, i) => `/assets/judo-2026/${String(i + 1).padStart(2, '0')}.jpg`),
+  },
 ];
 
 // Continuous Ongoing Works ("अन्य निरंतर जनहित कार्य") from the Foundation's Official Record
