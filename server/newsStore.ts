@@ -71,12 +71,37 @@ function sanitizePdfAttachments(raw: unknown): NewsPdfAttachment[] {
   return out;
 }
 
-function writeNewsDb(posts: NewsPost[]): void {
+function writeNewsDb(posts: NewsPost[], seededIds?: string[]): void {
   const dbFile = getNewsDbFile();
   fs.mkdirSync(path.dirname(dbFile), { recursive: true });
+  const ids = seededIds ?? getExistingSeededIds();
   const tmpFile = `${dbFile}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), posts }, null, 2), 'utf8');
+  fs.writeFileSync(
+    tmpFile,
+    JSON.stringify({ version: 2, updatedAt: new Date().toISOString(), seededIds: ids, posts }, null, 2),
+    'utf8'
+  );
   fs.renameSync(tmpFile, dbFile);
+}
+
+function getExistingSeededIds(): string[] {
+  const dbFile = getNewsDbFile();
+  try {
+    if (!fs.existsSync(dbFile)) return INITIAL_NEWS_SEED.map((p) => p.id);
+    const raw = JSON.parse(fs.readFileSync(dbFile, 'utf8')) as {
+      seededIds?: unknown;
+      posts?: unknown;
+    };
+    if (Array.isArray(raw?.seededIds)) {
+      return raw.seededIds.filter((id): id is string => typeof id === 'string');
+    }
+    const existingPostIds = Array.isArray(raw?.posts)
+      ? (raw.posts as NewsPost[]).map((p) => p.id)
+      : [];
+    return Array.from(new Set([...existingPostIds]));
+  } catch {
+    return INITIAL_NEWS_SEED.map((p) => p.id);
+  }
 }
 
 /**
@@ -108,14 +133,42 @@ export function readAllNewsPosts(): NewsPost[] {
   try {
     if (!fs.existsSync(dbFile)) {
       const seeded = INITIAL_NEWS_SEED.map((p) => ({ ...p }));
-      writeNewsDb(seeded);
+      writeNewsDb(
+        seeded,
+        INITIAL_NEWS_SEED.map((p) => p.id)
+      );
       return seeded;
     }
-    const raw = JSON.parse(fs.readFileSync(dbFile, 'utf8')) as { posts?: unknown };
+    const raw = JSON.parse(fs.readFileSync(dbFile, 'utf8')) as {
+      posts?: unknown;
+      seededIds?: unknown;
+    };
     const arr = Array.isArray(raw?.posts) ? (raw.posts as NewsPost[]) : [];
-    const { posts, changed } = promoteScheduledPosts(arr);
-    if (changed) {
-      writeNewsDb(posts);
+    const seenSeedIds = new Set<string>(
+      Array.isArray(raw?.seededIds)
+        ? raw.seededIds.filter((id): id is string => typeof id === 'string')
+        : arr.map((p) => p.id)
+    );
+    const existingIds = new Set(arr.map((p) => p.id));
+
+    let seedMerged = false;
+    const toPrepend: NewsPost[] = [];
+    for (const seedPost of INITIAL_NEWS_SEED) {
+      if (!seenSeedIds.has(seedPost.id) && !existingIds.has(seedPost.id)) {
+        toPrepend.push({ ...seedPost });
+        seenSeedIds.add(seedPost.id);
+        existingIds.add(seedPost.id);
+        seedMerged = true;
+      } else if (!seenSeedIds.has(seedPost.id)) {
+        seenSeedIds.add(seedPost.id);
+        seedMerged = true;
+      }
+    }
+    const merged = toPrepend.length > 0 ? [...toPrepend, ...arr] : [...arr];
+
+    const { posts, changed } = promoteScheduledPosts(merged);
+    if (changed || seedMerged) {
+      writeNewsDb(posts, Array.from(seenSeedIds));
     }
     return posts;
   } catch (err) {
@@ -276,19 +329,27 @@ export function queryPublicNews(opts: NewsQueryOptions): NewsListResponse {
     categoryCounts[p.category] = (categoryCounts[p.category] || 0) + 1;
   }
 
-  const pinnedNotices = allPublished
+  const publishedNewestFirst = [...allPublished].sort((a, b) => {
+    const cmp = b.publicationDate.localeCompare(a.publicationDate);
+    if (cmp !== 0) return cmp;
+    return b.createdAt.localeCompare(a.createdAt);
+  });
+
+  const pinnedNotices = publishedNewestFirst
     .filter((p) => p.isPinned || (p.category === 'important-notices' && p.isImportant))
     .sort((a, b) => {
       if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
-      return b.publicationDate.localeCompare(a.publicationDate);
+      const cmp = b.publicationDate.localeCompare(a.publicationDate);
+      if (cmp !== 0) return cmp;
+      return b.createdAt.localeCompare(a.createdAt);
     })
     .slice(0, 4);
 
   const featuredPost =
-    allPublished.find((p) => p.isFeatured && p.isPinned) ||
-    allPublished.find((p) => p.isFeatured) ||
+    publishedNewestFirst.find((p) => p.isFeatured && p.isPinned) ||
+    publishedNewestFirst.find((p) => p.isFeatured) ||
     pinnedNotices[0] ||
-    allPublished[0] ||
+    publishedNewestFirst[0] ||
     null;
 
   const upcomingEvents = allPublished

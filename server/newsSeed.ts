@@ -7,6 +7,60 @@ import type { NewsPost } from '../src/types/news.ts';
  */
 export const INITIAL_NEWS_SEED: NewsPost[] = [
   {
+    id: 'notice-02-jan-2027-volleyball-madhav-vidya-bharti',
+    slug: 'invitation-notice-02-jan-2027-state-volleyball-madhav-vidya-bharti',
+    titleHi: 'सादर आमंत्रण एवं सूचना — 02 जनवरी 2027: राज्य स्तरीय वॉलीबाल प्रतियोगिता शुभारंभ एवं आचार्यगण सम्मान कार्यक्रम',
+    titleEn: 'Official Invitation & Notice — 02 Jan 2027: State Level Volleyball Inauguration & Acharya Felicitation',
+    category: 'important-notices',
+    shortDescriptionHi:
+      'दिनांक 02 जनवरी 2027 को राज्य स्तरीय सीनियर (महिला एवं पुरुष) वॉलीबाल प्रतियोगिता का शुभारंभ तथा सिमरिया, बसखेड़ा (करेली) में माधव विद्या भारती के प्रशिक्षणरत आचार्यगण के सम्मान कार्यक्रम में सचिव इंजीनियर श्री सरदार सिंह जी पटेल की गरिमामयी उपस्थिति।',
+    shortDescriptionEn:
+      'On 02 January 2027, inauguration of the State Level Senior (Women & Men) Volleyball Tournament and Acharya Felicitation at Simariya, Baskheda (Kareli) in the presence of Secretary Engineer Shri Sardar Singh Ji Patel.',
+    contentHi: `==सादर आमंत्रण एवं सूचना==
+
+दिनांक !!02 जनवरी 2027!! को **मणिनागेंद्र सिंह फाउंडेशन** एवं **सहयोग क्रीड़ा मंडल** के संयुक्त तत्वावधान में आयोजित **विधायक कप नरसिंह खेल महोत्सव** के अंतर्गत जिला वॉलीबाल संघ के सहयोग से @@राज्य स्तरीय सीनियर (महिला एवं पुरुष) वॉलीबाल प्रतियोगिता@@ का शुभारंभ किया जाएगा।
+
+इस गरिमामयी शुभारंभ कार्यक्रम में मणिनागेंद्र सिंह फाउंडेशन के सचिव आदरणीय **इंजीनियर श्री सरदार सिंह जी पटेल** उपस्थित रहेंगे।
+
+## सिमरिया, बसखेड़ा (करेली) — सम्मान कार्यक्रम
+इसके साथ ही @@सिमरिया, बसखेड़ा (करेली)@@ में **माधव विद्या भारती** के प्रशिक्षणरत !!आचार्यगण के सम्मान कार्यक्रम!! में भी सचिव आदरणीय **इंजीनियर श्री सरदार सिंह जी पटेल** की गरिमामयी उपस्थिति रहेगी।
+
+आप सभी खेल प्रेमियों, गणमान्य नागरिकों एवं क्षेत्रवासियों से सादर अनुरोध है कि !!दोनों कार्यक्रमों में उपस्थित होकर!! कार्यक्रमों की गरिमा बढ़ाएँ।
+
+**सादर आमंत्रित।**
+==मणिनागेंद्र सिंह फाउंडेशन कार्यालय, गोटेगाँव==`,
+    contentEn: `==Official Invitation & Notice==
+
+On !!02 January 2027!!, under the **Vidhayak Cup Narsingh Khel Mahotsav** jointly organized by **Mani Nagendra Singh Foundation** and **Sahyog Kreeda Mandal**, with the support of the District Volleyball Association, the @@State Level Senior (Women & Men) Volleyball Tournament@@ will be inaugurated.
+
+Respected Foundation Secretary **Engineer Shri Sardar Singh Ji Patel** will grace the inaugural ceremony with his presence.
+
+## Simariya, Baskheda (Kareli) — Felicitation Program
+Along with this, **Engineer Shri Sardar Singh Ji Patel** will also attend the !!felicitation program of trainee Acharyas!! of **Madhav Vidya Bharti** at @@Simariya, Baskheda (Kareli)@@.
+
+All sports lovers, distinguished citizens, and residents are warmly invited to attend both programs and enhance their dignity.
+
+**Cordially Invited.**
+==Mani Nagendra Singh Foundation Office, Gotegaon==`,
+    featuredImage: '/assets/aistudio/04_Er._Sardar_Singh_Patel_500c7803.webp',
+    galleryImages: ['/assets/aistudio/04_Er._Sardar_Singh_Patel_500c7803.webp'],
+    pdfAttachments: [],
+    authorHi: 'मणिनागेंद्र सिंह फाउंडेशन कार्यालय, गोटेगाँव',
+    authorEn: 'Mani Nagendra Singh Foundation Office, Gotegaon',
+    locationHi: 'नरसिंहपुर एवं सिमरिया, बसखेड़ा (करेली)',
+    locationEn: 'Narsinghpur & Simariya, Baskheda (Kareli)',
+    publicationDate: '2027-01-01',
+    eventDate: '2027-01-02',
+    status: 'published',
+    isPinned: true,
+    isFeatured: true,
+    isImportant: true,
+    tags: ['सादर आमंत्रण', '02 जनवरी 2027', 'वॉलीबाल प्रतियोगिता', 'माधव विद्या भारती', 'करेली'],
+    viewCount: 0,
+    createdAt: '2027-01-01T12:15:00.000Z',
+    updatedAt: '2027-01-01T12:15:00.000Z',
+  },
+  {
     id: 'notice-narsingh-khel-mahotsav-2026-27',
     slug: 'narsingh-khel-mahotsav-2026-27-official-notice',
     titleHi: 'महत्वपूर्ण सूचना: नरसिंह खेल महोत्सव 2026–27 एवं आगामी खेल प्रतियोगिताओं की जानकारी',

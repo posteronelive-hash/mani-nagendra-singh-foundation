@@ -38,13 +38,37 @@ interface NewsArticleDetailProps {
 }
 
 function renderInlineBold(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|!![^!]+!!|@@[^@]+@@|==[^=]+==)/g);
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={i} className="font-bold text-[#1A237E]">
+        <strong key={i} className="font-extrabold text-[#1A237E]">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    if (part.startsWith('!!') && part.endsWith('!!') && part.length > 4) {
+      return (
+        <strong key={i} className="font-extrabold text-[#B91C1C]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('@@') && part.endsWith('@@') && part.length > 4) {
+      return (
+        <strong key={i} className="font-extrabold text-[#E65100]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
+      return (
+        <mark
+          key={i}
+          className="inline-block px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 font-extrabold text-[#1A237E]"
+        >
+          {part.slice(2, -2)}
+        </mark>
       );
     }
     return <React.Fragment key={i}>{part}</React.Fragment>;
@@ -342,7 +366,7 @@ export function NewsArticleDetail({ slug, lang }: NewsArticleDetailProps) {
                 <img
                   src={post.featuredImage}
                   alt={isHi ? post.titleHi : post.titleEn}
-                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-bold backdrop-blur-xs">
                   <Images className="w-3.5 h-3.5" aria-hidden="true" />
