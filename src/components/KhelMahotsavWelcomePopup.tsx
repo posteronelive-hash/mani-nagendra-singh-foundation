@@ -301,6 +301,23 @@ export function KhelMahotsavWelcomePopup({ lang }: KhelMahotsavWelcomePopupProps
 
         {/* Monu Bhaiya Janm Jayanti Sewa Saptah + Khel Mahotsav Preview */}
         <div className="px-5 sm:px-7 py-5 bg-[#FFFDF9] space-y-4">
+          {/* NEW YEAR 2027 GREETING BANNER */}
+          <div className="rounded-xl bg-gradient-to-r from-[#1A237E] via-[#4A148C] to-[#E65100] p-4 sm:p-5 text-white shadow-lg border-2 border-[#FFB300]/80 text-center space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FFB300] text-[#1A237E] text-[11px] font-extrabold tracking-wide">
+              <span>🎉 {isHi ? '1 जनवरी 2027 · नव वर्ष विशेष' : '1 January 2027 · New Year Special'} ✨</span>
+            </div>
+            <h3 className={`text-lg sm:text-xl font-extrabold text-[#FFE082] leading-snug ${isHi ? 'font-devanagari' : ''}`}>
+              {isHi
+                ? 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ!'
+                : 'Warm Wishes for a Happy New Year 2027!'}
+            </h3>
+            <p className={`text-xs sm:text-sm text-white/95 leading-relaxed ${isHi ? 'font-devanagari' : ''}`}>
+              {isHi
+                ? 'मणिनागेंद्र सिंह फाउंडेशन की ओर से आपको और आपके परिवार को नए साल की ढेर सारी बधाई। आइए, इस नव वर्ष में हम सब मिलकर समाज सेवा और सकारात्मक बदलाव की इस यात्रा को आगे बढ़ाएँ।'
+                : 'Warmest New Year greetings from Mani Nagendra Singh Foundation to you and your family. Let us come together in this New Year to carry forward the journey of community service and positive change.'}
+            </p>
+          </div>
+
           {/* TOP FEATURED: 28 DEC 2026 BIRTH ANNIVERSARY PROGRAMS */}
           <button
             type="button"
